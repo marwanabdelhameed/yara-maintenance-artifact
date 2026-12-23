@@ -1,0 +1,42 @@
+# 020  ProIntegritate/Yara-rules  commit b2c04d5c7c34ca19128aa346b304f0a6893a2524
+# URL: https://github.com/ProIntegritate/Yara-rules/commit/b2c04d5c7c34ca19128aa346b304f0a6893a2524
+# Date: 2020-02-15T13:24:16Z
+# Message:
+#   Update Webshell.yara
+# Files touched: 1
+#   modified: Webshell.yara (+11 -7)
+
+--- a/Webshell.yara
++++ b/Webshell.yara
+@@ -1,4 +1,4 @@
+-// Last updated: 21:10 2020-02-13
++// Last updated: 14:23 2020-02-15
+ 
+ rule PHP_Webshell{
+         meta:
+@@ -8,15 +8,19 @@ rule PHP_Webshell{
+ 
+         strings:
+                 $generic1 = "?php" nocase
+-                $generic2 = "eval" nocase
+ 
+-                $phpwebshell1 = "shell_exec" nocase
+-                $phpwebshell2 = "exec" nocase
+-                $phpwebshell3 = "system" nocase
+-                $phpwebshell4 = "passthru" nocase
++                $phpwebshell1 = "shell_exec" nocase ascii wide
++                $phpwebshell2 = "exec" nocase ascii wide
++                $phpwebshell3 = "system" nocase ascii wide
++                $phpwebshell4 = "passthru" nocase ascii wide
++                $phpwebshell5 = "popen" nocase ascii wide
++                $phpwebshell6 = "proc_open" nocase ascii wide
++
++		$form1 = "<form" nocase ascii wide
++		$form2 = "<input" nocase ascii wide
+ 
+         condition:
+-                ($generic1 and $generic2) and 2 of ($phpwebshell*)
++                $generic1 and 2 of ($phpwebshell*) and all of ($form*)
+ }
+ 
+ rule ASP_Webshell{

@@ -1,0 +1,28 @@
+# 002  JusticeRage/Manalyze  commit 25c2708b517974dd74477f4bc06fd749d76fdada
+# URL: https://github.com/JusticeRage/Manalyze/commit/25c2708b517974dd74477f4bc06fd749d76fdada
+# Date: 2017-05-03T20:26:29Z
+# Message:
+#   Added x64dbg processes to suspicious_strings.yara.
+# Files touched: 1
+#   modified: bin/yara_rules/suspicious_strings.yara (+5 -1)
+
+--- a/bin/yara_rules/suspicious_strings.yara
++++ b/bin/yara_rules/suspicious_strings.yara
+@@ -74,6 +74,10 @@ rule RE_Tools
+         $a3 = "lordpe.exe" nocase wide ascii
+         $a4 = "peid.exe" nocase wide ascii
+         $a5 = "windbg.exe" nocase wide ascii
++        // x64dbg (credit goes to @_pusher_0x90)
++        $a6 = "x32dbg.exe" nocase wide ascii
++        $a7 = "x64dbg.exe" nocase wide ascii
++
+     condition:
+         any of them
+ }
+@@ -1323,4 +1327,4 @@ rule BITS_CLSID
+         $uuid_background_copy_callback =        { C7 99 EA 97 86 01 D4 4A 8D F9 C5 B4 E0 ED 6B 22 }
+     condition:
+         any of them
+-}
+\ No newline at end of file
++}

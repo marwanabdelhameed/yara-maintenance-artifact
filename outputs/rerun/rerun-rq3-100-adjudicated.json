@@ -1,0 +1,2547 @@
+{
+ "sample": {
+  "n": 100,
+  "frame_repos": 15,
+  "frame_commits": 1442,
+  "frame_commits_eligible": 1431,
+  "cap": 10,
+  "seed": 0,
+  "repos_in_sample": 15,
+  "revisions": 6909,
+  "revisions_per_commit": {
+   "median": 1.0,
+   "max": 4191,
+   "min": 1
+  },
+  "truncated_diffs": [
+   "6f0f1461"
+  ]
+ },
+ "agreement": {
+  "n": 100,
+  "agreed": 68,
+  "observed": 0.68
+ },
+ "coder_B": {
+  "n": 100,
+  "intents": {
+   "Malware Evolution": {
+    "k": 51,
+    "pct": 51.0,
+    "wilson95": [
+     41.3,
+     60.6
+    ],
+    "rates": {
+     "M_changed": {
+      "n": 51,
+      "any_k": 17,
+      "any_pct": 33.3,
+      "mean_local_pct": 23.1,
+      "any_wilson95": [
+       22.0,
+       47.0
+      ]
+     },
+     "RDA_changed": {
+      "n": 51,
+      "any_k": 12,
+      "any_pct": 23.5,
+      "mean_local_pct": 14.0,
+      "any_wilson95": [
+       14.0,
+       36.8
+      ]
+     },
+     "Ns_changed": {
+      "n": 51,
+      "any_k": 32,
+      "any_pct": 62.7,
+      "mean_local_pct": 52.6,
+      "any_wilson95": [
+       49.0,
+       74.7
+      ]
+     },
+     "strings_changed": {
+      "n": 51,
+      "any_k": 33,
+      "any_pct": 64.7,
+      "mean_local_pct": 54.5,
+      "any_wilson95": [
+       51.0,
+       76.4
+      ]
+     },
+     "condition_changed": {
+      "n": 51,
+      "any_k": 25,
+      "any_pct": 49.0,
+      "mean_local_pct": 36.6,
+      "any_wilson95": [
+       35.9,
+       62.3
+      ]
+     },
+     "logic_changed": {
+      "n": 51,
+      "any_k": 37,
+      "any_pct": 72.5,
+      "mean_local_pct": 63.6,
+      "any_wilson95": [
+       59.1,
+       82.9
+      ]
+     },
+     "metadata_changed": {
+      "n": 51,
+      "any_k": 22,
+      "any_pct": 43.1,
+      "mean_local_pct": 41.6,
+      "any_wilson95": [
+       30.5,
+       56.7
+      ]
+     },
+     "metadata_only": {
+      "n": 51,
+      "any_k": 24,
+      "any_pct": 47.1,
+      "mean_local_pct": 36.4,
+      "any_wilson95": [
+       34.1,
+       60.5
+      ]
+     },
+     "AndExpression": {
+      "n": 51,
+      "any_k": 10,
+      "any_pct": 19.6,
+      "mean_local_pct": 12.8,
+      "any_wilson95": [
+       11.0,
+       32.5
+      ]
+     },
+     "IntLiteralExpression": {
+      "n": 51,
+      "any_k": 6,
+      "any_pct": 11.8,
+      "mean_local_pct": 9.8,
+      "any_wilson95": [
+       5.5,
+       23.4
+      ]
+     },
+     "Ns_increased": {
+      "n": 51,
+      "any_k": 32,
+      "any_pct": 62.7,
+      "mean_local_pct": 49.9,
+      "any_wilson95": [
+       49.0,
+       74.7
+      ]
+     },
+     "Ns_decreased": {
+      "n": 51,
+      "any_k": 8,
+      "any_pct": 15.7,
+      "mean_local_pct": 2.7,
+      "any_wilson95": [
+       8.2,
+       28.0
+      ]
+     }
+    },
+    "rules_added_any": {
+     "k": 40,
+     "n": 51
+    },
+    "rules_removed_any": {
+     "k": 10,
+     "n": 51
+    },
+    "alignment": {
+     "criterion": "added strings (Ns increased) or added rules",
+     "k": 46,
+     "n": 51,
+     "pct": 90.2,
+     "wilson95": [
+      79.0,
+      95.7
+     ]
+    },
+    "logic_changed_any": {
+     "k": 37,
+     "n": 51,
+     "pct": 72.5,
+     "wilson95": [
+      59.1,
+      82.9
+     ]
+    },
+    "metadata_only_all_revisions": {
+     "k": 14,
+     "n": 51,
+     "pct": 27.5,
+     "wilson95": [
+      17.1,
+      40.9
+     ]
+    }
+   },
+   "Unknown": {
+    "k": 19,
+    "pct": 19.0,
+    "wilson95": [
+     12.5,
+     27.8
+    ],
+    "rates": {
+     "M_changed": {
+      "n": 19,
+      "any_k": 2,
+      "any_pct": 10.5,
+      "mean_local_pct": 5.3,
+      "any_wilson95": [
+       2.9,
+       31.4
+      ]
+     },
+     "RDA_changed": {
+      "n": 19,
+      "any_k": 0,
+      "any_pct": 0.0,
+      "mean_local_pct": 0.0,
+      "any_wilson95": [
+       0.0,
+       16.8
+      ]
+     },
+     "Ns_changed": {
+      "n": 19,
+      "any_k": 0,
+      "any_pct": 0.0,
+      "mean_local_pct": 0.0,
+      "any_wilson95": [
+       0.0,
+       16.8
+      ]
+     },
+     "strings_changed": {
+      "n": 19,
+      "any_k": 1,
+      "any_pct": 5.3,
+      "mean_local_pct": 5.3,
+      "any_wilson95": [
+       0.9,
+       24.6
+      ]
+     },
+     "condition_changed": {
+      "n": 19,
+      "any_k": 3,
+      "any_pct": 15.8,
+      "mean_local_pct": 10.6,
+      "any_wilson95": [
+       5.5,
+       37.6
+      ]
+     },
+     "logic_changed": {
+      "n": 19,
+      "any_k": 3,
+      "any_pct": 15.8,
+      "mean_local_pct": 10.6,
+      "any_wilson95": [
+       5.5,
+       37.6
+      ]
+     },
+     "metadata_changed": {
+      "n": 19,
+      "any_k": 17,
+      "any_pct": 89.5,
+      "mean_local_pct": 89.2,
+      "any_wilson95": [
+       68.6,
+       97.1
+      ]
+     },
+     "metadata_only": {
+      "n": 19,
+      "any_k": 17,
+      "any_pct": 89.5,
+      "mean_local_pct": 89.4,
+      "any_wilson95": [
+       68.6,
+       97.1
+      ]
+     },
+     "AndExpression": {
+      "n": 19,
+      "any_k": 2,
+      "any_pct": 10.5,
+      "mean_local_pct": 10.5,
+      "any_wilson95": [
+       2.9,
+       31.4
+      ]
+     },
+     "IntLiteralExpression": {
+      "n": 19,
+      "any_k": 1,
+      "any_pct": 5.3,
+      "mean_local_pct": 0.1,
+      "any_wilson95": [
+       0.9,
+       24.6
+      ]
+     },
+     "Ns_increased": {
+      "n": 19,
+      "any_k": 0,
+      "any_pct": 0.0,
+      "mean_local_pct": 0.0,
+      "any_wilson95": [
+       0.0,
+       16.8
+      ]
+     },
+     "Ns_decreased": {
+      "n": 19,
+      "any_k": 0,
+      "any_pct": 0.0,
+      "mean_local_pct": 0.0,
+      "any_wilson95": [
+       0.0,
+       16.8
+      ]
+     }
+    },
+    "rules_added_any": {
+     "k": 1,
+     "n": 19
+    },
+    "rules_removed_any": {
+     "k": 2,
+     "n": 19
+    },
+    "alignment": {
+     "criterion": "changed detection logic (M changed or strings changed)",
+     "k": 3,
+     "n": 19,
+     "pct": 15.8,
+     "wilson95": [
+      5.5,
+      37.6
+     ]
+    },
+    "logic_changed_any": {
+     "k": 3,
+     "n": 19,
+     "pct": 15.8,
+     "wilson95": [
+      5.5,
+      37.6
+     ]
+    },
+    "metadata_only_all_revisions": {
+     "k": 16,
+     "n": 19,
+     "pct": 84.2,
+     "wilson95": [
+      62.4,
+      94.5
+     ]
+    }
+   },
+   "Refactoring": {
+    "k": 3,
+    "pct": 3.0,
+    "wilson95": [
+     1.0,
+     8.5
+    ],
+    "rates": {
+     "M_changed": {
+      "n": 3,
+      "any_k": 2,
+      "any_pct": 66.7,
+      "mean_local_pct": 66.7,
+      "any_wilson95": [
+       20.8,
+       93.9
+      ]
+     },
+     "RDA_changed": {
+      "n": 3,
+      "any_k": 0,
+      "any_pct": 0.0,
+      "mean_local_pct": 0.0,
+      "any_wilson95": [
+       0.0,
+       56.1
+      ]
+     },
+     "Ns_changed": {
+      "n": 3,
+      "any_k": 1,
+      "any_pct": 33.3,
+      "mean_local_pct": 33.3,
+      "any_wilson95": [
+       6.1,
+       79.2
+      ]
+     },
+     "strings_changed": {
+      "n": 3,
+      "any_k": 1,
+      "any_pct": 33.3,
+      "mean_local_pct": 33.3,
+      "any_wilson95": [
+       6.1,
+       79.2
+      ]
+     },
+     "condition_changed": {
+      "n": 3,
+      "any_k": 2,
+      "any_pct": 66.7,
+      "mean_local_pct": 66.7,
+      "any_wilson95": [
+       20.8,
+       93.9
+      ]
+     },
+     "logic_changed": {
+      "n": 3,
+      "any_k": 2,
+      "any_pct": 66.7,
+      "mean_local_pct": 66.7,
+      "any_wilson95": [
+       20.8,
+       93.9
+      ]
+     },
+     "metadata_changed": {
+      "n": 3,
+      "any_k": 1,
+      "any_pct": 33.3,
+      "mean_local_pct": 33.3,
+      "any_wilson95": [
+       6.1,
+       79.2
+      ]
+     },
+     "metadata_only": {
+      "n": 3,
+      "any_k": 1,
+      "any_pct": 33.3,
+      "mean_local_pct": 33.3,
+      "any_wilson95": [
+       6.1,
+       79.2
+      ]
+     },
+     "AndExpression": {
+      "n": 3,
+      "any_k": 1,
+      "any_pct": 33.3,
+      "mean_local_pct": 33.3,
+      "any_wilson95": [
+       6.1,
+       79.2
+      ]
+     },
+     "IntLiteralExpression": {
+      "n": 3,
+      "any_k": 0,
+      "any_pct": 0.0,
+      "mean_local_pct": 0.0,
+      "any_wilson95": [
+       0.0,
+       56.1
+      ]
+     },
+     "Ns_increased": {
+      "n": 3,
+      "any_k": 1,
+      "any_pct": 33.3,
+      "mean_local_pct": 33.3,
+      "any_wilson95": [
+       6.1,
+       79.2
+      ]
+     },
+     "Ns_decreased": {
+      "n": 3,
+      "any_k": 0,
+      "any_pct": 0.0,
+      "mean_local_pct": 0.0,
+      "any_wilson95": [
+       0.0,
+       56.1
+      ]
+     }
+    },
+    "rules_added_any": {
+     "k": 0,
+     "n": 3
+    },
+    "rules_removed_any": {
+     "k": 0,
+     "n": 3
+    },
+    "alignment": {
+     "criterion": "changed detection logic (M changed or strings changed)",
+     "k": 2,
+     "n": 3,
+     "pct": 66.7,
+     "wilson95": [
+      20.8,
+      93.9
+     ]
+    },
+    "logic_changed_any": {
+     "k": 2,
+     "n": 3,
+     "pct": 66.7,
+     "wilson95": [
+      20.8,
+      93.9
+     ]
+    },
+    "metadata_only_all_revisions": {
+     "k": 1,
+     "n": 3,
+     "pct": 33.3,
+     "wilson95": [
+      6.1,
+      79.2
+     ]
+    }
+   },
+   "Optimization": {
+    "k": 17,
+    "pct": 17.0,
+    "wilson95": [
+     10.9,
+     25.5
+    ],
+    "rates": {
+     "M_changed": {
+      "n": 17,
+      "any_k": 4,
+      "any_pct": 23.5,
+      "mean_local_pct": 19.0,
+      "any_wilson95": [
+       9.6,
+       47.3
+      ]
+     },
+     "RDA_changed": {
+      "n": 17,
+      "any_k": 0,
+      "any_pct": 0.0,
+      "mean_local_pct": 0.0,
+      "any_wilson95": [
+       0.0,
+       18.4
+      ]
+     },
+     "Ns_changed": {
+      "n": 17,
+      "any_k": 9,
+      "any_pct": 52.9,
+      "mean_local_pct": 37.8,
+      "any_wilson95": [
+       31.0,
+       73.8
+      ]
+     },
+     "strings_changed": {
+      "n": 17,
+      "any_k": 9,
+      "any_pct": 52.9,
+      "mean_local_pct": 38.2,
+      "any_wilson95": [
+       31.0,
+       73.8
+      ]
+     },
+     "condition_changed": {
+      "n": 17,
+      "any_k": 5,
+      "any_pct": 29.4,
+      "mean_local_pct": 19.4,
+      "any_wilson95": [
+       13.3,
+       53.1
+      ]
+     },
+     "logic_changed": {
+      "n": 17,
+      "any_k": 11,
+      "any_pct": 64.7,
+      "mean_local_pct": 49.9,
+      "any_wilson95": [
+       41.3,
+       82.7
+      ]
+     },
+     "metadata_changed": {
+      "n": 17,
+      "any_k": 4,
+      "any_pct": 23.5,
+      "mean_local_pct": 14.1,
+      "any_wilson95": [
+       9.6,
+       47.3
+      ]
+     },
+     "metadata_only": {
+      "n": 17,
+      "any_k": 10,
+      "any_pct": 58.8,
+      "mean_local_pct": 50.1,
+      "any_wilson95": [
+       36.0,
+       78.4
+      ]
+     },
+     "AndExpression": {
+      "n": 17,
+      "any_k": 3,
+      "any_pct": 17.6,
+      "mean_local_pct": 17.6,
+      "any_wilson95": [
+       6.2,
+       41.0
+      ]
+     },
+     "IntLiteralExpression": {
+      "n": 17,
+      "any_k": 3,
+      "any_pct": 17.6,
+      "mean_local_pct": 17.6,
+      "any_wilson95": [
+       6.2,
+       41.0
+      ]
+     },
+     "Ns_increased": {
+      "n": 17,
+      "any_k": 7,
+      "any_pct": 41.2,
+      "mean_local_pct": 27.9,
+      "any_wilson95": [
+       21.6,
+       64.0
+      ]
+     },
+     "Ns_decreased": {
+      "n": 17,
+      "any_k": 3,
+      "any_pct": 17.6,
+      "mean_local_pct": 9.9,
+      "any_wilson95": [
+       6.2,
+       41.0
+      ]
+     }
+    },
+    "rules_added_any": {
+     "k": 8,
+     "n": 17
+    },
+    "rules_removed_any": {
+     "k": 5,
+     "n": 17
+    },
+    "logic_changed_any": {
+     "k": 11,
+     "n": 17,
+     "pct": 64.7,
+     "wilson95": [
+      41.3,
+      82.7
+     ]
+    },
+    "metadata_only_all_revisions": {
+     "k": 6,
+     "n": 17,
+     "pct": 35.3,
+     "wilson95": [
+      17.3,
+      58.7
+     ]
+    }
+   },
+   "False Positive Suppression": {
+    "k": 10,
+    "pct": 10.0,
+    "wilson95": [
+     5.5,
+     17.4
+    ],
+    "rates": {
+     "M_changed": {
+      "n": 10,
+      "any_k": 3,
+      "any_pct": 30.0,
+      "mean_local_pct": 22.1,
+      "any_wilson95": [
+       10.8,
+       60.3
+      ]
+     },
+     "RDA_changed": {
+      "n": 10,
+      "any_k": 2,
+      "any_pct": 20.0,
+      "mean_local_pct": 20.0,
+      "any_wilson95": [
+       5.7,
+       51.0
+      ]
+     },
+     "Ns_changed": {
+      "n": 10,
+      "any_k": 3,
+      "any_pct": 30.0,
+      "mean_local_pct": 30.0,
+      "any_wilson95": [
+       10.8,
+       60.3
+      ]
+     },
+     "strings_changed": {
+      "n": 10,
+      "any_k": 3,
+      "any_pct": 30.0,
+      "mean_local_pct": 30.0,
+      "any_wilson95": [
+       10.8,
+       60.3
+      ]
+     },
+     "condition_changed": {
+      "n": 10,
+      "any_k": 4,
+      "any_pct": 40.0,
+      "mean_local_pct": 40.0,
+      "any_wilson95": [
+       16.8,
+       68.7
+      ]
+     },
+     "logic_changed": {
+      "n": 10,
+      "any_k": 5,
+      "any_pct": 50.0,
+      "mean_local_pct": 50.0,
+      "any_wilson95": [
+       23.7,
+       76.3
+      ]
+     },
+     "metadata_changed": {
+      "n": 10,
+      "any_k": 3,
+      "any_pct": 30.0,
+      "mean_local_pct": 23.6,
+      "any_wilson95": [
+       10.8,
+       60.3
+      ]
+     },
+     "metadata_only": {
+      "n": 10,
+      "any_k": 5,
+      "any_pct": 50.0,
+      "mean_local_pct": 50.0,
+      "any_wilson95": [
+       23.7,
+       76.3
+      ]
+     },
+     "AndExpression": {
+      "n": 10,
+      "any_k": 3,
+      "any_pct": 30.0,
+      "mean_local_pct": 21.4,
+      "any_wilson95": [
+       10.8,
+       60.3
+      ]
+     },
+     "IntLiteralExpression": {
+      "n": 10,
+      "any_k": 2,
+      "any_pct": 20.0,
+      "mean_local_pct": 11.4,
+      "any_wilson95": [
+       5.7,
+       51.0
+      ]
+     },
+     "Ns_increased": {
+      "n": 10,
+      "any_k": 3,
+      "any_pct": 30.0,
+      "mean_local_pct": 26.0,
+      "any_wilson95": [
+       10.8,
+       60.3
+      ]
+     },
+     "Ns_decreased": {
+      "n": 10,
+      "any_k": 1,
+      "any_pct": 10.0,
+      "mean_local_pct": 4.0,
+      "any_wilson95": [
+       1.8,
+       40.4
+      ]
+     }
+    },
+    "rules_added_any": {
+     "k": 4,
+     "n": 10
+    },
+    "rules_removed_any": {
+     "k": 2,
+     "n": 10
+    },
+    "alignment": {
+     "criterion": "removed strings or rules (Ns decreased or a rule removed) or changed the condition",
+     "k": 6,
+     "n": 10,
+     "pct": 60.0,
+     "wilson95": [
+      31.3,
+      83.2
+     ]
+    },
+    "logic_changed_any": {
+     "k": 5,
+     "n": 10,
+     "pct": 50.0,
+     "wilson95": [
+      23.7,
+      76.3
+     ]
+    },
+    "metadata_only_all_revisions": {
+     "k": 5,
+     "n": 10,
+     "pct": 50.0,
+     "wilson95": [
+      23.7,
+      76.3
+     ]
+    }
+   }
+  },
+  "populations": {
+   "all": {
+    "n": 100,
+    "Malware Evolution": 51,
+    "Unknown": 19,
+    "Refactoring": 3,
+    "Optimization": 17,
+    "False Positive Suppression": 10
+   },
+   "program-generated": {
+    "n": 34,
+    "Malware Evolution": 23,
+    "Unknown": 7,
+    "Refactoring": 0,
+    "Optimization": 2,
+    "False Positive Suppression": 2
+   },
+   "hand-maintained": {
+    "n": 66,
+    "Malware Evolution": 28,
+    "Unknown": 12,
+    "Refactoring": 3,
+    "Optimization": 15,
+    "False Positive Suppression": 8
+   }
+  }
+ },
+ "agreed_68": {
+  "n": 68,
+  "intents": {
+   "Malware Evolution": {
+    "k": 43,
+    "pct": 63.2,
+    "wilson95": [
+     51.4,
+     73.7
+    ],
+    "rates": {
+     "M_changed": {
+      "n": 43,
+      "any_k": 13,
+      "any_pct": 30.2,
+      "mean_local_pct": 20.3,
+      "any_wilson95": [
+       18.6,
+       45.1
+      ]
+     },
+     "RDA_changed": {
+      "n": 43,
+      "any_k": 12,
+      "any_pct": 27.9,
+      "mean_local_pct": 16.6,
+      "any_wilson95": [
+       16.7,
+       42.7
+      ]
+     },
+     "Ns_changed": {
+      "n": 43,
+      "any_k": 29,
+      "any_pct": 67.4,
+      "mean_local_pct": 58.5,
+      "any_wilson95": [
+       52.5,
+       79.5
+      ]
+     },
+     "strings_changed": {
+      "n": 43,
+      "any_k": 30,
+      "any_pct": 69.8,
+      "mean_local_pct": 60.8,
+      "any_wilson95": [
+       54.9,
+       81.4
+      ]
+     },
+     "condition_changed": {
+      "n": 43,
+      "any_k": 20,
+      "any_pct": 46.5,
+      "mean_local_pct": 33.9,
+      "any_wilson95": [
+       32.5,
+       61.1
+      ]
+     },
+     "logic_changed": {
+      "n": 43,
+      "any_k": 31,
+      "any_pct": 72.1,
+      "mean_local_pct": 64.6,
+      "any_wilson95": [
+       57.3,
+       83.3
+      ]
+     },
+     "metadata_changed": {
+      "n": 43,
+      "any_k": 16,
+      "any_pct": 37.2,
+      "mean_local_pct": 37.1,
+      "any_wilson95": [
+       24.4,
+       52.1
+      ]
+     },
+     "metadata_only": {
+      "n": 43,
+      "any_k": 20,
+      "any_pct": 46.5,
+      "mean_local_pct": 35.4,
+      "any_wilson95": [
+       32.5,
+       61.1
+      ]
+     },
+     "AndExpression": {
+      "n": 43,
+      "any_k": 7,
+      "any_pct": 16.3,
+      "mean_local_pct": 8.2,
+      "any_wilson95": [
+       8.1,
+       30.0
+      ]
+     },
+     "IntLiteralExpression": {
+      "n": 43,
+      "any_k": 4,
+      "any_pct": 9.3,
+      "mean_local_pct": 7.0,
+      "any_wilson95": [
+       3.7,
+       21.6
+      ]
+     },
+     "Ns_increased": {
+      "n": 43,
+      "any_k": 29,
+      "any_pct": 67.4,
+      "mean_local_pct": 55.3,
+      "any_wilson95": [
+       52.5,
+       79.5
+      ]
+     },
+     "Ns_decreased": {
+      "n": 43,
+      "any_k": 8,
+      "any_pct": 18.6,
+      "mean_local_pct": 3.2,
+      "any_wilson95": [
+       9.7,
+       32.6
+      ]
+     }
+    },
+    "rules_added_any": {
+     "k": 38,
+     "n": 43
+    },
+    "rules_removed_any": {
+     "k": 9,
+     "n": 43
+    },
+    "alignment": {
+     "criterion": "added strings (Ns increased) or added rules",
+     "k": 42,
+     "n": 43,
+     "pct": 97.7,
+     "wilson95": [
+      87.9,
+      99.6
+     ]
+    },
+    "logic_changed_any": {
+     "k": 31,
+     "n": 43,
+     "pct": 72.1,
+     "wilson95": [
+      57.3,
+      83.3
+     ]
+    },
+    "metadata_only_all_revisions": {
+     "k": 12,
+     "n": 43,
+     "pct": 27.9,
+     "wilson95": [
+      16.7,
+      42.7
+     ]
+    }
+   },
+   "Unknown": {
+    "k": 10,
+    "pct": 14.7,
+    "wilson95": [
+     8.2,
+     25.0
+    ],
+    "rates": {
+     "M_changed": {
+      "n": 10,
+      "any_k": 0,
+      "any_pct": 0.0,
+      "mean_local_pct": 0.0,
+      "any_wilson95": [
+       0.0,
+       27.8
+      ]
+     },
+     "RDA_changed": {
+      "n": 10,
+      "any_k": 0,
+      "any_pct": 0.0,
+      "mean_local_pct": 0.0,
+      "any_wilson95": [
+       0.0,
+       27.8
+      ]
+     },
+     "Ns_changed": {
+      "n": 10,
+      "any_k": 0,
+      "any_pct": 0.0,
+      "mean_local_pct": 0.0,
+      "any_wilson95": [
+       0.0,
+       27.8
+      ]
+     },
+     "strings_changed": {
+      "n": 10,
+      "any_k": 0,
+      "any_pct": 0.0,
+      "mean_local_pct": 0.0,
+      "any_wilson95": [
+       0.0,
+       27.8
+      ]
+     },
+     "condition_changed": {
+      "n": 10,
+      "any_k": 0,
+      "any_pct": 0.0,
+      "mean_local_pct": 0.0,
+      "any_wilson95": [
+       0.0,
+       27.8
+      ]
+     },
+     "logic_changed": {
+      "n": 10,
+      "any_k": 0,
+      "any_pct": 0.0,
+      "mean_local_pct": 0.0,
+      "any_wilson95": [
+       0.0,
+       27.8
+      ]
+     },
+     "metadata_changed": {
+      "n": 10,
+      "any_k": 9,
+      "any_pct": 90.0,
+      "mean_local_pct": 90.0,
+      "any_wilson95": [
+       59.6,
+       98.2
+      ]
+     },
+     "metadata_only": {
+      "n": 10,
+      "any_k": 10,
+      "any_pct": 100.0,
+      "mean_local_pct": 100.0,
+      "any_wilson95": [
+       72.2,
+       100.0
+      ]
+     },
+     "AndExpression": {
+      "n": 10,
+      "any_k": 0,
+      "any_pct": 0.0,
+      "mean_local_pct": 0.0,
+      "any_wilson95": [
+       0.0,
+       27.8
+      ]
+     },
+     "IntLiteralExpression": {
+      "n": 10,
+      "any_k": 0,
+      "any_pct": 0.0,
+      "mean_local_pct": 0.0,
+      "any_wilson95": [
+       0.0,
+       27.8
+      ]
+     },
+     "Ns_increased": {
+      "n": 10,
+      "any_k": 0,
+      "any_pct": 0.0,
+      "mean_local_pct": 0.0,
+      "any_wilson95": [
+       0.0,
+       27.8
+      ]
+     },
+     "Ns_decreased": {
+      "n": 10,
+      "any_k": 0,
+      "any_pct": 0.0,
+      "mean_local_pct": 0.0,
+      "any_wilson95": [
+       0.0,
+       27.8
+      ]
+     }
+    },
+    "rules_added_any": {
+     "k": 0,
+     "n": 10
+    },
+    "rules_removed_any": {
+     "k": 0,
+     "n": 10
+    },
+    "alignment": {
+     "criterion": "changed detection logic (M changed or strings changed)",
+     "k": 0,
+     "n": 10,
+     "pct": 0.0,
+     "wilson95": [
+      0.0,
+      27.8
+     ]
+    },
+    "logic_changed_any": {
+     "k": 0,
+     "n": 10,
+     "pct": 0.0,
+     "wilson95": [
+      0.0,
+      27.8
+     ]
+    },
+    "metadata_only_all_revisions": {
+     "k": 10,
+     "n": 10,
+     "pct": 100.0,
+     "wilson95": [
+      72.2,
+      100.0
+     ]
+    }
+   },
+   "Refactoring": {
+    "k": 0,
+    "pct": 0.0,
+    "wilson95": [
+     0.0,
+     5.3
+    ],
+    "rates": {
+     "M_changed": {
+      "n": 0,
+      "any_k": 0,
+      "any_pct": null,
+      "mean_local_pct": null
+     },
+     "RDA_changed": {
+      "n": 0,
+      "any_k": 0,
+      "any_pct": null,
+      "mean_local_pct": null
+     },
+     "Ns_changed": {
+      "n": 0,
+      "any_k": 0,
+      "any_pct": null,
+      "mean_local_pct": null
+     },
+     "strings_changed": {
+      "n": 0,
+      "any_k": 0,
+      "any_pct": null,
+      "mean_local_pct": null
+     },
+     "condition_changed": {
+      "n": 0,
+      "any_k": 0,
+      "any_pct": null,
+      "mean_local_pct": null
+     },
+     "logic_changed": {
+      "n": 0,
+      "any_k": 0,
+      "any_pct": null,
+      "mean_local_pct": null
+     },
+     "metadata_changed": {
+      "n": 0,
+      "any_k": 0,
+      "any_pct": null,
+      "mean_local_pct": null
+     },
+     "metadata_only": {
+      "n": 0,
+      "any_k": 0,
+      "any_pct": null,
+      "mean_local_pct": null
+     },
+     "AndExpression": {
+      "n": 0,
+      "any_k": 0,
+      "any_pct": null,
+      "mean_local_pct": null
+     },
+     "IntLiteralExpression": {
+      "n": 0,
+      "any_k": 0,
+      "any_pct": null,
+      "mean_local_pct": null
+     },
+     "Ns_increased": {
+      "n": 0,
+      "any_k": 0,
+      "any_pct": null,
+      "mean_local_pct": null
+     },
+     "Ns_decreased": {
+      "n": 0,
+      "any_k": 0,
+      "any_pct": null,
+      "mean_local_pct": null
+     }
+    },
+    "rules_added_any": {
+     "k": 0,
+     "n": 0
+    },
+    "rules_removed_any": {
+     "k": 0,
+     "n": 0
+    },
+    "alignment": {
+     "criterion": "changed detection logic (M changed or strings changed)",
+     "k": 0,
+     "n": 0,
+     "pct": null,
+     "wilson95": null
+    },
+    "logic_changed_any": {
+     "k": 0,
+     "n": 0,
+     "pct": null,
+     "wilson95": null
+    },
+    "metadata_only_all_revisions": {
+     "k": 0,
+     "n": 0,
+     "pct": null,
+     "wilson95": null
+    }
+   },
+   "Optimization": {
+    "k": 8,
+    "pct": 11.8,
+    "wilson95": [
+     6.1,
+     21.5
+    ],
+    "rates": {
+     "M_changed": {
+      "n": 8,
+      "any_k": 3,
+      "any_pct": 37.5,
+      "mean_local_pct": 27.9,
+      "any_wilson95": [
+       13.7,
+       69.4
+      ]
+     },
+     "RDA_changed": {
+      "n": 8,
+      "any_k": 0,
+      "any_pct": 0.0,
+      "mean_local_pct": 0.0,
+      "any_wilson95": [
+       0.0,
+       32.4
+      ]
+     },
+     "Ns_changed": {
+      "n": 8,
+      "any_k": 5,
+      "any_pct": 62.5,
+      "mean_local_pct": 46.3,
+      "any_wilson95": [
+       30.6,
+       86.3
+      ]
+     },
+     "strings_changed": {
+      "n": 8,
+      "any_k": 5,
+      "any_pct": 62.5,
+      "mean_local_pct": 47.0,
+      "any_wilson95": [
+       30.6,
+       86.3
+      ]
+     },
+     "condition_changed": {
+      "n": 8,
+      "any_k": 3,
+      "any_pct": 37.5,
+      "mean_local_pct": 28.2,
+      "any_wilson95": [
+       13.7,
+       69.4
+      ]
+     },
+     "logic_changed": {
+      "n": 8,
+      "any_k": 6,
+      "any_pct": 75.0,
+      "mean_local_pct": 59.5,
+      "any_wilson95": [
+       40.9,
+       92.9
+      ]
+     },
+     "metadata_changed": {
+      "n": 8,
+      "any_k": 2,
+      "any_pct": 25.0,
+      "mean_local_pct": 16.7,
+      "any_wilson95": [
+       7.1,
+       59.1
+      ]
+     },
+     "metadata_only": {
+      "n": 8,
+      "any_k": 4,
+      "any_pct": 50.0,
+      "mean_local_pct": 40.5,
+      "any_wilson95": [
+       21.5,
+       78.5
+      ]
+     },
+     "AndExpression": {
+      "n": 8,
+      "any_k": 2,
+      "any_pct": 25.0,
+      "mean_local_pct": 25.0,
+      "any_wilson95": [
+       7.1,
+       59.1
+      ]
+     },
+     "IntLiteralExpression": {
+      "n": 8,
+      "any_k": 2,
+      "any_pct": 25.0,
+      "mean_local_pct": 25.0,
+      "any_wilson95": [
+       7.1,
+       59.1
+      ]
+     },
+     "Ns_increased": {
+      "n": 8,
+      "any_k": 5,
+      "any_pct": 62.5,
+      "mean_local_pct": 46.2,
+      "any_wilson95": [
+       30.6,
+       86.3
+      ]
+     },
+     "Ns_decreased": {
+      "n": 8,
+      "any_k": 1,
+      "any_pct": 12.5,
+      "mean_local_pct": 0.1,
+      "any_wilson95": [
+       2.2,
+       47.1
+      ]
+     }
+    },
+    "rules_added_any": {
+     "k": 4,
+     "n": 8
+    },
+    "rules_removed_any": {
+     "k": 3,
+     "n": 8
+    },
+    "logic_changed_any": {
+     "k": 6,
+     "n": 8,
+     "pct": 75.0,
+     "wilson95": [
+      40.9,
+      92.9
+     ]
+    },
+    "metadata_only_all_revisions": {
+     "k": 2,
+     "n": 8,
+     "pct": 25.0,
+     "wilson95": [
+      7.1,
+      59.1
+     ]
+    }
+   },
+   "False Positive Suppression": {
+    "k": 7,
+    "pct": 10.3,
+    "wilson95": [
+     5.1,
+     19.8
+    ],
+    "rates": {
+     "M_changed": {
+      "n": 7,
+      "any_k": 1,
+      "any_pct": 14.3,
+      "mean_local_pct": 14.3,
+      "any_wilson95": [
+       2.6,
+       51.3
+      ]
+     },
+     "RDA_changed": {
+      "n": 7,
+      "any_k": 1,
+      "any_pct": 14.3,
+      "mean_local_pct": 14.3,
+      "any_wilson95": [
+       2.6,
+       51.3
+      ]
+     },
+     "Ns_changed": {
+      "n": 7,
+      "any_k": 2,
+      "any_pct": 28.6,
+      "mean_local_pct": 28.6,
+      "any_wilson95": [
+       8.2,
+       64.1
+      ]
+     },
+     "strings_changed": {
+      "n": 7,
+      "any_k": 2,
+      "any_pct": 28.6,
+      "mean_local_pct": 28.6,
+      "any_wilson95": [
+       8.2,
+       64.1
+      ]
+     },
+     "condition_changed": {
+      "n": 7,
+      "any_k": 2,
+      "any_pct": 28.6,
+      "mean_local_pct": 28.6,
+      "any_wilson95": [
+       8.2,
+       64.1
+      ]
+     },
+     "logic_changed": {
+      "n": 7,
+      "any_k": 3,
+      "any_pct": 42.9,
+      "mean_local_pct": 42.9,
+      "any_wilson95": [
+       15.8,
+       75.0
+      ]
+     },
+     "metadata_changed": {
+      "n": 7,
+      "any_k": 0,
+      "any_pct": 0.0,
+      "mean_local_pct": 0.0,
+      "any_wilson95": [
+       0.0,
+       35.4
+      ]
+     },
+     "metadata_only": {
+      "n": 7,
+      "any_k": 4,
+      "any_pct": 57.1,
+      "mean_local_pct": 57.1,
+      "any_wilson95": [
+       25.0,
+       84.2
+      ]
+     },
+     "AndExpression": {
+      "n": 7,
+      "any_k": 1,
+      "any_pct": 14.3,
+      "mean_local_pct": 14.3,
+      "any_wilson95": [
+       2.6,
+       51.3
+      ]
+     },
+     "IntLiteralExpression": {
+      "n": 7,
+      "any_k": 0,
+      "any_pct": 0.0,
+      "mean_local_pct": 0.0,
+      "any_wilson95": [
+       0.0,
+       35.4
+      ]
+     },
+     "Ns_increased": {
+      "n": 7,
+      "any_k": 2,
+      "any_pct": 28.6,
+      "mean_local_pct": 22.9,
+      "any_wilson95": [
+       8.2,
+       64.1
+      ]
+     },
+     "Ns_decreased": {
+      "n": 7,
+      "any_k": 1,
+      "any_pct": 14.3,
+      "mean_local_pct": 5.7,
+      "any_wilson95": [
+       2.6,
+       51.3
+      ]
+     }
+    },
+    "rules_added_any": {
+     "k": 2,
+     "n": 7
+    },
+    "rules_removed_any": {
+     "k": 1,
+     "n": 7
+    },
+    "alignment": {
+     "criterion": "removed strings or rules (Ns decreased or a rule removed) or changed the condition",
+     "k": 4,
+     "n": 7,
+     "pct": 57.1,
+     "wilson95": [
+      25.0,
+      84.2
+     ]
+    },
+    "logic_changed_any": {
+     "k": 3,
+     "n": 7,
+     "pct": 42.9,
+     "wilson95": [
+      15.8,
+      75.0
+     ]
+    },
+    "metadata_only_all_revisions": {
+     "k": 4,
+     "n": 7,
+     "pct": 57.1,
+     "wilson95": [
+      25.0,
+      84.2
+     ]
+    }
+   }
+  },
+  "populations": {
+   "all": {
+    "n": 68,
+    "Malware Evolution": 43,
+    "Unknown": 10,
+    "Refactoring": 0,
+    "Optimization": 8,
+    "False Positive Suppression": 7
+   },
+   "program-generated": {
+    "n": 30,
+    "Malware Evolution": 23,
+    "Unknown": 4,
+    "Refactoring": 0,
+    "Optimization": 1,
+    "False Positive Suppression": 2
+   },
+   "hand-maintained": {
+    "n": 38,
+    "Malware Evolution": 20,
+    "Unknown": 6,
+    "Refactoring": 0,
+    "Optimization": 7,
+    "False Positive Suppression": 5
+   }
+  }
+ },
+ "repo_population": {
+  "JusticeRage/Manalyze": "program-generated",
+  "Neo23x0/signature-base": "hand-maintained",
+  "ProIntegritate/Yara-rules": "hand-maintained",
+  "advanced-threat-research/Yara-Rules": "hand-maintained",
+  "bartblaze/Yara-rules": "hand-maintained",
+  "ditekshen/detection": "program-generated",
+  "elastic/protections-artifacts": "program-generated",
+  "evild3ad/yara": "hand-maintained",
+  "mthcht/ThreatHunting-Keywords-yara-rules": "program-generated",
+  "rakovskij-stanislav/pyc_rules": "program-generated",
+  "reversinglabs/reversinglabs-yara-rules": "hand-maintained",
+  "ruppde/yara_rules": "hand-maintained",
+  "tylabs/quicksand": "hand-maintained",
+  "x64dbg/yarasigs": "hand-maintained",
+  "zourick/yrepo": "hand-maintained"
+ },
+ "coder_A_counts": {
+  "Malware Evolution": 51,
+  "Optimization": 14,
+  "Unknown": 14,
+  "False Positive Suppression": 13,
+  "Refactoring": 8
+ },
+ "positive_control": "PASS",
+ "labels_file": "data\\annotations\\round2\\adjudicated.xlsx",
+ "adjudicated": {
+  "n": 100,
+  "intents": {
+   "Malware Evolution": {
+    "k": 56,
+    "pct": 56.0,
+    "wilson95": [
+     46.2,
+     65.3
+    ],
+    "rates": {
+     "M_changed": {
+      "n": 56,
+      "any_k": 19,
+      "any_pct": 33.9,
+      "mean_local_pct": 21.4,
+      "any_wilson95": [
+       22.9,
+       47.0
+      ]
+     },
+     "RDA_changed": {
+      "n": 56,
+      "any_k": 13,
+      "any_pct": 23.2,
+      "mean_local_pct": 14.5,
+      "any_wilson95": [
+       14.1,
+       35.8
+      ]
+     },
+     "Ns_changed": {
+      "n": 56,
+      "any_k": 36,
+      "any_pct": 64.3,
+      "mean_local_pct": 53.3,
+      "any_wilson95": [
+       51.2,
+       75.5
+      ]
+     },
+     "strings_changed": {
+      "n": 56,
+      "any_k": 37,
+      "any_pct": 66.1,
+      "mean_local_pct": 55.1,
+      "any_wilson95": [
+       53.0,
+       77.1
+      ]
+     },
+     "condition_changed": {
+      "n": 56,
+      "any_k": 28,
+      "any_pct": 50.0,
+      "mean_local_pct": 35.2,
+      "any_wilson95": [
+       37.3,
+       62.7
+      ]
+     },
+     "logic_changed": {
+      "n": 56,
+      "any_k": 42,
+      "any_pct": 75.0,
+      "mean_local_pct": 63.4,
+      "any_wilson95": [
+       62.3,
+       84.5
+      ]
+     },
+     "metadata_changed": {
+      "n": 56,
+      "any_k": 23,
+      "any_pct": 41.1,
+      "mean_local_pct": 36.9,
+      "any_wilson95": [
+       29.2,
+       54.1
+      ]
+     },
+     "metadata_only": {
+      "n": 56,
+      "any_k": 26,
+      "any_pct": 46.4,
+      "mean_local_pct": 36.6,
+      "any_wilson95": [
+       34.0,
+       59.3
+      ]
+     },
+     "AndExpression": {
+      "n": 56,
+      "any_k": 10,
+      "any_pct": 17.9,
+      "mean_local_pct": 10.1,
+      "any_wilson95": [
+       10.0,
+       29.8
+      ]
+     },
+     "IntLiteralExpression": {
+      "n": 56,
+      "any_k": 7,
+      "any_pct": 12.5,
+      "mean_local_pct": 7.4,
+      "any_wilson95": [
+       6.2,
+       23.6
+      ]
+     },
+     "Ns_increased": {
+      "n": 56,
+      "any_k": 35,
+      "any_pct": 62.5,
+      "mean_local_pct": 49.1,
+      "any_wilson95": [
+       49.4,
+       74.0
+      ]
+     },
+     "Ns_decreased": {
+      "n": 56,
+      "any_k": 9,
+      "any_pct": 16.1,
+      "mean_local_pct": 4.2,
+      "any_wilson95": [
+       8.7,
+       27.8
+      ]
+     }
+    },
+    "rules_added_any": {
+     "k": 45,
+     "n": 56
+    },
+    "rules_removed_any": {
+     "k": 13,
+     "n": 56
+    },
+    "alignment": {
+     "criterion": "added strings (Ns increased) or added rules",
+     "k": 52,
+     "n": 56,
+     "pct": 92.9,
+     "wilson95": [
+      83.0,
+      97.2
+     ]
+    },
+    "logic_changed_any": {
+     "k": 42,
+     "n": 56,
+     "pct": 75.0,
+     "wilson95": [
+      62.3,
+      84.5
+     ]
+    },
+    "metadata_only_all_revisions": {
+     "k": 14,
+     "n": 56,
+     "pct": 25.0,
+     "wilson95": [
+      15.5,
+      37.7
+     ]
+    }
+   },
+   "Unknown": {
+    "k": 10,
+    "pct": 10.0,
+    "wilson95": [
+     5.5,
+     17.4
+    ],
+    "rates": {
+     "M_changed": {
+      "n": 10,
+      "any_k": 0,
+      "any_pct": 0.0,
+      "mean_local_pct": 0.0,
+      "any_wilson95": [
+       0.0,
+       27.8
+      ]
+     },
+     "RDA_changed": {
+      "n": 10,
+      "any_k": 0,
+      "any_pct": 0.0,
+      "mean_local_pct": 0.0,
+      "any_wilson95": [
+       0.0,
+       27.8
+      ]
+     },
+     "Ns_changed": {
+      "n": 10,
+      "any_k": 0,
+      "any_pct": 0.0,
+      "mean_local_pct": 0.0,
+      "any_wilson95": [
+       0.0,
+       27.8
+      ]
+     },
+     "strings_changed": {
+      "n": 10,
+      "any_k": 0,
+      "any_pct": 0.0,
+      "mean_local_pct": 0.0,
+      "any_wilson95": [
+       0.0,
+       27.8
+      ]
+     },
+     "condition_changed": {
+      "n": 10,
+      "any_k": 0,
+      "any_pct": 0.0,
+      "mean_local_pct": 0.0,
+      "any_wilson95": [
+       0.0,
+       27.8
+      ]
+     },
+     "logic_changed": {
+      "n": 10,
+      "any_k": 0,
+      "any_pct": 0.0,
+      "mean_local_pct": 0.0,
+      "any_wilson95": [
+       0.0,
+       27.8
+      ]
+     },
+     "metadata_changed": {
+      "n": 10,
+      "any_k": 9,
+      "any_pct": 90.0,
+      "mean_local_pct": 90.0,
+      "any_wilson95": [
+       59.6,
+       98.2
+      ]
+     },
+     "metadata_only": {
+      "n": 10,
+      "any_k": 10,
+      "any_pct": 100.0,
+      "mean_local_pct": 100.0,
+      "any_wilson95": [
+       72.2,
+       100.0
+      ]
+     },
+     "AndExpression": {
+      "n": 10,
+      "any_k": 0,
+      "any_pct": 0.0,
+      "mean_local_pct": 0.0,
+      "any_wilson95": [
+       0.0,
+       27.8
+      ]
+     },
+     "IntLiteralExpression": {
+      "n": 10,
+      "any_k": 0,
+      "any_pct": 0.0,
+      "mean_local_pct": 0.0,
+      "any_wilson95": [
+       0.0,
+       27.8
+      ]
+     },
+     "Ns_increased": {
+      "n": 10,
+      "any_k": 0,
+      "any_pct": 0.0,
+      "mean_local_pct": 0.0,
+      "any_wilson95": [
+       0.0,
+       27.8
+      ]
+     },
+     "Ns_decreased": {
+      "n": 10,
+      "any_k": 0,
+      "any_pct": 0.0,
+      "mean_local_pct": 0.0,
+      "any_wilson95": [
+       0.0,
+       27.8
+      ]
+     }
+    },
+    "rules_added_any": {
+     "k": 0,
+     "n": 10
+    },
+    "rules_removed_any": {
+     "k": 0,
+     "n": 10
+    },
+    "alignment": {
+     "criterion": "changed detection logic (M changed or strings changed)",
+     "k": 0,
+     "n": 10,
+     "pct": 0.0,
+     "wilson95": [
+      0.0,
+      27.8
+     ]
+    },
+    "logic_changed_any": {
+     "k": 0,
+     "n": 10,
+     "pct": 0.0,
+     "wilson95": [
+      0.0,
+      27.8
+     ]
+    },
+    "metadata_only_all_revisions": {
+     "k": 10,
+     "n": 10,
+     "pct": 100.0,
+     "wilson95": [
+      72.2,
+      100.0
+     ]
+    }
+   },
+   "Refactoring": {
+    "k": 13,
+    "pct": 13.0,
+    "wilson95": [
+     7.8,
+     21.0
+    ],
+    "rates": {
+     "M_changed": {
+      "n": 13,
+      "any_k": 1,
+      "any_pct": 7.7,
+      "mean_local_pct": 7.7,
+      "any_wilson95": [
+       1.4,
+       33.3
+      ]
+     },
+     "RDA_changed": {
+      "n": 13,
+      "any_k": 0,
+      "any_pct": 0.0,
+      "mean_local_pct": 0.0,
+      "any_wilson95": [
+       0.0,
+       22.8
+      ]
+     },
+     "Ns_changed": {
+      "n": 13,
+      "any_k": 0,
+      "any_pct": 0.0,
+      "mean_local_pct": 0.0,
+      "any_wilson95": [
+       0.0,
+       22.8
+      ]
+     },
+     "strings_changed": {
+      "n": 13,
+      "any_k": 0,
+      "any_pct": 0.0,
+      "mean_local_pct": 0.0,
+      "any_wilson95": [
+       0.0,
+       22.8
+      ]
+     },
+     "condition_changed": {
+      "n": 13,
+      "any_k": 1,
+      "any_pct": 7.7,
+      "mean_local_pct": 7.7,
+      "any_wilson95": [
+       1.4,
+       33.3
+      ]
+     },
+     "logic_changed": {
+      "n": 13,
+      "any_k": 1,
+      "any_pct": 7.7,
+      "mean_local_pct": 7.7,
+      "any_wilson95": [
+       1.4,
+       33.3
+      ]
+     },
+     "metadata_changed": {
+      "n": 13,
+      "any_k": 11,
+      "any_pct": 84.6,
+      "mean_local_pct": 84.2,
+      "any_wilson95": [
+       57.8,
+       95.7
+      ]
+     },
+     "metadata_only": {
+      "n": 13,
+      "any_k": 12,
+      "any_pct": 92.3,
+      "mean_local_pct": 92.3,
+      "any_wilson95": [
+       66.7,
+       98.6
+      ]
+     },
+     "AndExpression": {
+      "n": 13,
+      "any_k": 1,
+      "any_pct": 7.7,
+      "mean_local_pct": 7.7,
+      "any_wilson95": [
+       1.4,
+       33.3
+      ]
+     },
+     "IntLiteralExpression": {
+      "n": 13,
+      "any_k": 0,
+      "any_pct": 0.0,
+      "mean_local_pct": 0.0,
+      "any_wilson95": [
+       0.0,
+       22.8
+      ]
+     },
+     "Ns_increased": {
+      "n": 13,
+      "any_k": 0,
+      "any_pct": 0.0,
+      "mean_local_pct": 0.0,
+      "any_wilson95": [
+       0.0,
+       22.8
+      ]
+     },
+     "Ns_decreased": {
+      "n": 13,
+      "any_k": 0,
+      "any_pct": 0.0,
+      "mean_local_pct": 0.0,
+      "any_wilson95": [
+       0.0,
+       22.8
+      ]
+     }
+    },
+    "rules_added_any": {
+     "k": 1,
+     "n": 13
+    },
+    "rules_removed_any": {
+     "k": 1,
+     "n": 13
+    },
+    "alignment": {
+     "criterion": "changed detection logic (M changed or strings changed)",
+     "k": 1,
+     "n": 13,
+     "pct": 7.7,
+     "wilson95": [
+      1.4,
+      33.3
+     ]
+    },
+    "logic_changed_any": {
+     "k": 1,
+     "n": 13,
+     "pct": 7.7,
+     "wilson95": [
+      1.4,
+      33.3
+     ]
+    },
+    "metadata_only_all_revisions": {
+     "k": 12,
+     "n": 13,
+     "pct": 92.3,
+     "wilson95": [
+      66.7,
+      98.6
+     ]
+    }
+   },
+   "Optimization": {
+    "k": 8,
+    "pct": 8.0,
+    "wilson95": [
+     4.1,
+     15.0
+    ],
+    "rates": {
+     "M_changed": {
+      "n": 8,
+      "any_k": 3,
+      "any_pct": 37.5,
+      "mean_local_pct": 27.9,
+      "any_wilson95": [
+       13.7,
+       69.4
+      ]
+     },
+     "RDA_changed": {
+      "n": 8,
+      "any_k": 0,
+      "any_pct": 0.0,
+      "mean_local_pct": 0.0,
+      "any_wilson95": [
+       0.0,
+       32.4
+      ]
+     },
+     "Ns_changed": {
+      "n": 8,
+      "any_k": 5,
+      "any_pct": 62.5,
+      "mean_local_pct": 46.3,
+      "any_wilson95": [
+       30.6,
+       86.3
+      ]
+     },
+     "strings_changed": {
+      "n": 8,
+      "any_k": 5,
+      "any_pct": 62.5,
+      "mean_local_pct": 47.0,
+      "any_wilson95": [
+       30.6,
+       86.3
+      ]
+     },
+     "condition_changed": {
+      "n": 8,
+      "any_k": 3,
+      "any_pct": 37.5,
+      "mean_local_pct": 28.2,
+      "any_wilson95": [
+       13.7,
+       69.4
+      ]
+     },
+     "logic_changed": {
+      "n": 8,
+      "any_k": 6,
+      "any_pct": 75.0,
+      "mean_local_pct": 59.5,
+      "any_wilson95": [
+       40.9,
+       92.9
+      ]
+     },
+     "metadata_changed": {
+      "n": 8,
+      "any_k": 2,
+      "any_pct": 25.0,
+      "mean_local_pct": 16.7,
+      "any_wilson95": [
+       7.1,
+       59.1
+      ]
+     },
+     "metadata_only": {
+      "n": 8,
+      "any_k": 4,
+      "any_pct": 50.0,
+      "mean_local_pct": 40.5,
+      "any_wilson95": [
+       21.5,
+       78.5
+      ]
+     },
+     "AndExpression": {
+      "n": 8,
+      "any_k": 2,
+      "any_pct": 25.0,
+      "mean_local_pct": 25.0,
+      "any_wilson95": [
+       7.1,
+       59.1
+      ]
+     },
+     "IntLiteralExpression": {
+      "n": 8,
+      "any_k": 2,
+      "any_pct": 25.0,
+      "mean_local_pct": 25.0,
+      "any_wilson95": [
+       7.1,
+       59.1
+      ]
+     },
+     "Ns_increased": {
+      "n": 8,
+      "any_k": 5,
+      "any_pct": 62.5,
+      "mean_local_pct": 46.2,
+      "any_wilson95": [
+       30.6,
+       86.3
+      ]
+     },
+     "Ns_decreased": {
+      "n": 8,
+      "any_k": 1,
+      "any_pct": 12.5,
+      "mean_local_pct": 0.1,
+      "any_wilson95": [
+       2.2,
+       47.1
+      ]
+     }
+    },
+    "rules_added_any": {
+     "k": 4,
+     "n": 8
+    },
+    "rules_removed_any": {
+     "k": 3,
+     "n": 8
+    },
+    "logic_changed_any": {
+     "k": 6,
+     "n": 8,
+     "pct": 75.0,
+     "wilson95": [
+      40.9,
+      92.9
+     ]
+    },
+    "metadata_only_all_revisions": {
+     "k": 2,
+     "n": 8,
+     "pct": 25.0,
+     "wilson95": [
+      7.1,
+      59.1
+     ]
+    }
+   },
+   "False Positive Suppression": {
+    "k": 13,
+    "pct": 13.0,
+    "wilson95": [
+     7.8,
+     21.0
+    ],
+    "rates": {
+     "M_changed": {
+      "n": 13,
+      "any_k": 5,
+      "any_pct": 38.5,
+      "mean_local_pct": 38.5,
+      "any_wilson95": [
+       17.7,
+       64.5
+      ]
+     },
+     "RDA_changed": {
+      "n": 13,
+      "any_k": 1,
+      "any_pct": 7.7,
+      "mean_local_pct": 7.7,
+      "any_wilson95": [
+       1.4,
+       33.3
+      ]
+     },
+     "Ns_changed": {
+      "n": 13,
+      "any_k": 4,
+      "any_pct": 30.8,
+      "mean_local_pct": 28.2,
+      "any_wilson95": [
+       12.7,
+       57.6
+      ]
+     },
+     "strings_changed": {
+      "n": 13,
+      "any_k": 5,
+      "any_pct": 38.5,
+      "mean_local_pct": 35.9,
+      "any_wilson95": [
+       17.7,
+       64.5
+      ]
+     },
+     "condition_changed": {
+      "n": 13,
+      "any_k": 7,
+      "any_pct": 53.8,
+      "mean_local_pct": 53.8,
+      "any_wilson95": [
+       29.1,
+       76.8
+      ]
+     },
+     "logic_changed": {
+      "n": 13,
+      "any_k": 9,
+      "any_pct": 69.2,
+      "mean_local_pct": 66.7,
+      "any_wilson95": [
+       42.4,
+       87.3
+      ]
+     },
+     "metadata_changed": {
+      "n": 13,
+      "any_k": 2,
+      "any_pct": 15.4,
+      "mean_local_pct": 15.4,
+      "any_wilson95": [
+       4.3,
+       42.2
+      ]
+     },
+     "metadata_only": {
+      "n": 13,
+      "any_k": 5,
+      "any_pct": 38.5,
+      "mean_local_pct": 33.3,
+      "any_wilson95": [
+       17.7,
+       64.5
+      ]
+     },
+     "AndExpression": {
+      "n": 13,
+      "any_k": 6,
+      "any_pct": 46.2,
+      "mean_local_pct": 46.2,
+      "any_wilson95": [
+       23.2,
+       70.9
+      ]
+     },
+     "IntLiteralExpression": {
+      "n": 13,
+      "any_k": 3,
+      "any_pct": 23.1,
+      "mean_local_pct": 23.1,
+      "any_wilson95": [
+       8.2,
+       50.3
+      ]
+     },
+     "Ns_increased": {
+      "n": 13,
+      "any_k": 3,
+      "any_pct": 23.1,
+      "mean_local_pct": 20.0,
+      "any_wilson95": [
+       8.2,
+       50.3
+      ]
+     },
+     "Ns_decreased": {
+      "n": 13,
+      "any_k": 2,
+      "any_pct": 15.4,
+      "mean_local_pct": 8.2,
+      "any_wilson95": [
+       4.3,
+       42.2
+      ]
+     }
+    },
+    "rules_added_any": {
+     "k": 3,
+     "n": 13
+    },
+    "rules_removed_any": {
+     "k": 2,
+     "n": 13
+    },
+    "alignment": {
+     "criterion": "removed strings or rules (Ns decreased or a rule removed) or changed the condition",
+     "k": 10,
+     "n": 13,
+     "pct": 76.9,
+     "wilson95": [
+      49.7,
+      91.8
+     ]
+    },
+    "logic_changed_any": {
+     "k": 9,
+     "n": 13,
+     "pct": 69.2,
+     "wilson95": [
+      42.4,
+      87.3
+     ]
+    },
+    "metadata_only_all_revisions": {
+     "k": 4,
+     "n": 13,
+     "pct": 30.8,
+     "wilson95": [
+      12.7,
+      57.6
+     ]
+    }
+   }
+  },
+  "populations": {
+   "all": {
+    "n": 100,
+    "Malware Evolution": 56,
+    "Unknown": 10,
+    "Refactoring": 13,
+    "Optimization": 8,
+    "False Positive Suppression": 13
+   },
+   "program-generated": {
+    "n": 34,
+    "Malware Evolution": 24,
+    "Unknown": 4,
+    "Refactoring": 2,
+    "Optimization": 1,
+    "False Positive Suppression": 3
+   },
+   "hand-maintained": {
+    "n": 66,
+    "Malware Evolution": 32,
+    "Unknown": 6,
+    "Refactoring": 11,
+    "Optimization": 7,
+    "False Positive Suppression": 10
+   }
+  }
+ }
+}

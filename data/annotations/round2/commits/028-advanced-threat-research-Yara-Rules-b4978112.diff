@@ -1,0 +1,28 @@
+# 028  advanced-threat-research/Yara-Rules  commit b497811290d5177921048585d65fc875ed872b31
+# URL: https://github.com/advanced-threat-research/Yara-Rules/commit/b497811290d5177921048585d65fc875ed872b31
+# Date: 2020-11-02T10:21:10Z
+# Message:
+#   Update RANSOM_Suncrypt.yar
+# Files touched: 1
+#   modified: ransomware/RANSOM_Suncrypt.yar (+2 -2)
+
+--- a/ransomware/RANSOM_Suncrypt.yar
++++ b/ransomware/RANSOM_Suncrypt.yar
+@@ -4,7 +4,7 @@ rule RANSOM_Suncrypt
+     meta:
+ 
+         description = "Rule to detect SunCrypt ransomware"
+-        author = "Marc Rivero | McAfee ATR Team"
++        author = "McAfee ATR Team"
+         date = "2020-10-02"
+         rule_version = "v1"
+         malware_type = "ransomware"
+@@ -29,7 +29,7 @@ rule RANSOM_Suncrypt_decryptor
+    meta:
+ 
+       description = "Rule to detect SunCrypt ransomware decryptor"
+-      author = "Marc Rivero | McAfee ATR Team"
++      author = "McAfee ATR Team"
+       date = "2020-10-02"
+       rule_version = "v1"
+       malware_type = "ransomware"

@@ -1,0 +1,67 @@
+{
+  "total_revisions": 804476,
+  "expected_total": 804476,
+  "total_matches_expected": true,
+  "named_bulk_producers": {
+    "repos": [
+      "roadwy/DefenderYara",
+      "HydraDragonAntivirus/HydraDragonPlatform"
+    ],
+    "per_repo": {
+      "roadwy/DefenderYara": 146796,
+      "HydraDragonAntivirus/HydraDragonPlatform": 85501
+    },
+    "revisions": 232297,
+    "pct": 28.9
+  },
+  "program_generated_or_aggregator": {
+    "repository_count": 12,
+    "repositories": [
+      "HydraDragonAntivirus/HydraDragonPlatform",
+      "JusticeRage/Manalyze",
+      "chainguard-dev/malcontent",
+      "deepfence/yara-rules",
+      "ditekshen/detection",
+      "elastic/protections-artifacts",
+      "malpedia/signator-rules",
+      "mthcht/ThreatHunting-Keywords-yara-rules",
+      "rakovskij-stanislav/pyc_rules",
+      "roadwy/DefenderYara",
+      "shuakabane/stelftools",
+      "thewhiteninja/yarasploit"
+    ],
+    "revisions": 739341,
+    "pct": 91.9
+  },
+  "largest_repository": {
+    "repo": "chainguard-dev/malcontent",
+    "revisions": 329217,
+    "pct": 40.9
+  },
+  "comparison_against_paper": {
+    "named_bulk_producers": {
+      "revisions_paper": 232297,
+      "revisions_computed": 232297,
+      "revisions_match": true,
+      "pct_paper": 28.9,
+      "pct_computed": 28.9
+    },
+    "program_generated_or_aggregator": {
+      "repositories_paper": 12,
+      "repositories_computed": 12,
+      "repositories_match": true,
+      "revisions_paper": 739341,
+      "revisions_computed": 739341,
+      "revisions_match": true,
+      "pct_paper": 91.9,
+      "pct_computed": 91.9
+    },
+    "largest_repository": {
+      "revisions_paper": 329217,
+      "revisions_computed": 329217,
+      "revisions_match": true,
+      "pct_paper": 40.9,
+      "pct_computed": 40.9
+    }
+  }
+}

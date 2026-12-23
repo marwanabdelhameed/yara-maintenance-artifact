@@ -1,0 +1,334 @@
+{
+ "index_rows": 1366512,
+ "old": {
+  "revisions": 804476,
+  "distinct_commits": 2397,
+  "active_repos": 125,
+  "repos_ge100": 24,
+  "repos_ge100_unlabeled": [],
+  "labeled_below100": [],
+  "population_repos": {
+   "aggregator": 2,
+   "program_generated": 10,
+   "hand_maintained": 12,
+   "below_threshold": 101
+  },
+  "populations": {
+   "aggregator": {
+    "population": "aggregator",
+    "revisions": 332849,
+    "metadata_only_pct_v1_count_based": 99.4,
+    "detection_logic_pct_v1_count_based": 0.6,
+    "by_category": {
+     "metadata_only": 330926,
+     "strings_and_condition": 764,
+     "strings_only": 945,
+     "condition_only": 214
+    }
+   },
+   "program_generated": {
+    "population": "program_generated",
+    "revisions": 406492,
+    "metadata_only_pct_v1_count_based": 67.7,
+    "detection_logic_pct_v1_count_based": 32.3,
+    "by_category": {
+     "metadata_only": 275053,
+     "strings_only": 4278,
+     "condition_only": 119632,
+     "strings_and_condition": 7529
+    }
+   },
+   "hand_maintained": {
+    "population": "hand_maintained",
+    "revisions": 64072,
+    "metadata_only_pct_v1_count_based": 94.0,
+    "detection_logic_pct_v1_count_based": 6.0,
+    "by_category": {
+     "metadata_only": 60207,
+     "strings_and_condition": 798,
+     "strings_only": 2718,
+     "condition_only": 349
+    }
+   },
+   "below_threshold": {
+    "population": "below_threshold",
+    "revisions": 1063,
+    "metadata_only_pct_v1_count_based": 67.8,
+    "detection_logic_pct_v1_count_based": 32.2,
+    "by_category": {
+     "metadata_only": 721,
+     "strings_only": 122,
+     "strings_and_condition": 155,
+     "condition_only": 65
+    }
+   }
+  },
+  "population_share_pct": {
+   "aggregator": 41.4,
+   "program_generated": 50.5,
+   "hand_maintained": 8.0,
+   "below_threshold": 0.1
+  },
+  "infection_scanner_revisions": 26034,
+  "hand_detection_logic_quartiles": {
+   "n": 12,
+   "median": 13.4,
+   "q1": 4.1,
+   "q3": 20.2
+  },
+  "bulk_two": {
+   "revisions": 232297,
+   "pct": 28.9
+  },
+  "pg_or_agg": {
+   "repos": 12,
+   "revisions": 739341,
+   "pct": 91.9
+  },
+  "largest_repo": {
+   "repo": "chainguard-dev/malcontent",
+   "revisions": 329217,
+   "pct": 40.9
+  },
+  "meta_ops": {
+   "Meta Key Modified": 636502,
+   "Tags Added": 1593,
+   "Meta Key Added": 36185,
+   "Meta Key Removed": 12136,
+   "Tags Removed": 1036
+  },
+  "meta_keys_top10": [
+   [
+    "source_url",
+    303488
+   ],
+   [
+    "license_url",
+    298479
+   ],
+   [
+    "description",
+    130628
+   ],
+   [
+    "aliases",
+    102148
+   ],
+   [
+    "date",
+    39976
+   ],
+   [
+    "reference",
+    31988
+   ],
+   [
+    "objfiles",
+    26672
+   ],
+   [
+    "logic_hash",
+    24137
+   ],
+   [
+    "id",
+    18378
+   ],
+   [
+    "malpedia_rule_date",
+    17280
+   ]
+  ],
+  "rq4": {
+   "records": 6909,
+   "largest_two": [
+    4191,
+    951
+   ],
+   "largest_two_share_pct": 74.4,
+   "me_align": [
+    52,
+    56
+   ],
+   "fps_align": [
+    10,
+    13
+   ]
+  }
+ },
+ "path": {
+  "revisions": 1366512,
+  "distinct_commits": 2397,
+  "active_repos": 125,
+  "repos_ge100": 24,
+  "repos_ge100_unlabeled": [],
+  "labeled_below100": [],
+  "population_repos": {
+   "aggregator": 2,
+   "program_generated": 10,
+   "hand_maintained": 12,
+   "below_threshold": 101
+  },
+  "populations": {
+   "aggregator": {
+    "population": "aggregator",
+    "revisions": 332934,
+    "metadata_only_pct_v1_count_based": 99.4,
+    "detection_logic_pct_v1_count_based": 0.6,
+    "by_category": {
+     "metadata_only": 330999,
+     "strings_and_condition": 775,
+     "strings_only": 946,
+     "condition_only": 214
+    }
+   },
+   "program_generated": {
+    "population": "program_generated",
+    "revisions": 968436,
+    "metadata_only_pct_v1_count_based": 86.3,
+    "detection_logic_pct_v1_count_based": 13.7,
+    "by_category": {
+     "metadata_only": 835718,
+     "strings_only": 4938,
+     "condition_only": 120169,
+     "strings_and_condition": 7611
+    }
+   },
+   "hand_maintained": {
+    "population": "hand_maintained",
+    "revisions": 64072,
+    "metadata_only_pct_v1_count_based": 94.0,
+    "detection_logic_pct_v1_count_based": 6.0,
+    "by_category": {
+     "metadata_only": 60207,
+     "strings_and_condition": 798,
+     "strings_only": 2718,
+     "condition_only": 349
+    }
+   },
+   "below_threshold": {
+    "population": "below_threshold",
+    "revisions": 1070,
+    "metadata_only_pct_v1_count_based": 67.6,
+    "detection_logic_pct_v1_count_based": 32.4,
+    "by_category": {
+     "metadata_only": 723,
+     "strings_only": 125,
+     "strings_and_condition": 155,
+     "condition_only": 67
+    }
+   }
+  },
+  "population_share_pct": {
+   "aggregator": 24.4,
+   "program_generated": 70.9,
+   "hand_maintained": 4.7,
+   "below_threshold": 0.1
+  },
+  "infection_scanner_revisions": 26034,
+  "hand_detection_logic_quartiles": {
+   "n": 12,
+   "median": 13.4,
+   "q1": 4.1,
+   "q3": 20.2
+  },
+  "bulk_two": {
+   "revisions": 232297,
+   "pct": 17.0
+  },
+  "pg_or_agg": {
+   "repos": 12,
+   "revisions": 1301370,
+   "pct": 95.2
+  },
+  "largest_repo": {
+   "repo": "shuakabane/stelftools",
+   "revisions": 683162,
+   "pct": 50.0
+  },
+  "meta_ops": {
+   "Meta Key Modified": 1082609,
+   "Tags Added": 1611,
+   "Meta Key Added": 143685,
+   "Meta Key Removed": 12151,
+   "Tags Removed": 1050
+  },
+  "meta_keys_top10": [
+   [
+    "aliases",
+    455202
+   ],
+   [
+    "source_url",
+    303488
+   ],
+   [
+    "license_url",
+    298479
+   ],
+   [
+    "objfiles",
+    143390
+   ],
+   [
+    "description",
+    130632
+   ],
+   [
+    "type",
+    118976
+   ],
+   [
+    "date",
+    39976
+   ],
+   [
+    "reference",
+    31988
+   ],
+   [
+    "logic_hash",
+    24137
+   ],
+   [
+    "id",
+    18378
+   ]
+  ],
+  "rq4": {
+   "records": 11403,
+   "largest_two": [
+    8678,
+    951
+   ],
+   "largest_two_share_pct": 84.4,
+   "me_align": [
+    52,
+    56
+   ],
+   "fps_align": [
+    10,
+    13
+   ]
+  }
+ },
+ "old_key_controls": {
+  "revisions_804476": true,
+  "agg_332849": true,
+  "pg_406492": true,
+  "hand_64072": true,
+  "below_1063": true,
+  "proxy_0.6_32.3_6.0_32.2": true,
+  "median_13.4_4.1_20.2": true,
+  "bulk_28.9": true,
+  "pgagg_91.9": true,
+  "largest_40.9": true,
+  "meta_ops": true,
+  "source_url_303488_license_298479": true,
+  "commits_2397": true,
+  "active_125": true,
+  "infection_26034": true,
+  "rq4_6909_4191_951": true,
+  "rq4_me_52_56_fps_10_13": true
+ }
+}

@@ -1,0 +1,490 @@
+# 045  elastic/protections-artifacts  commit ed91a18f6e6b2c95e1ffca8a5313b3ef3a4447b0
+# URL: https://github.com/elastic/protections-artifacts/commit/ed91a18f6e6b2c95e1ffca8a5313b3ef3a4447b0
+# Date: 2025-05-28T13:05:53Z
+# Message:
+#   Updating artifacts
+# Files touched: 14
+#   added: yara/rules/Multi_Trojan_EmpirGo.yar (+23 -0)
+#   added: yara/rules/Multi_Trojan_Goffloader.yar (+20 -0)
+#   modified: yara/rules/Windows_Generic_Threat.yar (+61 -0)
+#   added: yara/rules/Windows_Hacktool_Nimhawk.yar (+23 -0)
+#   added: yara/rules/Windows_Ransomware_Vgod.yar (+27 -0)
+#   added: yara/rules/Windows_Trojan_ACRStealer.yar (+24 -0)
+#   modified: yara/rules/Windows_Trojan_Cryptbot.yar (+29 -0)
+#   modified: yara/rules/Windows_Trojan_Gh0st.yar (+32 -0)
+#   added: yara/rules/Windows_Trojan_KoiLoader.yar (+25 -0)
+#   added: yara/rules/Windows_Trojan_Latrodectus.yar (+29 -0)
+#   added: yara/rules/Windows_Trojan_LegionLoader.yar (+20 -0)
+#   modified: yara/rules/Windows_Trojan_Metasploit.yar (+38 -0)
+#   modified: yara/rules/Windows_Trojan_WarmCookie.yar (+25 -0)
+#   added: yara/rules/Windows_Trojan_Winos.yar (+29 -0)
+
+--- a/yara/rules/Multi_Trojan_EmpirGo.yar
++++ b/yara/rules/Multi_Trojan_EmpirGo.yar
+@@ -0,0 +1,23 @@
++rule Multi_Trojan_EmpirGo_38a23b2c {
++    meta:
++        author = "Elastic Security"
++        id = "38a23b2c-574b-40a4-9cc7-b25e64ca83fa"
++        fingerprint = "856d1a8ac1c5d117656a1ad1f47cba379fa1612252d6e3900fed8103474db8a3"
++        creation_date = "2025-04-23"
++        last_modified = "2025-05-27"
++        threat_name = "Multi.Trojan.EmpirGo"
++        reference_sample = "c233aa4d7a672f08f6375f68e1f153d11e8e73df5adf72325a2e1a272f0428fc"
++        severity = 100
++        arch_context = "x86, arm64"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "multi"
++    strings:
++        $a1 = "EmpirGo/agent.(*MainAgent)."
++        $b1 = "MissedCheckins"
++        $b2 = "ReadDataDirBaseRels"
++        $b3 = "getRandomSleepTime"
++    condition:
++        $a1 or all of ($b*)
++}
++
+--- a/yara/rules/Multi_Trojan_Goffloader.yar
++++ b/yara/rules/Multi_Trojan_Goffloader.yar
+@@ -0,0 +1,20 @@
++rule Multi_Trojan_Goffloader_d1f4201e {
++    meta:
++        author = "Elastic Security"
++        id = "d1f4201e-74ce-4f72-a661-47c2fb993623"
++        fingerprint = "f8457fca4d8307639839199ef5fd01c8a5ad425dd341b3a5f8e5a6a9fad16329"
++        creation_date = "2025-04-23"
++        last_modified = "2025-05-27"
++        threat_name = "Multi.Trojan.Goffloader"
++        reference_sample = "c233aa4d7a672f08f6375f68e1f153d11e8e73df5adf72325a2e1a272f0428fc"
++        severity = 100
++        arch_context = "x86, arm64"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "multi"
++    strings:
++        $a = "praetorian-inc/goffloader/src/memory.ReadUIntFromPtr"
++    condition:
++        all of them
++}
++
+--- a/yara/rules/Windows_Generic_Threat.yar
++++ b/yara/rules/Windows_Generic_Threat.yar
+@@ -770,6 +770,27 @@ rule Windows_Generic_Threat_0350ed31 {
+         all of them
+ }
+ 
++rule Windows_Generic_Threat_13236f14 {
++    meta:
++        author = "Elastic Security"
++        id = "13236f14-3557-4ad9-aa19-78e79b2efd4e"
++        fingerprint = "8b05f1cd70c604619f0f45467da05efa7a01a9dd49cd4e3e7fc22de814489932"
++        creation_date = "2024-01-08"
++        last_modified = "2025-05-27"
++        threat_name = "Windows.Generic.Threat"
++        reference_sample = "a46bbcce396495c513190b272d3bc43d6579a201f5e8d103628c62888a82fa8b"
++        severity = 50
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "windows"
++    strings:
++        $a1 = { 48 83 EC 20 48 89 CB 48 89 D6 48 89 D8 48 63 40 3C 48 8D 04 03 8B 80 88 00 00 00 4C 8D 34 18 4D 33 ED 48 33 FF 41 8B 46 20 48 8D 04 18 41 8B CD 03 C9 03 C9 8B C9 8B 04 08 48 8D 04 18 48 89 C1 }
++        $b1 = "Trojan.Fabookie.Gen."
++    condition:
++        $a1 and not $b1
++}
++
+ rule Windows_Generic_Threat_a1cef0cd {
+     meta:
+         author = "Elastic Security"
+@@ -3682,3 +3703,43 @@ rule Windows_Generic_Threat_2f726f2d {
+         all of them
+ }
+ 
++rule Windows_Generic_Threat_23ead7ed {
++    meta:
++        author = "Elastic Security"
++        id = "23ead7ed-72d7-43d8-a840-7babf77b3a40"
++        fingerprint = "14c76873b8b58c5bffd18790ae9c43170313766b55b725dc5ccd4abcf1e28d3a"
++        creation_date = "2025-01-07"
++        last_modified = "2025-05-27"
++        threat_name = "Windows.Generic.Threat"
++        reference_sample = "0bcd82ed4ea3e12cbaabc50df612d48078604e4d0985e9a240afc24630afa4d7"
++        severity = 50
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "windows"
++    strings:
++        $a1 = { 64 8B 0D 14 00 00 00 8B 89 00 00 00 00 3B 61 08 0F 86 6D 01 00 00 83 EC 18 8B 44 24 1C 89 04 24 0F B6 4C 24 20 0F B6 C9 89 4C 24 04 8B 4C 24 24 89 4C 24 08 8B 4C 24 28 89 4C 24 0C 8B 4C 24 2C }
++    condition:
++        all of them
++}
++
++rule Windows_Generic_Threat_3055c14a {
++    meta:
++        author = "Elastic Security"
++        id = "3055c14a-3c32-4f42-8ea0-4a6add8174bc"
++        fingerprint = "de7955235c4dac09ef5ae7228ef5cc8205c17e441132e77dee3697629d9824f0"
++        creation_date = "2025-01-09"
++        last_modified = "2025-05-27"
++        threat_name = "Windows.Generic.Threat"
++        reference_sample = "69e0e00babc6365144a98c2866353ef973b7dfe69ae37068f807d4b12c017161"
++        severity = 50
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "windows"
++    strings:
++        $a1 = { 48 81 EC E0 00 00 00 48 8B F1 ?? ?? ?? ?? ?? ?? 48 63 F8 85 C0 75 11 48 8B B4 24 F8 00 00 00 48 81 C4 E0 00 00 00 5F C3 8D 47 01 48 89 9C 24 F0 00 00 00 48 63 C8 B8 02 00 00 00 48 F7 E1 }
++    condition:
++        all of them
++}
++
+--- a/yara/rules/Windows_Hacktool_Nimhawk.yar
++++ b/yara/rules/Windows_Hacktool_Nimhawk.yar
+@@ -0,0 +1,23 @@
++rule Windows_Hacktool_Nimhawk_cdcc3540 {
++    meta:
++        author = "Elastic Security"
++        id = "cdcc3540-1147-4ff8-bcd1-3d139332be42"
++        fingerprint = "36d406ef96f5f315a368272310aae0c446d5e896436acfc1026825fbbd983d48"
++        creation_date = "2025-04-25"
++        last_modified = "2025-05-27"
++        threat_name = "Windows.Hacktool.Nimhawk"
++        reference_sample = "39381b1eeddcb05084480e3afe525d4c3c304c768a0c0da71118ff4cd6a4219c"
++        severity = 100
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "windows"
++    strings:
++        $s1 = "NimHawk"
++        $s2 = "BeaconInjectTemporaryProcess"
++        $s3 = "BeaconSpawnTemporaryProcess"
++        $s4 = "getImplantIDFromRegistry"
++    condition:
++        all of them
++}
++
+--- a/yara/rules/Windows_Ransomware_Vgod.yar
++++ b/yara/rules/Windows_Ransomware_Vgod.yar
+@@ -0,0 +1,27 @@
++rule Windows_Ransomware_Vgod_86a877fd {
++    meta:
++        author = "Elastic Security"
++        id = "86a877fd-d140-4df4-bdfc-d9716ef6f94a"
++        fingerprint = "70d8ecc6e2cf8a895672c11851c78eea635303190bd0db71fa9ed481b3f56cf2"
++        creation_date = "2025-02-18"
++        last_modified = "2025-05-27"
++        threat_name = "Windows.Ransomware.Vgod"
++        reference_sample = "241c3b02a8e7d5a2b9c99574c28200df2a0f8c8bd7ba4d262e6aa8ed1211ba1f"
++        severity = 100
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "windows"
++    strings:
++        $a1 = "Vgod-Ransomware/configuration.init" fullword
++        $a2 = "Vgod-Ransomware/encryption.EncryptFile" fullword
++        $a3 = "/Vgod-Ransomware/Vgod-Ransomware/Encryptor/encryption/encryption.go" fullword
++        $a4 = "main.removeBuiltExe" fullword
++        $a5 = "Contact Mail: vgod@ro.ru" fullword
++        $a6 = "Vgod-Built.exe" fullword
++        $a7 = "indicate your ID and if you want attach 2-3 infected files to generate a private key and compile the decryptor" fullword
++        $a8 = "--------- Attention ---------\nDo not rename encrypted files." fullword
++    condition:
++        3 of them
++}
++
+--- a/yara/rules/Windows_Trojan_ACRStealer.yar
++++ b/yara/rules/Windows_Trojan_ACRStealer.yar
+@@ -0,0 +1,24 @@
++rule Windows_Trojan_ACRStealer_f9728d76 {
++    meta:
++        author = "Elastic Security"
++        id = "f9728d76-0b57-4a4f-93de-9d8590301416"
++        fingerprint = "61a0b822feaace59d95c3b2d156be9d66cd951ecd872b4c02fd7e54320a37385"
++        creation_date = "2025-05-01"
++        last_modified = "2025-05-27"
++        threat_name = "Windows.Trojan.ACRStealer"
++        reference_sample = "120316ecaf06b76a564ce42e11f7074c52df6d79b85d3526c5b4e9f362d2f1c2"
++        severity = 100
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "windows"
++    strings:
++        $a1 = { 55 8B EC 51 0F B6 45 ?? 83 F8 30 7C ?? 0F B6 4D ?? 83 F9 39 7E ?? 0F B6 55 ?? 83 FA 41 7C ?? 0F B6 45 ?? 83 F8 5A 7E ?? 0F B6 4D ?? 83 F9 61 7C ?? 0F B6 55 ?? 83 FA 7A 7E ?? 0F B6 45 ?? 83 F8 2B 74 ?? 0F B6 4D ?? 83 F9 2F 74 ?? C7 45 ?? ?? ?? ?? ?? EB ?? C7 45 }
++        $a2 = "Error: no GetSystemMetrics" ascii fullword
++        $a3 = "Error: no user32.dll" ascii fullword
++        $a4 = { 8B ?? 24 C7 ?? ?? ?? ?? ?? 8B ?? F8 5? E8 ?? ?? ?? ?? 83 C4 04 8B ?? FC 5? FF 15 ?? ?? ?? ?? 33 C0 E9 }
++        $a5 = { B8 ?? ?? ?? ?? EB ?? EB ?? B8 ?? ?? ?? ?? EB ?? 83 7D ?? 06 75 ?? 83 7D ?? 03 75 ?? B8 ?? ?? ?? ?? EB ?? 83 7D ?? 02 75 ?? B8 ?? ?? ?? ?? EB ?? 83 7D ?? 01 75 ?? B8 ?? ?? ?? ?? EB ?? 83 7D ?? 00 75 }
++    condition:
++        3 of them
++}
++
+--- a/yara/rules/Windows_Trojan_Cryptbot.yar
++++ b/yara/rules/Windows_Trojan_Cryptbot.yar
+@@ -22,3 +22,32 @@ rule Windows_Trojan_Cryptbot_489a6562 {
+         all of them
+ }
+ 
++rule Windows_Trojan_Cryptbot_b5ba0d9f {
++    meta:
++        author = "Elastic Security"
++        id = "b5ba0d9f-9a50-4202-9a7a-19dd1fc002db"
++        fingerprint = "4f13083b597b3093ee7a0802e3fb5be82f95b526d03403bc0c8c29a07d3191d6"
++        creation_date = "2025-02-14"
++        last_modified = "2025-05-27"
++        threat_name = "Windows.Trojan.Cryptbot"
++        reference_sample = "ec0d356acab765845f3a575925bcf37bb123d9e31a7d715a40ab9a45c8ab9747"
++        severity = 100
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "windows"
++    strings:
++        $a1 = "verifying oof" fullword
++        $a2 = "Memory allocation failed for passw1." fullword
++        $a3 = "curl_easy_perform() failed: %s" fullword
++        $a4 = "vbox_first" fullword
++        $a5 = "No 'filename=' found in the Content-Disposition header." fullword
++        $a6 = "after json obj2" fullword
++        $a7 = "password len %d and %d" fullword
++        $a8 = "Attempting to download file (attempt %d)..." fullword
++        $a9 = "Combined password: '%s'" fullword
++        $a10 = "before run request" fullword
++    condition:
++        6 of them
++}
++
+--- a/yara/rules/Windows_Trojan_Gh0st.yar
++++ b/yara/rules/Windows_Trojan_Gh0st.yar
+@@ -22,3 +22,35 @@ rule Windows_Trojan_Gh0st_ee6de6bc {
+         all of them
+ }
+ 
++rule Windows_Trojan_Gh0st_9e4bb0ce {
++    meta:
++        author = "Elastic Security"
++        id = "9e4bb0ce-b1ed-45dc-8d86-943eb76f0bb4"
++        fingerprint = "4fb0eafc58972ef6fef87a88e43ae320420d760f545a66aab28dc3a65f629631"
++        creation_date = "2025-05-08"
++        last_modified = "2025-05-27"
++        threat_name = "Windows.Trojan.Gh0st"
++        reference_sample = "2d93a17f04bf2fcd51c2142043af3840895ae7ba43909a26420c4879d214a3c3"
++        severity = 100
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "windows"
++    strings:
++        $a1 = "PluginMe" ascii fullword
++        $a2 = "\\cmd.exe -Puppet" ascii fullword
++        $a3 = "ERROR 1" ascii fullword
++        $a4 = "ERROR 2" ascii fullword
++        $a5 = "AYAgent.aye" ascii fullword
++        $a6 = "mssecess.exe" ascii fullword
++        $a7 = "shell\\open\\command" ascii fullword
++        $a8 = "WinSta0\\Default" ascii fullword
++        $a9 = { C6 44 24 ?? 53 C6 44 24 ?? 74 C6 44 24 ?? 61 C6 44 24 ?? 30 C6 44 24 ?? 5C }
++        $a10 = { C6 44 24 ?? 41 C6 44 24 ?? 6C C6 44 24 ?? 69 C6 44 24 ?? 63 C6 44 24 ?? 61 C6 44 24 ?? 74 C6 44 24 ?? 69 }
++        $a11 = { C6 44 24 ?? 2F C6 44 24 ?? 34 C6 44 24 ?? 2E C6 44 24 ?? 30 C6 44 24 ?? 20 C6 44 24 ?? 28 C6 44 24 ?? 63 }
++        $a12 = "%c%c%c%c%c%c" ascii fullword
++        $a13 = { 25 2D 32 34 73 20 25 2D 31 35 00 }
++    condition:
++        5 of them
++}
++
+--- a/yara/rules/Windows_Trojan_KoiLoader.yar
++++ b/yara/rules/Windows_Trojan_KoiLoader.yar
+@@ -0,0 +1,25 @@
++rule Windows_Trojan_KoiLoader_1131bc57 {
++    meta:
++        author = "Elastic Security"
++        id = "1131bc57-69f5-466f-859a-bc7e74bf78cc"
++        fingerprint = "1a62d483f76259bc6531a11a2d5de7171298341586b41c3f28b6e3561701844a"
++        creation_date = "2025-03-05"
++        last_modified = "2025-05-27"
++        threat_name = "Windows.Trojan.KoiLoader"
++        reference_sample = "cea8d5807cff4a8b639cdc801c2fa43d1268cf232ebec6a182dd6f6247cd9493"
++        severity = 100
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "windows"
++    strings:
++        $str_1 = "%s|%d.%d (%d)|%s|%s|%S" fullword
++        $str_2 = "%d|%s|%.16s|" fullword
++        $str_3 = "%%ProgramData%%\\r%Sr.js" wide fullword
++        $str_4 = "sd4.ps1" wide fullword
++        $str_5 = "sd2.ps1" wide fullword
++        $str_6 = { 4A 65 6E 6E 69 66 65 72 20 4C 6F 70 65 7A 20 26 20 50 69 74 62 75 6C 6C 20 2D 20 4F 6E 20 54 68 65 20 46 6C 6F 6F 72 0D 0A 42 65 79 6F 6E 63 65 20 2D 20 48 61 6C 6F 00 }
++    condition:
++        3 of them
++}
++
+--- a/yara/rules/Windows_Trojan_Latrodectus.yar
++++ b/yara/rules/Windows_Trojan_Latrodectus.yar
+@@ -0,0 +1,29 @@
++rule Windows_Trojan_Latrodectus_841ff697 {
++    meta:
++        author = "Elastic Security"
++        id = "841ff697-f389-497a-b813-3b9e19cba26e"
++        fingerprint = "66285582e63dd5e444fd18a5d3bafcd00eefbf5f7fda3ee72045e92707a3976c"
++        creation_date = "2024-03-13"
++        last_modified = "2025-05-27"
++        threat_name = "Windows.Trojan.Latrodectus"
++        reference_sample = "aee22a35cbdac3f16c3ed742c0b1bfe9739a13469cf43b36fb2c63565111028c"
++        severity = 100
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "windows"
++    strings:
++        $Str1 = { 48 83 EC 38 C6 44 24 20 73 C6 44 24 21 63 C6 44 24 22 75 C6 44 24 23 62 C6 44 24 24 }
++        $crc32_loadlibrary = { 48 89 44 24 40 EB 02 EB 90 48 8B 4C 24 20 E8 ?? ?? FF FF 48 8B 44 24 40 48 81 C4 E8 02 00 00 C3 }
++        $delete_self = { 44 24 68 BA 03 00 00 00 48 8B 4C 24 48 FF 15 ED D1 00 00 85 C0 75 14 48 8B 4C 24 50 E8 ?? ?? 00 00 B8 FF FF FF FF E9 A6 00 }
++        $Str4 = { 89 44 24 44 EB 1F C7 44 24 20 00 00 00 00 45 33 C9 45 33 C0 33 D2 48 8B 4C 24 48 FF 15 7E BB 00 00 89 44 24 44 83 7C 24 44 00 75 02 EB 11 48 8B 44 24 48 EB 0C 33 C0 85 C0 0F 85 10 FE FF FF 33 }
++        $handler_check = { 83 BC 24 D8 01 00 00 12 74 36 83 BC 24 D8 01 00 00 0E 74 2C 83 BC 24 D8 01 00 00 0C 74 22 83 BC 24 D8 01 00 00 0D 74 18 83 BC 24 D8 01 00 00 0F 74 0E 83 BC 24 D8 01 00 00 04 0F 85 44 02 00 00 }
++        $hwid_calc = { 48 89 4C 24 08 48 8B 44 24 08 69 00 0D 66 19 00 48 8B 4C 24 08 89 01 48 8B 44 24 08 8B 00 C3 }
++        $string_decrypt = { 89 44 24 ?? 48 8B 44 24 ?? 0F B7 40 ?? 8B 4C 24 ?? 33 C8 8B C1 66 89 44 24 ?? 48 8B 44 24 ?? 48 83 C0 ?? 48 89 44 24 ?? 33 C0 66 89 44 24 ?? EB }
++        $campaign_fnv = { 48 03 C8 48 8B C1 48 39 44 24 08 73 1E 48 8B 44 24 08 0F BE 00 8B 0C 24 33 C8 8B C1 89 04 24 69 04 24 93 01 00 01 89 04 24 EB BE }
++        $sleep = { 81 BC 24 ?? ?? ?? ?? 08 07 00 00 7D ?? B9 64 00 00 00 E8 }
++        $timeout = { B9 96 00 00 00 F7 F1 8B C2 05 C2 01 00 00 69 C0 E8 03 00 00 }
++    condition:
++        3 of them
++}
++
+--- a/yara/rules/Windows_Trojan_LegionLoader.yar
++++ b/yara/rules/Windows_Trojan_LegionLoader.yar
+@@ -0,0 +1,20 @@
++rule Windows_Trojan_LegionLoader_9699226a {
++    meta:
++        author = "Elastic Security"
++        id = "9699226a-3299-41c0-8a56-bb9c2db967eb"
++        fingerprint = "ff05b5b2a1b05769ba6cb7ba1feccf093d27928b578601c6d038ec51b3caa0db"
++        creation_date = "2025-05-01"
++        last_modified = "2025-05-27"
++        threat_name = "Windows.Trojan.LegionLoader"
++        reference_sample = "45670ffa9b24542ae84e3c9eb5ce609c2bcd29129215a7f37eb74b6211e32b22"
++        severity = 100
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "windows"
++    strings:
++        $a = { 55 8B EC 83 EC 14 89 4D FC C7 45 F4 00 00 00 00 8D 45 F4 50 8B 4D FC 51 8D 4D EC E8 ?? ?? ?? ?? 8B 55 08 52 8D 4D EC E8 ?? ?? ?? ?? 8B 4D FC E8 DC 0A 00 00 0F B6 C0 85 C0 74 08 0F B6 4D 0C }
++    condition:
++        all of them
++}
++
+--- a/yara/rules/Windows_Trojan_Metasploit.yar
++++ b/yara/rules/Windows_Trojan_Metasploit.yar
+@@ -371,3 +371,41 @@ rule Windows_Trojan_Metasploit_47f5d54a {
+         any of them
+ }
+ 
++rule Windows_Trojan_Metasploit_0cc81460 {
++    meta:
++        author = "Elastic Security"
++        id = "0cc81460-f4bf-4f7d-952d-49396ac0d3e0"
++        fingerprint = "96651309f4b9b1643cf49086411562510182a9b777b167ff64792734df2eb294"
++        creation_date = "2025-05-02"
++        last_modified = "2025-05-27"
++        threat_name = "Windows.Trojan.Metasploit"
++        severity = 100
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "windows"
++    strings:
++        $a1 = /\x64\x8B\x52\x30.{1,30}\x7C\x02\x2C\x20\xC1\xCF\x0D.{40,80}\x75\xF4\x03\x7D\xF8\x3B\x7D\x24\x75\xE0/
++    condition:
++        all of them
++}
++
++rule Windows_Trojan_Metasploit_1ca1e384 {
++    meta:
++        author = "Elastic Security"
++        id = "1ca1e384-267b-49d8-ab4c-fb311892a07c"
++        fingerprint = "a04268061fc4680058a374ede37f91aa8b85a06da67a4c4d81dae256c72e25db"
++        creation_date = "2025-05-02"
++        last_modified = "2025-05-27"
++        threat_name = "Windows.Trojan.Metasploit"
++        severity = 100
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "windows"
++    strings:
++        $a = { 48 01 D0 66 81 78 18 0B 02 0F 85 72 00 00 00 8B 80 88 00 00 00 48 85 C0 74 67 48 01 D0 }
++    condition:
++        all of them
++}
++
+--- a/yara/rules/Windows_Trojan_WarmCookie.yar
++++ b/yara/rules/Windows_Trojan_WarmCookie.yar
+@@ -56,3 +56,28 @@ rule Windows_Trojan_WarmCookie_e8cd480d {
+         4 of them
+ }
+ 
++rule Windows_Trojan_WarmCookie_344e4d3f {
++    meta:
++        author = "Elastic Security"
++        id = "344e4d3f-55fb-4ad3-893b-32bd2ce50a06"
++        fingerprint = "31f78ec5c1816e32e29e505d5d4980ebe7321652b22c2e77e14d205dd8941207"
++        creation_date = "2025-02-26"
++        last_modified = "2025-05-27"
++        threat_name = "Windows.Trojan.WarmCookie"
++        reference = "https://www.elastic.co/security-labs/dipping-into-danger"
++        reference_sample = "46733541444536d7b64d25e709f1432eb844569eb7473800c2f1998617022d15"
++        severity = 100
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "windows"
++    strings:
++        $seq1 = { B9 E8 03 00 00 FF 15 }
++        $seq2 = { B9 10 27 00 00 FF 15 A2 D0 00 00 }
++        $seq3 = { 3D B7 00 00 00 74 16 }
++        $seq4 = { C7 84 24 74 02 00 00 A0 05 00 00 }
++        $seq5 = { BE 1C 00 00 00 81 7C 24 5C EF 55 00 00 }
++    condition:
++        4 of them
++}
++
+--- a/yara/rules/Windows_Trojan_Winos.yar
++++ b/yara/rules/Windows_Trojan_Winos.yar
+@@ -0,0 +1,29 @@
++rule Windows_Trojan_Winos_464b8a2e {
++    meta:
++        author = "Elastic Security"
++        id = "464b8a2e-851c-45eb-89fe-ea265b01514a"
++        fingerprint = "e626d858981a4f44d63d61f124413e617e1b63755b10dd3089805758bc809b01"
++        creation_date = "2025-05-08"
++        last_modified = "2025-05-27"
++        threat_name = "Windows.Trojan.Winos"
++        reference_sample = "ea57f741eeb76fb77cd84fbb1ff7b33d00772b751d20cbc0ce8dc3278db141af"
++        severity = 100
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "windows"
++    strings:
++        $a1 = "CLSID\\{%.8X-%.4X-%.4X-%.2X%.2X-%.2X%.2X%.2X%.2X%.2X%.2X}" wide fullword
++        $a2 = "d33f351a4aeea5e608853d1a56661059" wide fullword
++        $a3 = "%s-%04d%02d%02d-%02d%02d%02d.dmp" wide fullword
++        $a4 = "Windows\\System32\\tracerpt.exe" wide fullword
++        $a5 = "Software\\Tencent\\Plugin\\VAS" wide fullword
++        $a6 = "onlyloadinmyself" wide fullword
++        $a7 = "IpDatespecial" wide fullword
++        $a8 = "IpDates_info" wide fullword
++        $a9 = "Console\\0" wide fullword
++        $a10 = "Console\\1" wide fullword
++    condition:
++        4 of them
++}
++

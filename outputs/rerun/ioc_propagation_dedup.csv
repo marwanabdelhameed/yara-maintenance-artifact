@@ -1,0 +1,397 @@
+commit_sha,n_rules_total,n_rules_with_adds,n_shared_string_groups,top_string,top_string_n_rules,top_string_coverage,top_string_type,top_match_type,has_mass_propagation
+10ec790e10998317acbf18a0ff467e6ec08467bb,28,3,1,VEN_80EE,2.0,0.0714,text,exact,False
+b7a2ff54390b51ea223a0e3ac86a9449272e4976,3,3,0,,,,,,False
+262b10c094b4627057dfebb8f4eba7574ea1a0b7,5,4,0,,,,,,False
+420245026e1b70b2570c61de190f3dd1376d5840,2,2,0,,,,,,False
+2b3dea381634cafead9682359c0e3aa801c4d02c,10,2,0,,,,,,False
+daebe4c3da01a267d773fee549c7d65f468ba629,2,2,0,,,,,,False
+3ae91b456057009cbcd4f1db635fb91957bef9b2,2,2,0,,,,,,False
+86b8849ccb646b9eed94252fd7bd91a3ecc32a2c,15,4,0,,,,,,False
+5d9741660aff4761c9d7a78f20eeab138de77972,18,13,0,,,,,,False
+9131d849537c5c22e5acb04b13b3b07f260ab088,12,9,0,,,,,,False
+8338ba41d6bb8825eb8f328c947717e80d1ef258,13,9,1,Win32.Registry,2.0,0.1538,text,exact,False
+e56e046ea04022500f03377e7003c16c66f7c187,4,2,0,,,,,,False
+b1d94567ff4554066fe42c1b1bbb6e9a926143e1,2,2,0,,,,,,False
+677a7c9cff84587738f4abd580f6bcdd8104d574,2,2,0,,,,,,False
+06f653bc41761544a6e78e66fcd835894a82eff4,2,2,0,,,,,,False
+3b3fc6e1c7ad5c7f20af94bc61ea2c4fc2ef40e6,6,6,0,,,,,,False
+2f706a44a9c10579bfbf7b80a87a6d99b72d580f,2,2,0,,,,,,False
+e089536bc29dcee6787f71ef7128a71236362486,5,3,0,,,,,,False
+450baef57ddeabf4db91bf23d1fc36d1b72317bc,92,22,0,,,,,,False
+65a86d251a912099311335a1a598e66b84948e48,2,2,0,,,,,,False
+2e678375fadde9c1b316d05c0c5c19496f4bc7c4,16,2,0,,,,,,False
+392518e3c107393bd7ea7089ea0a606d28cfd6cf,2,2,0,,,,,,False
+3ccbec3145d3dec0ebf46fb996eb79d0932388d9,2,2,0,,,,,,False
+5f17ab986f9cae33c8694051ebf0958d81431e18,2,2,0,,,,,,False
+e891267014af1f91a64e50d52bbf53b4ec89f804,76,10,0,,,,,,False
+e979379deefb433d636c45b5f1a8e4062eddb2cc,3,3,0,,,,,,False
+16f1368565d2fb2489172a6039fa207af0d725e5,3,3,0,,,,,,False
+78706dbe460dcc612a0d65ac942bc96e18bbf7f7,66,2,1,#!/usr/bin/env,2.0,0.0303,text,exact,False
+c037412cc7ac051e7de87e72ced54e6e88509434,38,2,0,,,,,,False
+14655129752eaebed01442c34a79d46b106be208,32,2,0,,,,,,False
+078c398dcb5987dba7d524d0ff6daecbb063f257,2,2,0,,,,,,False
+d33ae43249ad07919a7da8636ead19cdd49fddc6,4,2,0,,,,,,False
+6534da8d3a53e3cfe497d2957a46745829676f70,36,36,8,"{ 83 ?? 06 [7-17] fa [0-10] 45 [2-4] 48 [2-4] e8 [2] FF FF [6-8]
+         48 8d [3] 48 89 [3] 45 [2] 4? [1-2] 01}",2.0,0.0556,byte,exact,False
+a6ac0b3c37846e26e8d97432e1437dd086890bfe,2,2,1,Panda Security S.L.,2.0,1.0,text,exact,True
+cc1c7b6241acff6011fcee65dd2c9066644720cb,3,2,0,,,,,,False
+ffc8d43e837984a73d2ee75e09532d5c7f89fcf9,14,3,0,,,,,,False
+58951d5fec872918b5ca7cc95507a2b7e428943a,5,5,0,,,,,,False
+ca7f252dc05f5c2066c8c813a93a0e6781c0384b,6,4,0,,,,,,False
+41153506a9d00b9911d3653a8cd39b58a6715fb6,5,5,0,,,,,,False
+c173b38dc52f89711688f90815961fca44156508,5,5,2,GET /,4.0,0.8,text,exact,True
+d2323a19a0c1afc79ac2c34ea219369e9ba40c1f,2,2,0,,,,,,False
+5930777ed8576554567b2e90708f09a86be0bfd9,4,4,0,,,,,,False
+07a005c27f1cb8187eebdba60513c417f4a8b340,3,3,0,,,,,,False
+19853cec427453a3f0d3135c50ef1c9f0964f6d0,3,3,0,,,,,,False
+dc20744f7b8164cc66edcf9fe8a3cf11657e8777,6,6,1,<html,5.0,0.8333,text,exact,True
+a6200c60fcec2fedd9b37788af7b75b66a27a7a7,2,2,1,{84 10 0C 00 00 00 00 00 C0 00 00 00 00 00 00 46},2.0,1.0,byte,exact,True
+97a7d3ee23d0e195ac9045bbf786c47f2d8247c5,2,2,1,{ 03 20 06 00 00 00 00 00 c0 00 00 00 00 00 00 46 },2.0,1.0,byte,exact,True
+b735b349b871d126de3206b1b446efa7bd08ef5a,2,2,0,,,,,,False
+c45cad752e4327072af8c6bc2aa936c66e8ebddc,2,2,0,,,,,,False
+26ba9e349ff0a5b9cfdbd4bed42bde7ada78d3be,3,3,1,"/\/_layouts\/1[0-9]\/spinstall\d{0,1}\.aspx/",2.0,0.6667,regex,quasi,True
+2c7ca228ece94acf249470d5299f305e7784747b,4,3,1,/\/_layouts\/1[0-9]\/spinstall/,2.0,0.5,regex,quasi,True
+4515310b138295965c6523de5b0452d70d7e977b,2,2,0,,,,,,False
+bf93fe559be09e8583cbb13c2de28176a722c73c,2,2,0,,,,,,False
+c83cf1a6ed6d7ee577d5db3e9b49a9fa4ac09d26,2,2,1,"/<w:fldChar\s+?w:fldCharType=""begin""\/>.+?\b[Dd][Dd][Ee][Aa][Uu][Tt][Oo]\b.+?<w:fldChar\s+?w:fldCharType=""end""\/>/",2.0,1.0,regex,quasi,True
+438a5c2fd77193b5dca1e3553ac796b6a1415957,2,2,1,{ 52 00 6F 00 6F 00 74 00 20 00 45 00 6E 00 74 00 72 00 79 },2.0,1.0,byte,exact,True
+73c3d976f1a04e270993b3da8e1967d40784bc2c,3,2,0,,,,,,False
+e869a43eb7bc4bb0e240fdbf32b2844fa8d39cd0,4,2,1,Go build,2.0,0.5,text,exact,True
+8d7a04b822ba96f3e13756486fcdbe06dcd79e2d,2,2,0,,,,,,False
+bfc398dbe7ca8ba2d3f23d0e147cd6395d658562,2,2,1,cloudfoundry,2.0,1.0,text,exact,True
+c523ec8d634e9a1956f8f9a556bf873ec3be7dc3,3,2,0,,,,,,False
+ac4ae9f894c5e3c16ebb5d444f836f8c7f26a9e8,2,2,0,,,,,,False
+2cec673e36e0df608ad8a45b218b19f9b691a24e,2,2,1,use strict,2.0,1.0,text,exact,True
+c1af41f3f9bfdf1356ef2c569b6a8ba0cda5aa00,2,2,0,,,,,,False
+72176969faaa3267d7ab0962ffd818f2ebf29abd,4,2,0,,,,,,False
+92ce2ff93dde01268426b2ef1f5d38e58b81e3a9,25,4,0,,,,,,False
+187b76efbefb251d22275161a3bb15cc03981c20,2,2,0,,,,,,False
+099bddd0d90eb815988a3b90bcfeed6ca2f243ac,10,2,1,"/\bpreg_replace[\t ]*\([^\)]1,1000}\/e/",2.0,0.2,regex,exact,False
+89deb88eb96c7e0aa88f2dac31015c9a9fe4dba4,17,16,18,<?xpacket,10.0,0.5882,text,exact,True
+ae91e06b58f9af0e126fd4b7a1bdc0a09f48457b,25,25,9,<?=,11.0,0.44,text,exact,False
+5e49ccc584893e313ad5cf0b363231f284f8bcc2,9,9,19,72c24dd5-d70a-438b-8a42-98424b88afb8,7.0,0.7778,text,exact,True
+418e188a77e6b5c037a704c2765e815785f245b6,11,11,2,"/<script\s{1,30}runat=/",10.0,0.9091,regex,exact,True
+aa911e2611ebcd3d1df92e1cccd463af55121b3d,14,12,27,%>,10.0,0.7143,text,exact,True
+b0cfd66c6d59e1e6528464ef583e6a5424f0918c,17,17,1,"/<%[^""]/",16.0,0.9412,regex,exact,True
+f91594b68b9acab2d52fe25dd00c6f116558d94a,17,16,1,/<\?=[^?]/,12.0,0.7059,regex,exact,True
+33ec1f986301648b08f13ef470d06ca2d3537e43,29,13,1,%>,9.0,0.3103,text,exact,False
+706ea4a127658d9566ef30643a7f1cef7e33db56,18,18,5,"/<(%|script|msxsl:script).{0,60}language=""?(vb|jscript|c#)/",16.0,0.8889,regex,exact,True
+4ace50666135d489f7c72812c26a1cabd9369a4a,15,15,5,<%@p,12.0,0.8,text,exact,True
+93f5f200edfb1b22d6b71211b2c0c25c7763c23b,31,19,4,"/<%\s{0,9}@\s{0,9}.{0,100}language\s{0,9}=\s{0,9}""?(vb|jscript|c#)/",16.0,0.5161,regex,exact,True
+9117d3d380b1cbdd30480e75aefc2544044906b0,32,31,10,"/<(%|script|msxsl:script).{0,60}language=""?(vb|jscript|c#)/",17.0,0.5312,regex,exact,True
+5ca10a160c00205cd3ab00b6214ef57d53102072,4,4,1,YXBpLnRlbGVncmFtLm9,2.0,0.5,text,exact,True
+d38c15b3e20299220476e5598210c7034faca71e,19,19,21,"=\""java.",17.0,0.8947,text,exact,True
+2a842afaf6f23298fadf3f554cc148a30282add7,22,3,0,,,,,,False
+9cc020ce3eccbfdcecbd4660b025e51461b9443c,25,25,24,"=\""java.",17.0,0.68,text,exact,True
+91b0e1b4c9a8be1b4300fc1143a990863f48df22,23,23,33,UmVxdWVzdC5Gb3JtK,8.0,0.3478,text,exact,False
+2055216222ed46fe0f931794e5a1175fc961c8c4,55,17,71,/\bexec[\n\t ]*(\([^)]|\/\*)/,9.0,0.1636,regex,quasi,False
+c99f769c172fedea48b067b5d9121e7f0eba6101,55,2,0,,,,,,False
+b1a41dc10983f24816251d702b865d619a4e1f50,2,2,0,,,,,,False
+7dc4dbb37bb959fd2e8b9b67ee1ec5727b74edee,10,10,77,"/\bexec[\n\t ]{0,500}(\([^)]|\/\*)/",13.0,1.3,regex,quasi,True
+e75e1df5fcaeba28cdaf8fb3f3718053e75e1409,55,10,76,"/\bexec[\n\t ]{0,500}(\([^)]|\/\*)/",13.0,0.2364,regex,quasi,False
+0cda99b4f8d1c929c2700ec53f13a9e1dfde4a30,13,3,0,,,,,,False
+0f7e768e760bde0c5c3b4e6e1a6bae1170eb81de,13,4,0,,,,,,False
+f57ae5975d88d36ee2f67b7777dc98e897554a1c,7,7,4,{ 64 65 78 0a 30 },6.0,0.8571,byte,exact,True
+f7fddabd19b43236bf4f745e069b3bbd08c77bbb,6,6,2,dex\n0,6.0,1.0,text,exact,True
+a177583ffae36cf8efa7a09830401d3a2bff0d9b,3,2,0,,,,,,False
+4d121607ada12fa2ee640149bfdc37d621eead8b,2,2,0,,,,,,False
+2bb7ecd489fb534c01a84d55ffc06f096d6e3657,2,2,0,,,,,,False
+1cca546934ccf8c450063091220e2d2a3c148001,2,2,0,,,,,,False
+085fd2c6b7d87339a22d9eda2efaaeb5c11c19de,2,2,0,,,,,,False
+8a65fb85298f1f0cc0edf7326b322442528cab10,2,2,1,cloudfoundry,2.0,1.0,text,exact,True
+2fa328a196cd33c1713f5e53606993c77013d983,2,2,0,,,,,,False
+d36d0fb615c84cf17a17a4a9811b7069f24b117d,27,3,0,,,,,,False
+1dc23dc486e269539b668e92c33bef950c6be349,3,3,1,cso@drngetu.co.za,2.0,0.6667,text,quasi,True
+40e6b5bf4b61dfd943699e898ed3d2690ddd1c7b,3,3,2,flo@qatarpharmas.org,2.0,0.6667,text,quasi,True
+365f7e2e778a7a23f55a3806b37938eaf4843320,3,3,1,info@transmeridian-sas.com,2.0,0.6667,text,quasi,True
+d881bf40c95e89f5046ea6cb4d93fa8519c6476e,3,3,3,fti@alltoplighting.icu,2.0,0.6667,text,quasi,True
+beb3a35bc346bcfda670fd2178cfbe9fc6c22b2a,2,2,0,,,,,,False
+aba831c1238ee88adc229e3d1b03c856d30672d8,3,3,1,nd@pantheomtankers.com,2.0,0.6667,text,quasi,True
+ad03f4d59e8c9867d623353e2b751c528a9bfa66,3,3,1,ea@littleitaly.co.in,2.0,0.6667,text,quasi,True
+e44884f83a5a30f7c65bd54f0cce489b9b5c262c,5,4,0,,,,,,False
+0e47ef65f2ee4828210d3ae77ac5a1fa9bacb90d,5,4,0,,,,,,False
+4385f55f26c5fb29829d06aaac7eec5059d326b5,9,7,0,,,,,,False
+d9fd691c230f9ddb62ca762ddea7d62380d88fa5,6,5,0,,,,,,False
+530b357e0fcf44cdab1ea0dde4c4b004c0edf658,11,9,0,,,,,,False
+f7a18963265bc62c5339ae607b2d44cbad4b12c2,10,5,0,,,,,,False
+1160994f16a4543271b22594f448c48446a2a813,6,5,0,,,,,,False
+af03971596790326588262ab1caac66538837613,9,9,0,,,,,,False
+05c4b3eeed8f229367fefe5389a25a50d230421f,3,3,0,,,,,,False
+b5b54a9b80875e53e7351aeffdd1447c72ce05e6,6,5,0,,,,,,False
+df31ea5a88bc6a2e3c897b2b1d6aa18d7aadadb1,6,4,0,,,,,,False
+9269951a78e7de5812959c8914f1b76f2cf157fe,4,2,0,,,,,,False
+46fb8e5833d2d20f57783f5d0c7f281de89d81d0,8,7,0,,,,,,False
+b09cbea2c41084ba71ea6d7bc0957ffe309db7ca,8,5,0,,,,,,False
+6ee50a2c7c67bed92288c7db9bc334af00c9df53,5,5,0,,,,,,False
+298183e4c691031fa4eee34f27241d3158df2553,16,14,0,,,,,,False
+7828c5940dfab61a6c15a3361c34bce06bc52a34,4,4,0,,,,,,False
+503298a24e76b2421655a04968954c4e8e30e457,5,4,0,,,,,,False
+267f83a8e16b0d2d19eed83111fca200205233fa,6,4,0,,,,,,False
+48595e479f6793b971c27266905ebad3344f26a2,5,5,0,,,,,,False
+299c8e0972e408f48f99dc10d3c24a8d94d538d6,2,2,0,,,,,,False
+0930675fa1aa90675e11f33c7d2507a8dde24451,5,4,0,,,,,,False
+f3e3ad2dd32f2a6bf9acc8b98a7aa5b08f28be15,6,5,0,,,,,,False
+acd2c4e685687d35cc7e450781a1562aee8f2dca,15,2,0,,,,,,False
+2164531dff8f39bb95876a58994c6b80457d3c5a,5,3,0,,,,,,False
+134bdc92486dc74855a1b4089a64001fcaa47ae9,2,2,0,,,,,,False
+6abbc9cb25a3052c7c2fe18280d29e099209b6b6,7,3,0,,,,,,False
+13759322e086cc1be7dd9d9345114c6a306e8356,20,3,0,,,,,,False
+25055fe48da0057b064a59615662fba7f8d3718b,4,3,0,,,,,,False
+b36f7c08798ec621b5ec2de0e2249b8963140ab6,2,2,0,,,,,,False
+7ffd5b0512e1d1963981d8ebfccba89c168c799b,4,4,2,{ 32[0-20](43|63)[0-20](45|65)[0-20]30[0-20]32[0-20]30[0-20]30[0-20]30[0-20]30[0-20]30[0-20]30[0-20]30[0-20]30[0-20](43|63)[0-20]30[0-20]30[0-20]30[0-20]30[0-20]30[0-20]30[0-20]30[0-20]30[0-20]30[0-20]30[0-20]30[0-20]30[0-20]30[0-20]34[0-20]36},4.0,1.0,byte,quasi,True
+a9ef14211d48491bf46fbb3bf37e6cb6f7312b09,3,3,0,,,,,,False
+88ca8d34f33182236a92218d2e8b762124682adc,4,3,0,,,,,,False
+13049cef739be37b9a786586034dbb08132202d7,4,4,0,,,,,,False
+b72c8441399ab458f8f0cd0f78532b1bd05e3a8c,3,2,0,,,,,,False
+b0696d11d31c920720850790e26e7e783145d727,9,2,0,,,,,,False
+6d01118428dfe767c205d5fde28ece055bef24a0,3,2,0,,,,,,False
+fd312b9d1f43ec6e52c5824eab4e62408177015e,5,5,0,,,,,,False
+9b64f77ce2047c5ba17c1d84020e789eae171089,2,2,0,,,,,,False
+712d564fdc5b9287b90f48450a8edb145c704399,4,2,0,,,,,,False
+cee6e0ee80dbe2f6cee9237357de8003b62b5909,3,2,0,,,,,,False
+d6e4228cdb2d20318abaa5ed72b12ba79c101e14,2,2,0,,,,,,False
+4ded0ba657f5224e925ba4248dd0a15d0c10671c,2,2,0,,,,,,False
+0519f0af59045d5a7e1049f416903e9db2da2c8a,4,2,0,,,,,,False
+e3f2c56070e689d0cd00c01c34ac50497ab6a7d5,2,2,0,,,,,,False
+f3efa4d387404eb1c8516fbb7bdd6114510c404f,3,2,0,,,,,,False
+a2cf719732e88988e4fee0fc16d1b998ca19ef85,3,2,0,,,,,,False
+14099a1ff438262739f51684b7e09461d031d895,2,2,0,,,,,,False
+fa3b66857e1f871b1b20378b2c0d45e440306cf3,2,2,0,,,,,,False
+6d63cfc47e34a993736b3d0ab2873140c3b85e0a,2,2,0,,,,,,False
+b5a336d7dec6f6382c66d47a0fcf0986e724669c,2,2,1,{ 9B 49 18 FC CD 5C EA D2 },2.0,1.0,byte,exact,True
+8164199a3c739ef1a0e89267ad1cb6f28e8a0f89,13,3,0,,,,,,False
+5e223fd32b0122da5bbf9a78fa6e23075d949731,2,2,0,,,,,,False
+7aec83857f669cc6606c5c1695981e7eccf0b20c,2,2,0,,,,,,False
+dc81f2133b007bf949d555431279ff76f207fcee,3,2,0,,,,,,False
+2379856c7fa822958c603a59475392805924cfbe,3,2,0,,,,,,False
+3b1c301f91cfa2f041865c45dca51f5dbb0109b3,2,2,0,,,,,,False
+302927a602f1d8a78efff8ea129c123614a52a43,6,4,0,,,,,,False
+9d6fba15435f36fd81baff2c590aaf406bc6ba56,4,4,3,/#EXTM3U/,2.0,0.5,regex,exact,True
+baaf99ee87a768534ca30bc76cc114e6a3e68019,17,5,1,{ 8d49008a0688078a46018847018a46028847028b45085e5fc9c3908d7431fc8d7c39fcf7c7030000007524c1e90283e20383f908720dfdf3a5fcff2495306840 },2.0,0.1176,byte,exact,False
+75fe04c6a89f212427af65c99da6f6785bdf2799,4,4,0,,,,,,False
+c69e3d33d5f556c10e5156a1c1c510e5bdebb9c4,5,3,0,,,,,,False
+f8cac8e8426a6ec238b1f472e9dfbb07d92aa479,7,7,0,,,,,,False
+36ad333776826fb512b76ba592b4f8d3258f3d7e,2,2,0,,,,,,False
+211aa5fa245e4fe5ff192ad31242a744186adcaa,6,6,0,,,,,,False
+9e8d95ada3b5db1efa1e39c1cd27ab34c0be6e6e,14,7,0,,,,,,False
+e985fab4f5a63ca5179b48235727e92de4135523,3,3,0,,,,,,False
+f92e0abd85438bd01799cf2cff48a174f50811b7,4,4,0,,,,,,False
+3e59b43213507c1e49b0969a59a8eb6f62f89636,9,5,0,,,,,,False
+0d2706c639770a896d674f91d1b3b3b66607aa87,4,2,2,Obfuscator-LLVM clang version 4.0.1,2.0,0.5,text,quasi,True
+d92efefe24be49bbc8a0442d1a488ce980d4ebb7,13,13,0,,,,,,False
+cfba34b4aa5d57b751eeb5fed25ca8db900dd6d5,14,14,0,,,,,,False
+90fb4e8ec1f58d7199b88ada9a093491a957c61b,9,9,0,,,,,,False
+47a8c5294b00a3ce4a7a7619ee1d2ed3628261fa,51,12,3,/advanced_port_scanner_console\.exe/,2.0,0.0392,regex,quasi,False
+68b5099a819ef836a12dfbc89a8f5c88c5438a5f,56,36,107,/\sdnsdump\.py/,3.0,0.0536,regex,quasi,False
+c16ceff980f985f97a0ebe8cad64bef77fde195e,24,14,283,/\sGet\-InfectedThread\.ps1/,6.0,0.25,regex,quasi,False
+b047aba1df91ff84a9e84d840ed8595543a136ac,6,6,474,"/\ssliver\-client_windows\-386.{0,1000}\.exe/",9.0,1.5,regex,quasi,True
+e49a1852a0b01f3ba55d989837c1585f4ce4a82f,2,2,8,/\/Heroinn\.git/,2.0,1.0,regex,exact,True
+6d88d7395979bfff46e57d83d46ab3d240be7f55,12,12,41,/\/ADGet\.exe/,2.0,0.1667,regex,exact,False
+4e151e37f8052edd62872a3e1d4f00b61df912e7,80,16,102,/ADRecon\-Report\-/,2.0,0.025,regex,exact,False
+23033cc7e2269cc0da1b2ae7beebca9ac2cde5fb,6,2,1,/https\:\/\/kali\.download/,2.0,0.3333,regex,exact,False
+c0690996e6bac8e4333f20af76fadec1b1f43bc5,99,91,1527,/\/\.\.\/\.\.\/\.\.\/\.\.\/\.\.\/\.\.\/\.\.\/\.\.\/\.\.\/\.\.\/\.\.\/\.\.\/\.\.\/\.\.\/etc\/apache\/conf\/httpd\.conf/,11.0,0.1111,regex,quasi,False
+391aaca7a7d36d646e6c84530d30db567f94f897,29,27,19,/tunnel\.ap\.ngrok\.com/,7.0,0.2414,regex,quasi,False
+9b356e3c417bac6ba4984e172b3cb4de56d4dcb9,91,87,174,"/wevtutil.{0,1000}\scl\s\""Microsoft\-Windows\-Store\/Operational/",6.0,0.0659,regex,quasi,False
+3b95efade78ad5bf5ee96c7f0d0204081c72701a,8,8,0,,,,,,False
+508caf874932d1b2fef62631c4169489a6974bf2,49,11,3,/advanced_port_scanner_console\.exe/,2.0,0.0408,regex,quasi,False
+301546725a346b99b6bf034e3132066c2746cc9f,31,25,33,"/:\\users\\public\\.{0,1000}\.bat/",3.0,0.0968,regex,quasi,False
+22ff801a717a393bd20736c1f03466dcfc5ffef9,31,30,23,/\\Services\\AteraAgent/,2.0,0.0645,regex,exact,False
+49ee4bd7bf906a239e87a9923b9f7301ec3f1933,77,71,85,"/net\slocalgroup\s.{0,1000}Backup\sOperators/",4.0,0.0519,regex,quasi,False
+4dad3204d7ebb54dd859c8e38623bbfcf8068009,54,26,22,"/https\:\/\/nordvpn\.com.{0,1000}\/ovpn\/.{0,1000}\.ovpn/",2.0,0.037,regex,exact,False
+29d75ccbc853b49e7b1d32dd1c290f5205b8ec19,13,13,0,,,,,,False
+472f3e2d2eb2015e1ab406275ba77c762eeb6d3b,21,15,17,/\\BeRoot/,2.0,0.0952,regex,exact,False
+ce7018b0b8ab5f303012af62fcb8011e82b01e71,7,7,1,/cmd\.cat\/chattr/,2.0,0.2857,regex,exact,False
+9c01b80629c30d6d77ebbb5241ff72da946567ee,40,11,9,"/\/netcat\-win32\-.{0,1000}\.zip/",2.0,0.05,regex,exact,False
+64d98130e4d2b1b474d43f879cedaff86d9914b8,12,12,0,,,,,,False
+8cadc0d96998239af18d3bf1d76ee279a1d2f0c5,22,10,44,"/http\:\/\/.{0,1000}\.oast\.fun\//",4.0,0.1818,regex,quasi,False
+e6d015c5843bd97ba638a0686d4b1861bad3c58a,33,16,0,,,,,,False
+df706a26d4fee8a1c72132cf466589323b632b27,42,41,38,"/net\s\sgroup\s\""Domain\sComputers\""\s\/domain/",5.0,0.119,regex,quasi,False
+c8a47de45697107a100dcff3ff9ff1f08faa81b4,35,35,174,/\sbeRoot\.exe/,3.0,0.0857,regex,quasi,False
+d815aedeac7f0cbce89665fd27628a6e3a0bf45e,24,12,10,/\\tricky\.ps1/,6.0,0.25,regex,quasi,False
+752fa267b25a60dbd09214eca798eb78cb806c68,14,9,0,,,,,,False
+0492b623d3e6c63ebd005e6fbc79687381f20ec1,7,6,0,,,,,,False
+e68054cf8862c8759bcd00d3d5c4cdc5250e184e,6,5,0,,,,,,False
+9263f5691590a4068b435a83fb27627b412b053c,7,7,0,,,,,,False
+6ebaa1aaa2fad85a487f25e3ca7a1e4b17a44ab3,14,9,0,,,,,,False
+a21391e7280a4347dd7faebd7b5f54344b484ec7,9,9,439,/\/frpc\.exe/,3.0,0.3333,regex,quasi,False
+e1e41c42f7528b9856048693f7246436663fecea,7,7,22,/\[\+\]\sUsing\sDLL\senumeration\sfor\ssandbox\sevasion/,4.0,0.5714,regex,quasi,True
+aa7bb4df53dd72596b1eda2994407ae53295f085,8,8,1,/managedsupport\.kaseya\.net/,2.0,0.25,regex,exact,False
+f1a0b29e8dfbd5f219b7167ac7be70edc6b37a90,16,14,5,/UACBypassedService/,4.0,0.25,regex,quasi,False
+4922b2b6399e16d0470c074d1198aff50f79ca0c,24,23,281,"/wmic\sservice\swhere\s\""name\slike\s\'\%veeam\%\'\""\scall\sstopservice/",12.0,0.5,regex,quasi,True
+e07e15d58f868a7812726921c7f01f2a26059c99,20,19,9,"/http\:\/\/.{0,1000}\.ngrok\.io/",2.0,0.1,regex,exact,False
+77c0edd5197f13c97a85247ee012bb35f1829a53,6,5,0,,,,,,False
+43c3bce722482d6fa5bdfed0193c8d1a69b5fb5e,48,39,17,"/Add\-PswaAuthorizationRule.{0,1000}\-ComputerName\s/",2.0,0.0417,regex,exact,False
+434f603f769f546424c49864d94e06c2d6435bb2,2,2,1,/reg\sadd\sHKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\WDigest\s\/v\sUseLogonCredential\s\/t\sREG_DWORD\s\/d\s1\s\/f/,2.0,1.0,regex,exact,True
+fdbe20aa1e837e9500a68fa86fe3264166478098,5,3,7,"/\\AppData\\Roaming\\Microsoft\\Windows\\Start\sMenu\\Programs\\Startup\\.{0,1000}\.bat/",5.0,1.0,regex,quasi,True
+1523732cfc3c555323e4b47d890e107910c47b0e,5,5,0,,,,,,False
+1f3f2205f09ecca74307d2353d202ac0a977c5ab,6,6,0,,,,,,False
+88b568c09e0ef305cca4cf5cbbc81d63fe2be0b5,9,8,0,,,,,,False
+1b0ccff0618a6fea696b0b30f100f73dff62ed29,21,9,0,,,,,,False
+cc54df7eb79b4605cbf2dd15b8f45e9003466a60,14,6,1,Linux-PAM,2.0,0.1429,text,exact,False
+5cc84aa24d29f5ceae1de9d3509de90b48cd2b4b,92,25,1,assertEquals,2.0,0.0217,text,quasi,False
+d38bc413754bea3a1322470df4f228caa57e7932,11,9,0,,,,,,False
+fca00d7a321fa82711901e27f6ea5b173566bcd8,38,10,0,,,,,,False
+9857537ba1beeaa1b4e70de19a5374e2349a35d9,41,19,3,PHP_VERSION_ID,3.0,0.0732,text,exact,False
+9073a9aacb5fd1f3236331ff55e4c38ef2749364,31,14,2,<?php,2.0,0.0645,text,exact,False
+5fa11f97cacb788fa10963d3c6bbcbffc73e3243,2,2,0,,,,,,False
+c4e9c803def9412cd48f8f245164d8980b49069e,26,15,1,checkip.amazonaws.com,2.0,0.0769,text,exact,False
+e3be5da17529b2935188d3971f93cdcaf645e960,23,10,1,usage:,2.0,0.087,text,exact,False
+a8070a0e52ceb43ebf3b5d59b66ac80ea7ba6bef,13,8,1,/kworker[a-z]/,2.0,0.1538,regex,exact,False
+94700545e6bd8e8e4230e0d675626152337258c6,16,12,0,,,,,,False
+e054788175e0958bcd282fdc3c8922fbe750c5d4,7,7,5,class ResampledShards2(IterableDataset),2.0,0.2857,text,exact,False
+648b547b3a9d60e22b2c75da353de8d333b568c1,7,6,0,,,,,,False
+17f889c5e90652b2928bdc470b6ae3f179308874,6,4,0,,,,,,False
+09dde3daba6f0cd033a7f748ffb40b5d60567ad8,7,7,4,GPTTokenizer,2.0,0.2857,text,exact,False
+819bdbeca5d5df468d0bfe495e8d6189c2aa5683,2,2,5,const bpe = c0.concat();,2.0,1.0,text,exact,True
+7d28a97e3bb84d7a24140e09b1b8e326b7122613,14,14,10,GPTTokenizer,2.0,0.1429,text,exact,False
+368f804609ac626e297ad34b2108f7feb1daea3d,36,24,3,.cshrc,3.0,0.0833,text,exact,False
+e76991dcfcfd79a0f87c5729f33d242cd6ce7a61,17,12,0,,,,,,False
+6cd4c4b1598e700ce12b5996cd41c84e61e3acfe,14,9,1,"/chmod {1,4}-R {1,4}[04]{0,1}7[75][075] [ \$\@\w\/\.]{2,64}/",2.0,0.1429,regex,exact,False
+e0125134ed60f0fa77d8e52fc296f8f63eb32c60,47,41,8,testpack-id-lb001,19.0,0.4043,text,exact,False
+84cf3d227be49234fc1862439ace5fa9702791ef,4,2,0,,,,,,False
+45cb7d2a01365738e2614d51fc02c6a31d0d8fd0,2,2,0,,,,,,False
+c1a57361ab1d106f73b63cbafb1c1d8de4927481,10,9,1,__stub_helper,2.0,0.2,text,exact,False
+297b82e8098bb857b4d7ddcdfea9cbcaef342ecd,42,34,1,*testing.T,2.0,0.0476,text,exact,False
+5365c348bd268c75b0f5957201f5c1f55834c2a7,4,2,0,,,,,,False
+50c72750c3a6243f6a9766ddc2262cd1b8ca2634,11,6,0,,,,,,False
+29fb875cbc017a6955a5001f8acb4d48141110f7,19,12,0,,,,,,False
+1c58757085a32a571307329a360b2d12dad249d1,4,2,0,,,,,,False
+16cfd8b32773e7dcba76892a646081bd10649173,21,20,1,"\""author\"": [\n    \""Elastic\""\n  ]",5.0,0.2381,text,exact,False
+c9795525e4af0a4a881d64f2d1c844e32af9d234,3,3,18,@class,3.0,1.0,text,exact,True
+eadc9cc72d60cf58e8abf20197d7b5885c16b3c8,3,2,2,function (),2.0,0.6667,text,exact,True
+f6569b27964e4d86c1253282b45bb365b40a2f48,2,2,0,,,,,,False
+521a7e744420d70ad9b4a990d3ea755354cf49ef,32,13,1,qwer1234,3.0,0.0938,text,exact,False
+eb7c927592e18c1e170bb5582c0a9dbdab926ad4,2,2,0,,,,,,False
+24e39d349d9cccb14ac7ea40f7195455eec94d38,31,14,0,,,,,,False
+390333247c96ce2254d5167faca1832b04839368,4,4,1,"/\""\w[\.\w]{3,24}\w\""/",2.0,0.5,regex,exact,True
+c094e73aebbd36bb12f5002d5e56b9eac610efea,2,2,0,,,,,,False
+c2347603d5c132b69942d39ffc99fb5d3f86bbb5,6,6,0,,,,,,False
+6ff4ff88e8629fba87321a0e5be4ea311effc831,24,9,0,,,,,,False
+982b8ec42bec08647062be2c48e2ffc5a583b0c7,22,11,1,java/lang,2.0,0.0909,text,exact,False
+a32b7f25f189ebe68bf0385121bd2563528f3d5b,11,10,0,,,,,,False
+d9a130d1441b49debf880cd08669267868d27744,30,13,0,,,,,,False
+1d42e0e5a94ee66f584a8592631187468636454d,16,7,1,#define,2.0,0.125,text,exact,False
+8e1f8372c1d57b7e7cca17f660ab248620700e2f,15,9,8,/((25[0-4]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[2-9])\.){3}(25[0-4]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[2-9])/,2.0,0.1333,regex,exact,False
+f6769a8163decc3d75fa259b87c7dc1941e88265,11,6,0,,,,,,False
+c1f3a6ccea67a97ff407942517603598201b3bdb,12,3,0,,,,,,False
+879f9fa2db0a634c3d9ab22e401ce2abc62fa731,13,8,0,,,,,,False
+ff1e0a0af7b05e8e230e47d382ed901dd1b8ae63,11,2,0,,,,,,False
+ba7e9d8c8e102c51ba1ddec9befd3ffa38afc606,26,18,2,"/[\~\/\.\w]{0,32}LaunchAgents[\/\w\%\$\.]{0,32}/",2.0,0.0769,regex,exact,False
+b9395eeb06d554de94d27b389a285de2ddf338d1,24,20,0,,,,,,False
+6043c3c074ec8ca4afd9738a4d7c7a162520f38c,2,2,0,,,,,,False
+fd709a364c41b8579853e6510490e81538d5676f,5,4,0,,,,,,False
+40e3644f8fddcd018ba3411edf63d33223035c33,9,8,0,,,,,,False
+8159afbf23ac6ec8eb5792e7d8fea6cb31c1ae15,29,8,0,,,,,,False
+de94a8d099dbabf9a0903157a21e7ec2523d5b74,5,3,0,,,,,,False
+eabbd2dd26f44310218e1e13119302d2e1cf98ed,5,4,0,,,,,,False
+057f19c8a79d1b9f4ca24666dbcb7a86abf09dca,35,10,0,,,,,,False
+656f0e24ffedd211676b657f63b23a9e924952ae,7,2,0,,,,,,False
+5592b64bb235026f5658e08d90a5a8005332505a,5,3,0,,,,,,False
+7380a7c801fa6ab6da34d29334eb3fd3d685d88c,10,4,0,,,,,,False
+021aa2f90021f55b3fb4767d590921fcf499fb6e,8,5,0,,,,,,False
+6651175d3a6ac9d1813faf2950b75c0db1ba19b3,33,18,1,getusershell,2.0,0.0606,text,exact,False
+bfa0a4d42e504868be888c9db7ed35d286a80d8f,5,3,0,,,,,,False
+d0fb51eb8be36afbdb33debb29466742eaff1062,31,8,0,,,,,,False
+ae6bd8c90397b943b27a997722478c361bf546ab,13,6,0,,,,,,False
+1d61cac7a8102904c6a8fa5058dfc51ff9221f29,11,7,0,,,,,,False
+0cbeab526db6568a246681d64cd980b335702346,10,9,5,<?php,8.0,0.8,text,exact,True
+13c99742c7777e991aad7a636d2daa2d5813d7f6,16,2,0,,,,,,False
+445a139b1427eb5de116d716ee2f24a6539a0d39,8,8,3,{ 3C 3F 70 68 70 00 00 00 01 0C 51 61 03 00 00 00 02 00 00 00 3F 3E },6.0,0.75,byte,exact,True
+15d92abf3ef9ffed435e5080f9ecd8d2da62f55c,10,10,2,/* workaround for chrome bug,6.0,0.6,text,exact,True
+0ad932016edecf59c2d50782691df3dc91691eca,3,3,1,$ mongosh [options] [db address] [file names (ending in .js or .mongodb)],3.0,1.0,text,exact,True
+44b5a48929c1492568b83ad8cb8db39ffc28982d,6,6,2,{ 22 61 75 74 68 6F 72 22 3A 20 5B 0A 20 20 20 20 22 45 6C 61 73 74 69 63 22 0A 20 20 5D },5.0,0.8333,byte,exact,True
+9da35eb2d1f725d78cf8e8b7aea10fac23cd2599,17,2,0,,,,,,False
+7829a31154d036a5ee1188a7021f380bf127f40f,2,2,0,,,,,,False
+0479dd70f96176f1cf96b3324c416aec2b3bc7b7,12,8,0,,,,,,False
+fde0469b5797326f920b28f48c44819151ef46a5,7,5,0,,,,,,False
+6410f7c2848d8a85ca63997b2e398340434e02e0,23,10,0,,,,,,False
+200afc58ebfed1a47ef37c44bec30f399e5dd683,7,2,0,,,,,,False
+22e0ad386ef04d749f9d26ea7cdce142cbd8d060,8,5,0,,,,,,False
+6bcc45f6950efff82a6122105c7594f1664fe710,11,4,3,urllib.request,2.0,0.1818,text,exact,False
+d4e562c62a832558a6b6bf0e7be3dd334ac06037,2,2,0,,,,,,False
+8b92a050080548b5496151a8d07ad535c65dfbd2,18,4,0,,,,,,False
+9d20cc5ab497c52a446da613cb7eac1edcc81034,14,2,0,,,,,,False
+c0d63a36461b4abcb132c49b73ff3450689ebc05,6,3,0,,,,,,False
+b4b286b6e40204ba03dd84ec6e077b778e4b59bd,11,8,0,,,,,,False
+96092829c04b942a65f85008c1340a64883a6a82,22,18,5,os.homedir,2.0,0.0909,text,exact,False
+ba15db13f6c6d26d75e91e39ba5c11e248c3038f,9,3,0,,,,,,False
+6b343fbaeb43e6ea8d2b77e94a3b1d8cd5a04077,6,4,1,"/https:\/\/[\w][\w\.\/\-_\?=\@]{8,64}/",2.0,0.3333,regex,quasi,False
+61eea8bfaccbc6b24e8b192594ac165cbfee83e4,2,2,4,developed by Google,2.0,1.0,text,exact,True
+cc7791f98a244ab2005aff893f29d6df20819e49,5,5,4,ChromiumBrowser,2.0,0.4,text,exact,False
+0dd296a9bff14f265049006c47554dfc8a97061b,5,4,0,,,,,,False
+97c81f136408eb1ceedee96c6deb3ba5c2d04788,11,5,0,,,,,,False
+fc37181bc629ac17843cc73ba93baa39b630f1ec,8,5,0,,,,,,False
+3598baf8c076755f75ad50f5ec725404c3ebea3d,5,3,0,,,,,,False
+ce26efabef7dd9a868f2ff0d3df9ac39f1affe5e,23,2,0,,,,,,False
+3a95ad3a600dd41b1085d772370fb6e1ce42eb20,6,3,0,,,,,,False
+236108824344ec9be0e02d766d94d7ecef11dc1d,5,4,0,,,,,,False
+c7f06f007d9f983cee4945d3aa014c747f2ad155,8,5,1,file that is setgid,2.0,0.25,text,quasi,False
+0d5ef9dd906fdcca8047551745914d6e67809726,21,10,0,,,,,,False
+eab6b0bc5e2aae03b26fdc5759f9088a74a1af50,11,5,0,,,,,,False
+c317cb573aca63374c8f4a47b53b7346cd9a88be,10,2,0,,,,,,False
+15da4a5f5f09900855d5c420e377c7af4f1d0c73,4,3,0,,,,,,False
+a0f37d8c79c1886b2f8793529e953bb95a48a1a5,17,2,0,,,,,,False
+4e3f997460917d4eb9234fa39d83022288f714e9,24,4,0,,,,,,False
+b8ad134a6f09cb9bdd05b20ad1181c3a270ba670,13,11,0,,,,,,False
+2026aad2411bfb9cfa2cfca338b236d818992b16,5,3,0,,,,,,False
+8d8f805f93ca4d28984f55152df978edba9d251d,2,2,0,,,,,,False
+8ec9962191251d6578f1dc398a7caf05ea28fa67,2,2,1,__gmon_start__,2.0,1.0,text,exact,True
+8b3d4aff8d0bbb55b80b2f36a5a23f52ec850135,3,2,0,,,,,,False
+29843da8b387bb1385c895a53cf31da53edf6bbc,2,2,0,,,,,,False
+892d94a4901b522d3bb614e15722c8c0554a9046,3,3,4,/test,3.0,1.0,text,exact,True
+ff9ea831d5a29f1adc3ec48006c470b1a8b59029,4,4,1,.tcshrc,2.0,0.5,text,exact,True
+12dc9919b20fc198c7fd0de6f977d73c19ca720e,2,2,0,,,,,,False
+92b4fb280ee9c693c51dc171dfb87fc938beac79,2,2,0,,,,,,False
+b5a589d9913fe1f78d4ec8dcec023ce4976a85a1,5,2,0,,,,,,False
+bfd1afc84532e382ce4a251dc174c41599a2c7b3,19,5,1,sigaction,5.0,0.2632,text,exact,False
+9eff9a2a4360d04c803e5c7110d0aa41a7348c5d,2,2,0,,,,,,False
+098ff3bd8b8c04af8c62ac1e7664b0e7dd449d11,3,3,0,,,,,,False
+cbac379bfcc5c6c3e7d60905759c3b2b99b55dfe,6,3,0,,,,,,False
+827f977f8b869bf29d8c8579f2286e59d32dab0f,6,6,0,,,,,,False
+fa3e63dd2b447aec2788840c564aaf46ef72d4a5,8,6,0,,,,,,False
+44d91f88535c7ea71d0a6d3856515444c4cfdd8b,3,3,1,{ 62 6F 74 6B 69 6C 6C },2.0,0.6667,byte,exact,True
+48709986cb210a17a9c8be567a3fe7a97275ac69,2,2,1,"/curl [\w\.\- :\""\/]{0,64}-[oO][\w\- :\""\/]{0,64}/",2.0,1.0,regex,quasi,True
+c169cefb217f4b9f69427de1bb3e68295c9399a1,7,6,0,,,,,,False
+7207a6ed504ad69249a7e3832eb3114cca7118e1,2,2,0,,,,,,False
+00154bf6f9b49fdbc579fa45b9f7670bb6165a58,3,3,1,"/\/dev\/shm\/[\%\w\.\-\/]{2,64}/",3.0,1.0,regex,quasi,True
+80d0a3aa44a3f85d439770994b885309308de0a6,2,2,0,,,,,,False
+a038cc6ba984b16230f51c634b8352ffbe5e3219,2,2,1,"/GET \/ HTTP\/1.1\n{1,2} >/",2.0,1.0,regex,exact,True
+66fa8336b9e936242f17d5509b3cfafc9e9a978a,79,78,38,from setuptools import setup,10.0,0.1266,text,exact,False
+ee10c03c99b3df770a0d4052c1a00c3681a051b4,2,2,0,,,,,,False
+af83d9fb174794cd1ddbea7729a1a9da0c7672a4,3,2,0,,,,,,False
+6b27d5e5ff6eb93bb7ff878a7774fcdbe3659139,3,3,0,,,,,,False
+6d6a6ca4f3831f4c950a3f4d2b63170210747cdb,3,2,0,,,,,,False
+6c9ed15f40ebdab69fe3013bf915d5d498fb6ba9,2,2,0,,,,,,False
+4189008c51d83eaf242cdf1f73fe410ca516c0f3,18,18,0,,,,,,False
+e02319c4bec72fb38da549b52e533512e770cb0f,28,28,2,\x72\xf8\x76,2.0,0.0714,text,quasi,False
+78f68a08c183195860a5b1353da1e85f936a6c3f,3,3,0,,,,,,False
+e4191e1c05b13281a20d5913ca3645d386fbb2df,33,21,3,transar,2.0,0.0606,text,exact,False
+eefe34bc46c78741f36fa173802b21dd94027e41,3,3,0,,,,,,False
+7278b0603ba3941a4b170e3891727b7df44826b6,9,9,0,,,,,,False
+0b84dd8165e09dd4c53835aff45571ff88f58cce,8,8,0,,,,,,False
+980e74161bba300923114a775ea7330c7f1dcbd9,3,3,2,<?=,2.0,0.6667,text,exact,True
+89cebef6972a2af7a86bc6b2e0e02846744000ff,18,10,0,,,,,,False
+40eb361ff25397726d3c1181fdbd26753eb8fb38,3,2,1,"<script language=\""php",2.0,0.6667,text,exact,True
+4b3c785604e7e7e83e37d7bdc39c1ac3b8f9622e,3,2,2,chr(,2.0,0.6667,text,exact,True
+441b63978e31b4256aea5a70e6e45c18eca19450,3,2,0,,,,,,False
+710a30100ec5efe00c6760a9ff3c05c2f5f852b0,5,4,0,,,,,,False
+e64ebaf2da80951156a7d31b16c8d7ff098a3fec,19,11,1,<?php,2.0,0.1053,text,exact,False
+13e8ae701ae0865bb42430813db91e354562edc7,16,15,5,"/<script language=""(vb|jscript|c#)/",6.0,0.375,regex,exact,False
+851a755cae7b74dffb1f9638675bb7dcaedb4a51,11,11,2,<?=,11.0,1.0,text,exact,True
+48e7ae3da7f78663043cd9ad115118ce7bada974,6,6,2,[][}{;|]\\|\\\\[+=]\\|<?=>?,6.0,1.0,text,exact,True
+547ba6a3c9349bdbda4300f047da2d3d2fb4b70d,9,9,19,72c24dd5-d70a-438b-8a42-98424b88afb8,7.0,0.7778,text,exact,True
+f9974ac9a1b75768898e96ad77ed81c212caf34c,14,14,27,%>,11.0,0.7857,text,exact,True
+eab55d89f9574170194503c4f31233d5f45117b5,2,2,1,{ 64 65 78 0a 30 },2.0,1.0,byte,exact,True
+889809f9e130aa26fb3515eb9e5312cdd2083467,41,41,14,"/<%[^""]/",17.0,0.4146,regex,exact,False
+bbcc0cf200301ff5c29b3d3130045149a50516a9,28,27,48,"=\""java.",17.0,0.6071,text,exact,True
+e0c2539b3a1680e5c765dc008d165d822aa52297,18,16,10,<?xml version,8.0,0.4444,text,exact,False
+32e0d0e0e5f023bd978ba7ff5b3d52bad1bb6967,3,3,1,#l@$ak#.lk;0@P,3.0,1.0,text,exact,True
+ee8154f75c184126bfadae81576fcee9d2758dd0,62,3,0,,,,,,False
+aa97e4d7b2211e646f9a1532335e063418ea4f3c,3,3,0,,,,,,False
+2008f786abfafc10a3eaec6a466835823a9c92ae,19,3,0,,,,,,False
+dec388fb98ea078053d6b166d94c84bf945c949a,2,2,0,,,,,,False
+71e9b5809505b2582ee038dfe2eda6f46f48438b,5,3,0,,,,,,False
+4f312532fed8a75b42b169f3d896a9e7a82a9c6e,2,2,0,,,,,,False
+8efd4725c10905a3af5b0f3d5d87792acf69c7e0,9,7,0,,,,,,False
+f146b8242392bc7e2b51a6e756687f659aed3633,2,2,0,,,,,,False
+471de179c1ff4ecf41219ba97347cd8ffb500619,46,46,2,{46 72 6f 6d 42 61 73 65 36 34 53 74 72 69 6e 67 },2.0,0.0435,byte,exact,False

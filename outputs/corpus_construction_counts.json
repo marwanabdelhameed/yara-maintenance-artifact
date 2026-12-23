@@ -1,0 +1,29 @@
+{
+ "history_file": "data/processed/yara_history_fast.csv",
+ "first_commit": {
+  "as_recorded": "2013-11-27 22:27:47 +0100",
+  "utc": "2013-11-27 21:27:47 +0000"
+ },
+ "last_commit": {
+  "as_recorded": "2026-02-10 22:05:27 +0400",
+  "utc": "2026-02-10 18:05:27 +0000"
+ },
+ "earliest_recorded_date": "2013-11-27",
+ "latest_recorded_date": "2026-02-10",
+ "unparsed_dates": 0,
+ "repositories": 403,
+ "repo_type": {
+  "aggregator": 60,
+  "original": 340,
+  "Not Determined": 1,
+  "undetermined": 2
+ },
+ "method": {
+  "consensus": 317,
+  "agreements": 86
+ },
+ "dedup_keys": 804476,
+ "dedup_rows": 804476,
+ "rule_changing_commits": 2397,
+ "commits_over_100_rules": 195
+}

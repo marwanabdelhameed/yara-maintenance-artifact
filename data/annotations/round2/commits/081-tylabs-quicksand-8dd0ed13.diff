@@ -1,0 +1,19 @@
+# 081  tylabs/quicksand  commit 8dd0ed1370110caed30311e742237155e12f3a0c
+# URL: https://github.com/tylabs/quicksand/commit/8dd0ed1370110caed30311e742237155e12f3a0c
+# Date: 2023-02-24T23:59:53Z
+# Message:
+#   Update quicksand_exploits.yara
+# Files touched: 1
+#   modified: src/quicksand/quicksand_exploits.yara (+1 -1)
+
+--- a/src/quicksand/quicksand_exploits.yara
++++ b/src/quicksand/quicksand_exploits.yara
+@@ -2262,7 +2262,7 @@ rule warning_suspicious_vba_onenote
+ 		rank = 5
+ 		revision = "1"
+ 		date = "Feb 24 2023"
+-		desc = "OneNote with JavaScript"
++		desc = "OneNote with VBA Scripting"
+ 		author = "@tylabs"
+ 		mitre = "T1059.005"
+ 		copyright = "tylabs.com (c) Copyright 2023. All rights reserved."

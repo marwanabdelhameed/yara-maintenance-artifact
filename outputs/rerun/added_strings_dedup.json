@@ -1,0 +1,68 @@
+{
+  "input": "data\\processed\\rules_dataset_evolution.jsonl",
+  "records_kept": 804476,
+  "expected_dedup_count": 804476,
+  "count_matches_expected": true,
+  "total_additions": 69178,
+  "string_types": {
+    "Regex": {
+      "count": 43073,
+      "pct": 62.3
+    },
+    "Text (wide+ascii)": {
+      "count": 9119,
+      "pct": 13.2
+    },
+    "Hex Pattern": {
+      "count": 7686,
+      "pct": 11.1
+    },
+    "Text (nocase)": {
+      "count": 5119,
+      "pct": 7.4
+    },
+    "Text (plain)": {
+      "count": 3719,
+      "pct": 5.4
+    },
+    "Text (wide)": {
+      "count": 462,
+      "pct": 0.7
+    }
+  },
+  "modifiers": {
+    "ascii": {
+      "count": 52484,
+      "pct": 75.9
+    },
+    "wide": {
+      "count": 52239,
+      "pct": 75.5
+    },
+    "nocase": {
+      "count": 51824,
+      "pct": 74.9
+    },
+    "(none)": {
+      "count": 10481,
+      "pct": 15.2
+    },
+    "fullword": {
+      "count": 4890,
+      "pct": 7.1
+    },
+    "base64": {
+      "count": 167,
+      "pct": 0.2
+    },
+    "xor(33-255)": {
+      "count": 29,
+      "pct": 0.0
+    },
+    "xor(1-31)": {
+      "count": 5,
+      "pct": 0.0
+    }
+  },
+  "wall_time_seconds": 68.09018898010254
+}

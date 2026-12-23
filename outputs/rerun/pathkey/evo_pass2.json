@@ -1,0 +1,511 @@
+{
+ "evo_lines": 1451257,
+ "old": {
+  "revisions": 804476,
+  "v2_counts": {
+   "metadata_only": 531253,
+   "cosmetic_only": 52348,
+   "strings_only": 90026,
+   "condition_only": 120320,
+   "strings_and_condition": 10529
+  },
+  "cosmetic": {
+   "total": 52348,
+   "no_parsed_field": 46274,
+   "pct": 88.4
+  },
+  "added_strings": {
+   "total": 69178,
+   "types": {
+    "Regex": [
+     43073,
+     62.3
+    ],
+    "Text (wide+ascii)": [
+     9119,
+     13.2
+    ],
+    "Hex Pattern": [
+     7686,
+     11.1
+    ],
+    "Text (nocase)": [
+     5119,
+     7.4
+    ],
+    "Text (plain)": [
+     3719,
+     5.4
+    ],
+    "Text (wide)": [
+     462,
+     0.7
+    ]
+   },
+   "modifiers": {
+    "ascii": [
+     52484,
+     75.9
+    ],
+    "wide": [
+     52239,
+     75.5
+    ],
+    "nocase": [
+     51824,
+     74.9
+    ],
+    "(none)": [
+     10481,
+     15.2
+    ],
+    "fullword": [
+     4890,
+     7.1
+    ],
+    "base64": [
+     167,
+     0.2
+    ],
+    "xor(33-255)": [
+     29,
+     0.0
+    ],
+    "xor(1-31)": [
+     5,
+     0.0
+    ]
+   }
+  },
+  "rq3": {
+   "eligible": 395,
+   "shared": 145,
+   "pct_shared": 36.7,
+   "exact_top": 106,
+   "pct_exact": 73.1,
+   "quasi_top": 39,
+   "mass": 72,
+   "pct_mass": 18.2,
+   "mean_rules_mass": 5.4,
+   "top_type_counts": {
+    "text": 75,
+    "regex": 57,
+    "byte": 13
+   },
+   "max_rules_single_string": 19,
+   "global_top12": [
+    {
+     "string_value": "<?php",
+     "n_commits_propagated": 10,
+     "mean_n_rules_per_commit": 6.5,
+     "max_n_rules_per_commit": 11
+    },
+    {
+     "string_value": "{ 64 65 78 0a 30 }",
+     "n_commits_propagated": 7,
+     "mean_n_rules_per_commit": 3.43,
+     "max_n_rules_per_commit": 6
+    },
+    {
+     "string_value": "%>",
+     "n_commits_propagated": 6,
+     "mean_n_rules_per_commit": 9.33,
+     "max_n_rules_per_commit": 12
+    },
+    {
+     "string_value": "=\\\"java.",
+     "n_commits_propagated": 6,
+     "mean_n_rules_per_commit": 17.0,
+     "max_n_rules_per_commit": 17
+    },
+    {
+     "string_value": "=\\\"javax.",
+     "n_commits_propagated": 6,
+     "mean_n_rules_per_commit": 17.0,
+     "max_n_rules_per_commit": 17
+    },
+    {
+     "string_value": "<?=",
+     "n_commits_propagated": 5,
+     "mean_n_rules_per_commit": 8.2,
+     "max_n_rules_per_commit": 11
+    },
+    {
+     "string_value": "<%@",
+     "n_commits_propagated": 5,
+     "mean_n_rules_per_commit": 9.8,
+     "max_n_rules_per_commit": 12
+    },
+    {
+     "string_value": "{ 64 65 ( 78 | 79 ) 0a 30 }",
+     "n_commits_propagated": 5,
+     "mean_n_rules_per_commit": 3.2,
+     "max_n_rules_per_commit": 4
+    },
+    {
+     "string_value": "/<script language=\"(vb|jscript|c#)/",
+     "n_commits_propagated": 4,
+     "mean_n_rules_per_commit": 6.0,
+     "max_n_rules_per_commit": 8
+    },
+    {
+     "string_value": "/\\beval\\s/",
+     "n_commits_propagated": 4,
+     "mean_n_rules_per_commit": 4.0,
+     "max_n_rules_per_commit": 4
+    },
+    {
+     "string_value": "/\\beval\\(/",
+     "n_commits_propagated": 4,
+     "mean_n_rules_per_commit": 4.0,
+     "max_n_rules_per_commit": 4
+    },
+    {
+     "string_value": "F935DC22-1CF0-11D0-ADB9-00C04FD58A0B",
+     "n_commits_propagated": 4,
+     "mean_n_rules_per_commit": 10.5,
+     "max_n_rules_per_commit": 11
+    }
+   ],
+   "mass_top12": [
+    {
+     "string_value": "=\\\"java.",
+     "n_commits_propagated": 6,
+     "mean_n_rules_per_commit": 17.0,
+     "max_n_rules_per_commit": 17
+    },
+    {
+     "string_value": "=\\\"javax.",
+     "n_commits_propagated": 6,
+     "mean_n_rules_per_commit": 17.0,
+     "max_n_rules_per_commit": 17
+    },
+    {
+     "string_value": "<?php",
+     "n_commits_propagated": 5,
+     "mean_n_rules_per_commit": 7.6,
+     "max_n_rules_per_commit": 11
+    },
+    {
+     "string_value": "{ 64 65 78 0a 30 }",
+     "n_commits_propagated": 5,
+     "mean_n_rules_per_commit": 4.0,
+     "max_n_rules_per_commit": 6
+    },
+    {
+     "string_value": "<%@",
+     "n_commits_propagated": 4,
+     "mean_n_rules_per_commit": 9.25,
+     "max_n_rules_per_commit": 12
+    },
+    {
+     "string_value": "/\\beval\\s/",
+     "n_commits_propagated": 4,
+     "mean_n_rules_per_commit": 4.0,
+     "max_n_rules_per_commit": 4
+    },
+    {
+     "string_value": "/\\beval\\(/",
+     "n_commits_propagated": 4,
+     "mean_n_rules_per_commit": 4.0,
+     "max_n_rules_per_commit": 4
+    },
+    {
+     "string_value": "%>",
+     "n_commits_propagated": 4,
+     "mean_n_rules_per_commit": 8.75,
+     "max_n_rules_per_commit": 12
+    },
+    {
+     "string_value": "F935DC22-1CF0-11D0-ADB9-00C04FD58A0B",
+     "n_commits_propagated": 4,
+     "mean_n_rules_per_commit": 10.5,
+     "max_n_rules_per_commit": 11
+    },
+    {
+     "string_value": "F935DC26-1CF0-11D0-ADB9-00C04FD58A0B",
+     "n_commits_propagated": 4,
+     "mean_n_rules_per_commit": 10.5,
+     "max_n_rules_per_commit": 11
+    },
+    {
+     "string_value": "<?=",
+     "n_commits_propagated": 4,
+     "mean_n_rules_per_commit": 7.5,
+     "max_n_rules_per_commit": 11
+    },
+    {
+     "string_value": "/<%\\s{0,9}@\\s{0,9}.{0,100}language\\s{0,9}=\\s{0,9}\"?(vb|jscript|c#)/",
+     "n_commits_propagated": 3,
+     "mean_n_rules_per_commit": 10.0,
+     "max_n_rules_per_commit": 16
+    }
+   ]
+  },
+  "parser": {
+   "active_repos": 125,
+   "units": 887123,
+   "surviving": 804476,
+   "failures": 82647,
+   "rate_pct": 9.32
+  }
+ },
+ "join": {
+  "revisions": 1366512,
+  "v2_counts": {
+   "metadata_only": 1079466,
+   "cosmetic_only": 58133,
+   "strings_only": 98011,
+   "condition_only": 120323,
+   "strings_and_condition": 10579
+  },
+  "cosmetic": {
+   "total": 58133,
+   "no_parsed_field": 49812,
+   "pct": 85.7
+  },
+  "added_strings": {
+   "total": 84705,
+   "types": {
+    "Regex": [
+     53874,
+     63.6
+    ],
+    "Text (wide+ascii)": [
+     13577,
+     16.0
+    ],
+    "Hex Pattern": [
+     7686,
+     9.1
+    ],
+    "Text (nocase)": [
+     5119,
+     6.0
+    ],
+    "Text (plain)": [
+     3987,
+     4.7
+    ],
+    "Text (wide)": [
+     462,
+     0.5
+    ]
+   },
+   "modifiers": {
+    "ascii": [
+     67637,
+     79.9
+    ],
+    "wide": [
+     67392,
+     79.6
+    ],
+    "nocase": [
+     66977,
+     79.1
+    ],
+    "(none)": [
+     10850,
+     12.8
+    ],
+    "fullword": [
+     4895,
+     5.8
+    ],
+    "base64": [
+     167,
+     0.2
+    ],
+    "xor(33-255)": [
+     29,
+     0.0
+    ],
+    "xor(1-31)": [
+     5,
+     0.0
+    ]
+   }
+  },
+  "rq3": {
+   "eligible": 393,
+   "shared": 148,
+   "pct_shared": 37.7,
+   "exact_top": 110,
+   "pct_exact": 74.3,
+   "quasi_top": 38,
+   "mass": 74,
+   "pct_mass": 18.8,
+   "mean_rules_mass": 5.5,
+   "top_type_counts": {
+    "text": 79,
+    "regex": 56,
+    "byte": 13
+   },
+   "max_rules_single_string": 19,
+   "global_top12": [
+    {
+     "string_value": "<?php",
+     "n_commits_propagated": 10,
+     "mean_n_rules_per_commit": 6.5,
+     "max_n_rules_per_commit": 11
+    },
+    {
+     "string_value": "{ 64 65 78 0a 30 }",
+     "n_commits_propagated": 7,
+     "mean_n_rules_per_commit": 3.43,
+     "max_n_rules_per_commit": 6
+    },
+    {
+     "string_value": "%>",
+     "n_commits_propagated": 6,
+     "mean_n_rules_per_commit": 9.33,
+     "max_n_rules_per_commit": 12
+    },
+    {
+     "string_value": "=\\\"java.",
+     "n_commits_propagated": 6,
+     "mean_n_rules_per_commit": 17.0,
+     "max_n_rules_per_commit": 17
+    },
+    {
+     "string_value": "=\\\"javax.",
+     "n_commits_propagated": 6,
+     "mean_n_rules_per_commit": 17.0,
+     "max_n_rules_per_commit": 17
+    },
+    {
+     "string_value": "<?=",
+     "n_commits_propagated": 5,
+     "mean_n_rules_per_commit": 8.2,
+     "max_n_rules_per_commit": 11
+    },
+    {
+     "string_value": "<%@",
+     "n_commits_propagated": 5,
+     "mean_n_rules_per_commit": 9.8,
+     "max_n_rules_per_commit": 12
+    },
+    {
+     "string_value": "{ 64 65 ( 78 | 79 ) 0a 30 }",
+     "n_commits_propagated": 5,
+     "mean_n_rules_per_commit": 3.2,
+     "max_n_rules_per_commit": 4
+    },
+    {
+     "string_value": "/<script language=\"(vb|jscript|c#)/",
+     "n_commits_propagated": 4,
+     "mean_n_rules_per_commit": 6.0,
+     "max_n_rules_per_commit": 8
+    },
+    {
+     "string_value": "/\\beval\\s/",
+     "n_commits_propagated": 4,
+     "mean_n_rules_per_commit": 4.0,
+     "max_n_rules_per_commit": 4
+    },
+    {
+     "string_value": "/\\beval\\(/",
+     "n_commits_propagated": 4,
+     "mean_n_rules_per_commit": 4.0,
+     "max_n_rules_per_commit": 4
+    },
+    {
+     "string_value": "F935DC22-1CF0-11D0-ADB9-00C04FD58A0B",
+     "n_commits_propagated": 4,
+     "mean_n_rules_per_commit": 10.5,
+     "max_n_rules_per_commit": 11
+    }
+   ],
+   "mass_top12": [
+    {
+     "string_value": "=\\\"java.",
+     "n_commits_propagated": 6,
+     "mean_n_rules_per_commit": 17.0,
+     "max_n_rules_per_commit": 17
+    },
+    {
+     "string_value": "=\\\"javax.",
+     "n_commits_propagated": 6,
+     "mean_n_rules_per_commit": 17.0,
+     "max_n_rules_per_commit": 17
+    },
+    {
+     "string_value": "<?php",
+     "n_commits_propagated": 5,
+     "mean_n_rules_per_commit": 7.6,
+     "max_n_rules_per_commit": 11
+    },
+    {
+     "string_value": "{ 64 65 78 0a 30 }",
+     "n_commits_propagated": 5,
+     "mean_n_rules_per_commit": 4.0,
+     "max_n_rules_per_commit": 6
+    },
+    {
+     "string_value": "<%@",
+     "n_commits_propagated": 4,
+     "mean_n_rules_per_commit": 9.25,
+     "max_n_rules_per_commit": 12
+    },
+    {
+     "string_value": "/\\beval\\s/",
+     "n_commits_propagated": 4,
+     "mean_n_rules_per_commit": 4.0,
+     "max_n_rules_per_commit": 4
+    },
+    {
+     "string_value": "/\\beval\\(/",
+     "n_commits_propagated": 4,
+     "mean_n_rules_per_commit": 4.0,
+     "max_n_rules_per_commit": 4
+    },
+    {
+     "string_value": "%>",
+     "n_commits_propagated": 4,
+     "mean_n_rules_per_commit": 8.75,
+     "max_n_rules_per_commit": 12
+    },
+    {
+     "string_value": "F935DC22-1CF0-11D0-ADB9-00C04FD58A0B",
+     "n_commits_propagated": 4,
+     "mean_n_rules_per_commit": 10.5,
+     "max_n_rules_per_commit": 11
+    },
+    {
+     "string_value": "F935DC26-1CF0-11D0-ADB9-00C04FD58A0B",
+     "n_commits_propagated": 4,
+     "mean_n_rules_per_commit": 10.5,
+     "max_n_rules_per_commit": 11
+    },
+    {
+     "string_value": "<?=",
+     "n_commits_propagated": 4,
+     "mean_n_rules_per_commit": 7.5,
+     "max_n_rules_per_commit": 11
+    },
+    {
+     "string_value": "/<%\\s{0,9}@\\s{0,9}.{0,100}language\\s{0,9}=\\s{0,9}\"?(vb|jscript|c#)/",
+     "n_commits_propagated": 3,
+     "mean_n_rules_per_commit": 10.0,
+     "max_n_rules_per_commit": 16
+    }
+   ]
+  },
+  "parser": {
+   "active_repos": 125,
+   "units": 1449167,
+   "surviving": 1366512,
+   "failures": 82655,
+   "rate_pct": 5.7
+  }
+ },
+ "old_key_controls": {
+  "v2_531253": true,
+  "cosmetic_89": false,
+  "added_69178": true,
+  "rq3_395_145_106_39_72_5.4": true,
+  "rq3_types_75_57_13": true,
+  "parser_887123_9.32": true
+ }
+}

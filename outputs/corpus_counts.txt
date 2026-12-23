@@ -1,0 +1,13 @@
+Classification manifest: 403 distinct repository names (repository_classification.csv)
+Source repository list: 340 lines, 340 distinct (source_repositories.txt)
+Collected repositories (union of the two lists above): 403
+Commits fetched (distinct SHA in yara_history_fast.csv): 9148
+Repositories with >=1 fetched commit: 339 (339 of them are source repositories)
+Active source repositories (source repos with >=1 distinct revision in rule_revision_index_dedup.jsonl): 125
+Commits changing >=1 rule (distinct commit_sha in rule_revision_index_dedup.jsonl): 2397
+
+[OK] collected: paper reports 403, computed 403
+[OK] source: paper reports 340, computed 340
+[OK] active_source: paper reports 125, computed 125
+[OK] commits_fetched: paper reports 9148, computed 9148
+[OK] commits_changing_rule: paper reports 2397, computed 2397

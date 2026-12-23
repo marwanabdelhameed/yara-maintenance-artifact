@@ -1,0 +1,10 @@
+extra records 562044: identical copies 505174 (89.9%), distinct versions 56870
+  shuakabane/stelftools: copies 500475, distinct 47701
+  mthcht/ThreatHunting-Keywords-yara-rules: copies 4679, distinct 9089
+  chainguard-dev/malcontent: copies 13, distinct 75
+  imp0rtp3/js-yara-rules: copies 3, distinct 0
+  mandiant/red_team_tool_countermeasures: copies 3, distinct 0
+  lprat/static_file_analysis: copies 0, distinct 2
+groups (repo, rule, sha): 889213
+
+[exited with code 0]

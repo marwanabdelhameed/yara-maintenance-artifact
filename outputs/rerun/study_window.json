@@ -1,0 +1,121 @@
+{
+  "fields": [
+    "revision_id",
+    "repo",
+    "rule_name",
+    "commit_sha",
+    "timestamp",
+    "author",
+    "message",
+    "metrics_parent",
+    "metrics_child",
+    "deltas",
+    "ast_node_mutations",
+    "meta_deltas"
+  ],
+  "rows": 804476,
+  "min_timestamp": "2014-03-19 01:06:18+00:00",
+  "max_timestamp": "2026-02-08 15:41:53+00:00",
+  "per_year": [
+    [
+      "2014",
+      1057
+    ],
+    [
+      "2015",
+      242
+    ],
+    [
+      "2016",
+      198
+    ],
+    [
+      "2017",
+      961
+    ],
+    [
+      "2018",
+      2460
+    ],
+    [
+      "2019",
+      3525
+    ],
+    [
+      "2020",
+      17338
+    ],
+    [
+      "2021",
+      23196
+    ],
+    [
+      "2022",
+      132945
+    ],
+    [
+      "2023",
+      32129
+    ],
+    [
+      "2024",
+      370677
+    ],
+    [
+      "2025",
+      189317
+    ],
+    [
+      "2026",
+      30431
+    ]
+  ],
+  "pre_2016": [
+    {
+      "repo": "JusticeRage/Manalyze",
+      "revisions": 1205,
+      "distinct_commits": 13,
+      "sample_commits": [
+        "10ec790e10998317acbf18a0ff467e6ec08467bb",
+        "364c29117485d409b20144a1daf13483e821d5ba",
+        "38d1332ea05c6aac13a8b02a9a77712353b664af"
+      ]
+    },
+    {
+      "repo": "x64dbg/yarasigs",
+      "revisions": 76,
+      "distinct_commits": 4,
+      "sample_commits": [
+        "0b62596c8ca136c2c2c29de13cfd0afdd74f1fc5",
+        "73a983e005eff28d9c56e87b4f0973899957515a",
+        "b84f68bab9f1e2ca9f122b7f7da6d72bfb97dd4f"
+      ]
+    },
+    {
+      "repo": "blacktop/docker-yara",
+      "revisions": 12,
+      "distinct_commits": 1,
+      "sample_commits": [
+        "c8214f336d48a31a987f0ecc446efadcff0b62cd"
+      ]
+    },
+    {
+      "repo": "abhinavbom/Yara-Rules",
+      "revisions": 5,
+      "distinct_commits": 4,
+      "sample_commits": [
+        "5b7975d5b6183ea04a8f821593538c583a62a15d",
+        "6458b69e7cdd586e7261830968889ef577d21439",
+        "c266cfa216186f4ec56fe6920a58cb06bf383590"
+      ]
+    },
+    {
+      "repo": "eset/malware-ioc",
+      "revisions": 1,
+      "distinct_commits": 1,
+      "sample_commits": [
+        "62e96a9143a2bbd8488a338d7788b9eb93476b05"
+      ]
+    }
+  ]
+}

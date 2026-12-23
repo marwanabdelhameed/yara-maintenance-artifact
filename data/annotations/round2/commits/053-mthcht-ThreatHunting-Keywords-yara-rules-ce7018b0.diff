@@ -1,0 +1,1963 @@
+# 053  mthcht/ThreatHunting-Keywords-yara-rules  commit ce7018b0b8ab5f303012af62fcb8011e82b01e71
+# URL: https://github.com/mthcht/ThreatHunting-Keywords-yara-rules/commit/ce7018b0b8ab5f303012af62fcb8011e82b01e71
+# Date: 2024-02-08T22:05:44Z
+# Message:
+#   add tools
+# Files touched: 11. Rule files: 10 (patches below). Other files: 1 (listed only).
+#   modified: yara_rules/all.yara (+399 -65)
+#   modified: yara_rules/greyware_tool_keyword/A-C/anydesk.yara (+30 -15)
+#   modified: yara_rules/greyware_tool_keyword/A-C/chattr.yara (+9 -0)
+#   modified: yara_rules/greyware_tool_keyword/L-N/netsh.yara (+8 -5)
+#   modified: yara_rules/greyware_tool_keyword/U-W/vssadmin.yara (+3 -0)
+#   modified: yara_rules/greyware_tool_keyword/X-Z/xmrig.yara (+149 -38)
+#   modified: yara_rules/greyware_tools.yara (+199 -58)
+#   modified: yara_rules/offensive_tool_keyword/A-C/commando-vm.yara (+10 -7)
+#   added: yara_rules/offensive_tool_keyword/E-H/gsocket.yara (+188 -0)
+#   modified: yara_rules/offensive_tools.yara (+200 -7)
+# Other files (no patch shown):
+#   modified: _utils/threathunting-keywords.csv (+145 -5)
+
+--- a/yara_rules/all.yara
++++ b/yara_rules/all.yara
+@@ -704,49 +704,64 @@ rule anydesk_greyware_tool_keyword
+         $string24_anydesk_greyware_tool_keyword = /\\anydeskprintdriver\.inf/ nocase ascii wide
+         // Description: Anydesk RMM usage
+         // Reference: https://anydesk.com/
+-        $string25_anydesk_greyware_tool_keyword = /\\AppData\\Roaming\\AnyDesk\\system\.conf/ nocase ascii wide
++        $string25_anydesk_greyware_tool_keyword = /\\anydeskprintdriver\.inf/ nocase ascii wide
+         // Description: Anydesk RMM usage
+         // Reference: https://anydesk.com/
+-        $string26_anydesk_greyware_tool_keyword = /\\AppData\\Roaming\\AnyDesk\\user\.conf/ nocase ascii wide
++        $string26_anydesk_greyware_tool_keyword = /\\AppData\\Roaming\\AnyDesk\\system\.conf/ nocase ascii wide
++        // Description: Anydesk RMM usage
++        // Reference: https://anydesk.com/
++        $string27_anydesk_greyware_tool_keyword = /\\AppData\\Roaming\\AnyDesk\\user\.conf/ nocase ascii wide
+         // Description: Anydesk RMM usage
+         // Reference: https://www.cert.ssi.gouv.fr/alerte/CERTFR-2024-ALE-003/
+-        $string27_anydesk_greyware_tool_keyword = /\\ControlSet001\\Services\\AnyDesk/ nocase ascii wide
++        $string28_anydesk_greyware_tool_keyword = /\\ControlSet001\\Services\\AnyDesk/ nocase ascii wide
++        // Description: Anydesk RMM usage
++        // Reference: https://anydesk.com/
++        $string29_anydesk_greyware_tool_keyword = /\\Pictures\\AnyDesk/ nocase ascii wide
+         // Description: Anydesk RMM usage
+         // Reference: https://anydesk.com/
+-        $string28_anydesk_greyware_tool_keyword = /\\Prefetch\\ANYDESK\.EXE/ nocase ascii wide
++        $string30_anydesk_greyware_tool_keyword = /\\Prefetch\\ANYDESK\.EXE/ nocase ascii wide
++        // Description: Anydesk RMM usage
++        // Reference: https://anydesk.com/
++        $string31_anydesk_greyware_tool_keyword = /\\ProgramFile.{0,1000}\\previous\-version/ nocase ascii wide
+         // Description: Anydesk RMM usage
+         // Reference: https://www.cert.ssi.gouv.fr/alerte/CERTFR-2024-ALE-003/
+-        $string29_anydesk_greyware_tool_keyword = /\\SOFTWARE\\Clients\\Media\\AnyDesk/ nocase ascii wide
++        $string32_anydesk_greyware_tool_keyword = /\\SOFTWARE\\Clients\\Media\\AnyDesk/ nocase ascii wide
++        // Description: Anydesk RMM usage
++        // Reference: https://anydesk.com/
++        $string33_anydesk_greyware_tool_keyword = /\\Temp\\AnyDeskUninst/ nocase ascii wide
++        // Description: Anydesk RMM usage
++        // Reference: https://anydesk.com/
++        $string34_anydesk_greyware_tool_keyword = /\\Videos\\AnyDesk/ nocase ascii wide
+         // Description: Anydesk RMM usage - compromised certificate - https://anydesk.com/en/changelog/windows
+         // Reference: https://anydesk.com/
+-        $string30_anydesk_greyware_tool_keyword = /0DBF152DEAF0B981A8A938D53F769DB8/ nocase ascii wide
++        $string35_anydesk_greyware_tool_keyword = /0DBF152DEAF0B981A8A938D53F769DB8/ nocase ascii wide
+         // Description: Anydesk RMM usage - compromised certificate - https://anydesk.com/en/changelog/windows
+         // Reference: https://anydesk.com/
+-        $string31_anydesk_greyware_tool_keyword = /9CD1DDB78ED05282353B20CDFE8FA0A4FB6C1ECE/ nocase ascii wide
++        $string36_anydesk_greyware_tool_keyword = /9CD1DDB78ED05282353B20CDFE8FA0A4FB6C1ECE/ nocase ascii wide
+         // Description: Anydesk RMM usage - compromised certificate - https://anydesk.com/en/changelog/windows
+         // Reference: https://anydesk.com/
+-        $string32_anydesk_greyware_tool_keyword = /9D7620A4CEBA92370E8828B3CB1007AEFF63AB36A2CBE5F044FDDE14ABAB1EBF/ nocase ascii wide
++        $string37_anydesk_greyware_tool_keyword = /9D7620A4CEBA92370E8828B3CB1007AEFF63AB36A2CBE5F044FDDE14ABAB1EBF/ nocase ascii wide
+         // Description: Anydesk RMM usage
+         // Reference: https://anydesk.com/
+-        $string33_anydesk_greyware_tool_keyword = /AnyDesk\sSoftware\sGmbH/ nocase ascii wide
++        $string38_anydesk_greyware_tool_keyword = /AnyDesk\sSoftware\sGmbH/ nocase ascii wide
+         // Description: setting the AnyDesk service password manually
+         // Reference: https://thedfirreport.com/2023/04/03/malicious-iso-file-leads-to-domain-wide-ransomware/
+-        $string34_anydesk_greyware_tool_keyword = /anydesk\.exe\s\-\-set\-password/ nocase ascii wide
++        $string39_anydesk_greyware_tool_keyword = /anydesk\.exe\s\-\-set\-password/ nocase ascii wide
+         // Description: Anydesk RMM usage
+         // Reference: https://anydesk.com/
+-        $string35_anydesk_greyware_tool_keyword = /boot\.net\.anydesk\.com/ nocase ascii wide
++        $string40_anydesk_greyware_tool_keyword = /boot\.net\.anydesk\.com/ nocase ascii wide
+         // Description: Anydesk RMM usage
+         // Reference: https://anydesk.com/
+-        $string36_anydesk_greyware_tool_keyword = /C\:\\Program\sFiles\s\(x86\)\\AnyDesk/ nocase ascii wide
++        $string41_anydesk_greyware_tool_keyword = /C\:\\Program\sFiles\s\(x86\)\\AnyDesk/ nocase ascii wide
+         // Description: Anydesk RMM usage
+         // Reference: https://anydesk.com/
+-        $string37_anydesk_greyware_tool_keyword = /Desktop\\AnyDesk\.lnk/ nocase ascii wide
++        $string42_anydesk_greyware_tool_keyword = /Desktop\\AnyDesk\.lnk/ nocase ascii wide
+         // Description: Anydesk RMM usage
+         // Reference: https://anydesk.com/
+-        $string38_anydesk_greyware_tool_keyword = /HKCR\\\.anydesk\\/ nocase ascii wide
++        $string43_anydesk_greyware_tool_keyword = /HKCR\\\.anydesk\\/ nocase ascii wide
+         // Description: Anydesk RMM usage
+         // Reference: https://anydesk.com/
+-        $string39_anydesk_greyware_tool_keyword = /relay\-.{0,1000}\.net\.anydesk\.com/ nocase ascii wide
++        $string44_anydesk_greyware_tool_keyword = /relay\-.{0,1000}\.net\.anydesk\.com/ nocase ascii wide
+ 
+     condition:
+         any of them
+@@ -1636,6 +1651,15 @@ rule chattr_greyware_tool_keyword
+         // Description: lock out the ability to update the file
+         // Reference: N/A
+         $string2_chattr_greyware_tool_keyword = /chattr\s\+i\s.{0,1000}\.bash_history/ nocase ascii wide
++        // Description: changes the permissions and attributes of sensibles files
++        // Reference: N/A
++        $string3_chattr_greyware_tool_keyword = /chattr\s\-ia\s.{0,1000}\/etc\/passwd/ nocase ascii wide
++        // Description: changes the permissions and attributes of sensibles files
++        // Reference: N/A
++        $string4_chattr_greyware_tool_keyword = /chattr\s\-ia\s.{0,1000}\/etc\/shadow/ nocase ascii wide
++        // Description: changes the permissions and attributes of sensibles files
++        // Reference: N/A
++        $string5_chattr_greyware_tool_keyword = /chattr\s\-ia\s.{0,1000}\/etc\/sudoers/ nocase ascii wide
+ 
+     condition:
+         any of them
+@@ -5887,7 +5911,7 @@ rule netsh_greyware_tool_keyword
+ 
+     strings:
+         // Description: gathering information about network configurations
+-        // Reference: 
++        // Reference: N/A
+         $string1_netsh_greyware_tool_keyword = /netsh\sadvfirewall\sfirewall\sshow\srule\sname\=all/ nocase ascii wide
+         // Description: Disable Windows Firewall
+         // Reference: N/A
+@@ -5904,18 +5928,21 @@ rule netsh_greyware_tool_keyword
+         // Description: The actor has used the following commands to enable port forwarding [T1090] on the host
+         // Reference: https://media.defense.gov/2023/May/24/2003229517/-1/-1/0/CSA_Living_off_the_Land.PDF
+         $string6_netsh_greyware_tool_keyword = /netsh\sinterface\sportproxy\sadd\sv4tov4.{0,1000}listenaddress\=.{0,1000}\slistenport\=.{0,1000}connectaddress\=.{0,1000}connectport/ nocase ascii wide
++        // Description:  attempt to remove port proxy configurations
++        // Reference: https://media.defense.gov/2024/Feb/07/2003389936/-1/-1/0/JOINT-GUIDANCE-IDENTIFYING-AND-MITIGATING-LOTL.PDF
++        $string7_netsh_greyware_tool_keyword = /netsh\sinterface\sportproxy\sdelete\sv4tov4\slistenaddress\=0\.0\.0\.0\slistenport\=/ nocase ascii wide
+         // Description: commands from wmiexec2.0 -  is the same wmiexec that everyone knows and loves (debatable). This 2.0 version is obfuscated to avoid well known signatures from various AV engines.
+         // Reference: https://github.com/ice-wzl/wmiexec2
+-        $string7_netsh_greyware_tool_keyword = /netsh\sinterface\sportproxy\sdelete\sv4tov4\slistenport\=/ nocase ascii wide
++        $string8_netsh_greyware_tool_keyword = /netsh\sinterface\sportproxy\sdelete\sv4tov4\slistenport\=/ nocase ascii wide
+         // Description: commands from wmiexec2.0 -  is the same wmiexec that everyone knows and loves (debatable). This 2.0 version is obfuscated to avoid well known signatures from various AV engines.
+         // Reference: https://github.com/ice-wzl/wmiexec2
+-        $string8_netsh_greyware_tool_keyword = /netsh\sinterface\sportproxy\sshow\sv4tov4/ nocase ascii wide
++        $string9_netsh_greyware_tool_keyword = /netsh\sinterface\sportproxy\sshow\sv4tov4/ nocase ascii wide
+         // Description: display saved Wi-Fi profiles including plaintext passwords on a Windows system
+         // Reference: N/A
+-        $string9_netsh_greyware_tool_keyword = /netsh\swlan\sshow\sprofiles\skey\=clear/ nocase ascii wide
++        $string10_netsh_greyware_tool_keyword = /netsh\swlan\sshow\sprofiles\skey\=clear/ nocase ascii wide
+         // Description: display saved Wi-Fi profiles including plaintext passwords on a Windows system
+         // Reference: N/A
+-        $string10_netsh_greyware_tool_keyword = /netsh\.exe\swlan\sshow\sprofiles\skey\=clear/ nocase ascii wide
++        $string11_netsh_greyware_tool_keyword = /netsh\.exe\swlan\sshow\sprofiles\skey\=clear/ nocase ascii wide
+ 
+     condition:
+         any of them
+@@ -11212,6 +11239,9 @@ rule vssadmin_greyware_tool_keyword
+         // Description: Deletes all Volume Shadow Copies from the system quietly (without prompts).
+         // Reference: N/A
+         $string6_vssadmin_greyware_tool_keyword = /vssadmin.{0,1000}\sDelete\sShadows\s\/All\s\/Quiet/ nocase ascii wide
++        // Description: the command is used to create a new Volume Shadow Copy for a specific volume which can be utilized by an attacker to collect data from the local system
++        // Reference: N/A
++        $string7_vssadmin_greyware_tool_keyword = /vssadmin\.exe\sCreate\sShadow\s\/for\=/ nocase ascii wide
+ 
+     condition:
+         any of them
+@@ -11736,120 +11766,231 @@ rule xmrig_greyware_tool_keyword
+         rule_category = "greyware_tool_keyword"
+ 
+     strings:
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string1_xmrig_greyware_tool_keyword = /\s\sxmrig\.exe/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string2_xmrig_greyware_tool_keyword = /\sc3pool_miner/ nocase ascii wide
++        // Description: CPU/GPU cryptominer often used by attackers on compromised machines
++        // Reference: https://github.com/xmrig/xmrig/
++        $string3_xmrig_greyware_tool_keyword = /\s\-\-coin\s.{0,1000}\-\-nicehash\s/ nocase ascii wide
++        // Description: CPU/GPU cryptominer often used by attackers on compromised machines
++        // Reference: https://github.com/xmrig/xmrig/
++        $string4_xmrig_greyware_tool_keyword = /\s\-\-coin\=monero/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string5_xmrig_greyware_tool_keyword = /\s\-\-config\=.{0,1000}c3pool.{0,1000}config_background\.json/ nocase ascii wide
++        // Description: CPU/GPU cryptominer often used by attackers on compromised machines
++        // Reference: https://github.com/xmrig/xmrig/
++        $string6_xmrig_greyware_tool_keyword = /\s\-\-donate\-level\=/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string7_xmrig_greyware_tool_keyword = /\sinstall\sc3pool_miner\s/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string1_xmrig_greyware_tool_keyword = /\s\-\-coin\s.{0,1000}\-\-nicehash\s/ nocase ascii wide
++        $string8_xmrig_greyware_tool_keyword = /\s\-\-nicehash\s.{0,1000}\-\-coin\s/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string9_xmrig_greyware_tool_keyword = /\%USERPROFILE\%\\\\nssm\.zip/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string2_xmrig_greyware_tool_keyword = /\s\-\-coin\=monero/ nocase ascii wide
++        $string10_xmrig_greyware_tool_keyword = /\/xmrig\-.{0,1000}\-gcc\-win64\.zip/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string3_xmrig_greyware_tool_keyword = /\s\-\-nicehash\s.{0,1000}\-\-coin\s/ nocase ascii wide
++        $string11_xmrig_greyware_tool_keyword = /\/xmrig\.exe/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string4_xmrig_greyware_tool_keyword = /\/xmrig\-.{0,1000}\-gcc\-win64\.zip/ nocase ascii wide
++        $string12_xmrig_greyware_tool_keyword = /\/xmrig\.git/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string13_xmrig_greyware_tool_keyword = /\\c3pool\\\\miner\.bat/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string14_xmrig_greyware_tool_keyword = /\\c3pool\\config\.json/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string5_xmrig_greyware_tool_keyword = /\/xmrig\.exe/ nocase ascii wide
++        $string15_xmrig_greyware_tool_keyword = /\\WinRing0x64\.sys/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string6_xmrig_greyware_tool_keyword = /\/xmrig\.git/ nocase ascii wide
++        $string16_xmrig_greyware_tool_keyword = /\\xmrig\-.{0,1000}\-gcc\-win64\.zip/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string7_xmrig_greyware_tool_keyword = /\\WinRing0x64\.sys/ nocase ascii wide
++        $string17_xmrig_greyware_tool_keyword = /\\xmrig\.exe/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string18_xmrig_greyware_tool_keyword = /\\xmrig\.log/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string19_xmrig_greyware_tool_keyword = /\\xmrig_setup\\/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string8_xmrig_greyware_tool_keyword = /\\xmrig\-.{0,1000}\-gcc\-win64\.zip/ nocase ascii wide
++        $string20_xmrig_greyware_tool_keyword = /\\xmrig\-6\.20\.0/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string9_xmrig_greyware_tool_keyword = /\\xmrig\.exe/ nocase ascii wide
++        $string21_xmrig_greyware_tool_keyword = /\\xmrig\-master/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string22_xmrig_greyware_tool_keyword = /\]\sCreating\sc3pool_miner\sservice/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string23_xmrig_greyware_tool_keyword = /\]\sLooking\sfor\sthe\slatest\sversion\sof\sMonero\sminer/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string24_xmrig_greyware_tool_keyword = /\]\sRemoving\sprevious\sc3pool\sminer\s/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string25_xmrig_greyware_tool_keyword = /\]\sRunning\sminer\sin\sthe\sbackground/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string10_xmrig_greyware_tool_keyword = /\\xmrig\-6\.20\.0/ nocase ascii wide
++        $string26_xmrig_greyware_tool_keyword = /08384f3f05ad85b2aa935dbd2e46a053cb0001b28bbe593dde2a8c4b822c2a7d/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string11_xmrig_greyware_tool_keyword = /\\xmrig\-master/ nocase ascii wide
++        $string27_xmrig_greyware_tool_keyword = /0tZG9uYXRlLWxldmVsP/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string12_xmrig_greyware_tool_keyword = /08384f3f05ad85b2aa935dbd2e46a053cb0001b28bbe593dde2a8c4b822c2a7d/ nocase ascii wide
++        $string28_xmrig_greyware_tool_keyword = /3b5cbf0dddc3ef7e3af7d783baef315bf47be6ce11ff83455a2165befe6711f5/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string13_xmrig_greyware_tool_keyword = /3b5cbf0dddc3ef7e3af7d783baef315bf47be6ce11ff83455a2165befe6711f5/ nocase ascii wide
++        $string29_xmrig_greyware_tool_keyword = /4fe9647d6a8bf4790df0277283f9874385e0cd05f3008406ca5624aba8d78924/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string14_xmrig_greyware_tool_keyword = /4fe9647d6a8bf4790df0277283f9874385e0cd05f3008406ca5624aba8d78924/ nocase ascii wide
++        $string30_xmrig_greyware_tool_keyword = /5575c76987333427f74263e090910eae45817f0ede6b452d645fd5f9951210c9/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string15_xmrig_greyware_tool_keyword = /5575c76987333427f74263e090910eae45817f0ede6b452d645fd5f9951210c9/ nocase ascii wide
++        $string31_xmrig_greyware_tool_keyword = /5a6e7d5c10789763b0b06442dbc7f723f8ea9aec1402abedf439c6801a8d86f2/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string16_xmrig_greyware_tool_keyword = /5a6e7d5c10789763b0b06442dbc7f723f8ea9aec1402abedf439c6801a8d86f2/ nocase ascii wide
++        $string32_xmrig_greyware_tool_keyword = /99e3e313b62bb8b55e2637fc14a78adb6f33632a3c722486416252e2630cfdf6/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string33_xmrig_greyware_tool_keyword = /C3Pool\smining\ssetup\sscript\sv/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string34_xmrig_greyware_tool_keyword = /C3Pool\/xmrig_setup/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string35_xmrig_greyware_tool_keyword = /c3pool_miner\sservice/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string36_xmrig_greyware_tool_keyword = /c3pool_miner\.bat/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string37_xmrig_greyware_tool_keyword = /c3pool_miner\.service/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string38_xmrig_greyware_tool_keyword = /c3pool_miner\.sh/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string39_xmrig_greyware_tool_keyword = /c3pool_miner\\/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string40_xmrig_greyware_tool_keyword = /cpulimit\s\-e\sxmrig\s/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string17_xmrig_greyware_tool_keyword = /99e3e313b62bb8b55e2637fc14a78adb6f33632a3c722486416252e2630cfdf6/ nocase ascii wide
++        $string41_xmrig_greyware_tool_keyword = /dd7fef5e3594eb18dd676e550e128d4b64cc5a469ff6954a677dc414265db468/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string42_xmrig_greyware_tool_keyword = /Description\=Monero\sminer\sservice/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string18_xmrig_greyware_tool_keyword = /dd7fef5e3594eb18dd676e550e128d4b64cc5a469ff6954a677dc414265db468/ nocase ascii wide
++        $string43_xmrig_greyware_tool_keyword = /donate\.v2\.xmrig\.com\:3333/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string44_xmrig_greyware_tool_keyword = /Downloading.{0,1000}\%MINER_LOCATION\%/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string19_xmrig_greyware_tool_keyword = /donate\.v2\.xmrig\.com\:3333/ nocase ascii wide
++        $string45_xmrig_greyware_tool_keyword = /e1ff2208b3786cac801ffb470b9475fbb3ced74eb503bfde7aa7f22af113989d/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string20_xmrig_greyware_tool_keyword = /e1ff2208b3786cac801ffb470b9475fbb3ced74eb503bfde7aa7f22af113989d/ nocase ascii wide
++        $string46_xmrig_greyware_tool_keyword = /ff6e67d725ee64b4607dc6490a706dc9234c708cff814477de52d3beb781c6a1/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string21_xmrig_greyware_tool_keyword = /ff6e67d725ee64b4607dc6490a706dc9234c708cff814477de52d3beb781c6a1/ nocase ascii wide
++        $string47_xmrig_greyware_tool_keyword = /github.{0,1000}\/xmrig\/xmrig/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string22_xmrig_greyware_tool_keyword = /github.{0,1000}\/xmrig\/xmrig/ nocase ascii wide
++        $string48_xmrig_greyware_tool_keyword = /gpg_keys\/xmrig\.asc/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string49_xmrig_greyware_tool_keyword = /https\:\/\/c3pool\.com\/\#\// nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string50_xmrig_greyware_tool_keyword = /killall\sxmrig/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string23_xmrig_greyware_tool_keyword = /gpg_keys\/xmrig\.asc/ nocase ascii wide
++        $string51_xmrig_greyware_tool_keyword = /LS1kb25hdGUtbGV2ZWw9/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string52_xmrig_greyware_tool_keyword = /mining\sin\sbackground\swill\sbe\sstarted\susing\syour\sstartup\sdirectory\sscript\sand\sonly\swork\swhen\syour\sare\slogged\sin\sthis\shost/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string53_xmrig_greyware_tool_keyword = /Mining\swill\shappen\sto\s.{0,1000}\swallet/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string54_xmrig_greyware_tool_keyword = /Monero\sminer\sis\salready\srunning\sin\sthe\sbackground/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string55_xmrig_greyware_tool_keyword = /offline_miner_setup\.zip/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string56_xmrig_greyware_tool_keyword = /setup\sand\srun\sin\sbackground\sMonero\sCPU\sminer/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string24_xmrig_greyware_tool_keyword = /solo_mine_example\.cmd/ nocase ascii wide
++        $string57_xmrig_greyware_tool_keyword = /solo_mine_example\.cmd/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string25_xmrig_greyware_tool_keyword = /src\/xmrig\.cpp/ nocase ascii wide
++        $string58_xmrig_greyware_tool_keyword = /src\/xmrig\.cpp/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string26_xmrig_greyware_tool_keyword = /src\\xmrig\.cpp/ nocase ascii wide
++        $string59_xmrig_greyware_tool_keyword = /src\\xmrig\.cpp/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string60_xmrig_greyware_tool_keyword = /start\sdoing\sstuff\:\spreparing\sminer/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string61_xmrig_greyware_tool_keyword = /support\@c3pool\.com/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string27_xmrig_greyware_tool_keyword = /WinRing0.{0,1000}WinRing0x64\.sys/ nocase ascii wide
++        $string62_xmrig_greyware_tool_keyword = /WinRing0.{0,1000}WinRing0x64\.sys/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string28_xmrig_greyware_tool_keyword = /xmrig\-.{0,1000}\-bionic\-x64\.tar\.gz/ nocase ascii wide
++        $string63_xmrig_greyware_tool_keyword = /xmrig\-.{0,1000}\-bionic\-x64\.tar\.gz/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string29_xmrig_greyware_tool_keyword = /xmrig\-.{0,1000}\-focal\-x64\.tar\.gz/ nocase ascii wide
++        $string64_xmrig_greyware_tool_keyword = /xmrig\-.{0,1000}\-focal\-x64\.tar\.gz/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string30_xmrig_greyware_tool_keyword = /xmrig\-.{0,1000}\-freebsd\-static\-x64\.tar\.gz/ nocase ascii wide
++        $string65_xmrig_greyware_tool_keyword = /xmrig\-.{0,1000}\-freebsd\-static\-x64\.tar\.gz/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string31_xmrig_greyware_tool_keyword = /xmrig\-.{0,1000}\-gcc\-win64\.zip/ nocase ascii wide
++        $string66_xmrig_greyware_tool_keyword = /xmrig\-.{0,1000}\-gcc\-win64\.zip/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string32_xmrig_greyware_tool_keyword = /xmrig\-.{0,1000}\-linux\-static\-x64\.tar\.gz/ nocase ascii wide
++        $string67_xmrig_greyware_tool_keyword = /xmrig\-.{0,1000}\-linux\-static\-x64\.tar\.gz/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string33_xmrig_greyware_tool_keyword = /xmrig\-.{0,1000}\-linux\-x64\.tar\.gz/ nocase ascii wide
++        $string68_xmrig_greyware_tool_keyword = /xmrig\-.{0,1000}\-linux\-x64\.tar\.gz/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string34_xmrig_greyware_tool_keyword = /xmrig\-.{0,1000}\-macos\-arm64\.tar\.gz/ nocase ascii wide
++        $string69_xmrig_greyware_tool_keyword = /xmrig\-.{0,1000}\-macos\-arm64\.tar\.gz/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string35_xmrig_greyware_tool_keyword = /xmrig\-.{0,1000}\-macos\-x64\.tar\.gz/ nocase ascii wide
++        $string70_xmrig_greyware_tool_keyword = /xmrig\-.{0,1000}\-macos\-x64\.tar\.gz/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string36_xmrig_greyware_tool_keyword = /xmrig\-.{0,1000}\-msvc\-win64\.zip/ nocase ascii wide
++        $string71_xmrig_greyware_tool_keyword = /xmrig\-.{0,1000}\-msvc\-win64\.zip/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string37_xmrig_greyware_tool_keyword = /xmrig\.exe\s\-/ nocase ascii wide
++        $string72_xmrig_greyware_tool_keyword = /xmrig\.exe\s\-/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string73_xmrig_greyware_tool_keyword = /xmrig\.tar\.gz/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string74_xmrig_greyware_tool_keyword = /xmrig\.zip/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string38_xmrig_greyware_tool_keyword = /xmrpool\.eu\:3333/ nocase ascii wide
++        $string75_xmrig_greyware_tool_keyword = /xmrpool\.eu\:3333/ nocase ascii wide
+ 
+     condition:
+         any of them
+@@ -21902,25 +22043,28 @@ rule commando_vm_offensive_tool_keyword
+         $string4_commando_vm_offensive_tool_keyword = /choco\sinstall\s.{0,1000}\scommon\.fireeye/ nocase ascii wide
+         // Description: CommandoVM - a fully customizable Windows-based security distribution for penetration testing and red teaming.
+         // Reference: https://github.com/mandiant/commando-vm
+-        $string5_commando_vm_offensive_tool_keyword = /commandovm\..{0,1000}\.installer\.fireeye/ nocase ascii wide
++        $string5_commando_vm_offensive_tool_keyword = /cmd\.cat\/chattr/ nocase ascii wide
+         // Description: CommandoVM - a fully customizable Windows-based security distribution for penetration testing and red teaming.
+         // Reference: https://github.com/mandiant/commando-vm
+-        $string6_commando_vm_offensive_tool_keyword = /commando\-vm\-master/ nocase ascii wide
++        $string6_commando_vm_offensive_tool_keyword = /commandovm\..{0,1000}\.installer\.fireeye/ nocase ascii wide
+         // Description: CommandoVM - a fully customizable Windows-based security distribution for penetration testing and red teaming.
+         // Reference: https://github.com/mandiant/commando-vm
+-        $string7_commando_vm_offensive_tool_keyword = /\-ExecutionPolicy\sBypass\s\-File\sWin10\.ps1\s/ nocase ascii wide
++        $string7_commando_vm_offensive_tool_keyword = /commando\-vm\-master/ nocase ascii wide
+         // Description: CommandoVM - a fully customizable Windows-based security distribution for penetration testing and red teaming.
+         // Reference: https://github.com/mandiant/commando-vm
+-        $string8_commando_vm_offensive_tool_keyword = /\-ExecutionPolicy\sBypass\s\-File\sWin11\.ps1\s/ nocase ascii wide
++        $string8_commando_vm_offensive_tool_keyword = /\-ExecutionPolicy\sBypass\s\-File\sWin10\.ps1\s/ nocase ascii wide
+         // Description: CommandoVM - a fully customizable Windows-based security distribution for penetration testing and red teaming.
+         // Reference: https://github.com/mandiant/commando-vm
+-        $string9_commando_vm_offensive_tool_keyword = /fireeye.{0,1000}commando/ nocase ascii wide
++        $string9_commando_vm_offensive_tool_keyword = /\-ExecutionPolicy\sBypass\s\-File\sWin11\.ps1\s/ nocase ascii wide
+         // Description: CommandoVM - a fully customizable Windows-based security distribution for penetration testing and red teaming.
+         // Reference: https://github.com/mandiant/commando-vm
+-        $string10_commando_vm_offensive_tool_keyword = /https\:\/\/www\.myget\.org\/F\/fireeye\/api\/v2/ nocase ascii wide
++        $string10_commando_vm_offensive_tool_keyword = /fireeye.{0,1000}commando/ nocase ascii wide
+         // Description: CommandoVM - a fully customizable Windows-based security distribution for penetration testing and red teaming.
+         // Reference: https://github.com/mandiant/commando-vm
+-        $string11_commando_vm_offensive_tool_keyword = /Unblock\-File\s\.\\install\.ps1/ nocase ascii wide
++        $string11_commando_vm_offensive_tool_keyword = /https\:\/\/www\.myget\.org\/F\/fireeye\/api\/v2/ nocase ascii wide
++        // Description: CommandoVM - a fully customizable Windows-based security distribution for penetration testing and red teaming.
++        // Reference: https://github.com/mandiant/commando-vm
++        $string12_commando_vm_offensive_tool_keyword = /Unblock\-File\s\.\\install\.ps1/ nocase ascii wide
+ 
+     condition:
+         any of them
+@@ -38208,6 +38352,196 @@ rule Group3r_offensive_tool_keyword
+ }
+ 
+ 
++rule gsocket_offensive_tool_keyword
++{
++    meta:
++        description = "Detection patterns for the tool 'gsocket' taken from the ThreatHunting-Keywords github project" 
++        author = "@mthcht"
++        reference = "https://github.com/mthcht/ThreatHunting-Keywords"
++        tool = "gsocket"
++        rule_category = "offensive_tool_keyword"
++
++    strings:
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string1_gsocket_offensive_tool_keyword = /\sgs\-netcat\s/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string2_gsocket_offensive_tool_keyword = /\sgsocket\.io\/x/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string3_gsocket_offensive_tool_keyword = /\sGSOCKET_SOCKS_IP/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string4_gsocket_offensive_tool_keyword = /\sinstall\sgsocket/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string5_gsocket_offensive_tool_keyword = /\/bin\/gs\-netcat/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string6_gsocket_offensive_tool_keyword = /\/etc\/systemd\/gsc/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string7_gsocket_offensive_tool_keyword = /\/gs\-netcat\s/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string8_gsocket_offensive_tool_keyword = /\/gsocket\.1/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string9_gsocket_offensive_tool_keyword = /\/gsocket\.git/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string10_gsocket_offensive_tool_keyword = /\/gsocket\-ssl\.h/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string11_gsocket_offensive_tool_keyword = /\/gsocket\-tor/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string12_gsocket_offensive_tool_keyword = /\/gsocket\-util\.c/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string13_gsocket_offensive_tool_keyword = /\/gs\-sftp/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string14_gsocket_offensive_tool_keyword = /\\gs\-netcat\s/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string15_gsocket_offensive_tool_keyword = /\\gs\-sftp/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string16_gsocket_offensive_tool_keyword = /blitz\s\/.{0,1000}\s.{0,1000}\/etc\// nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string17_gsocket_offensive_tool_keyword = /blitz\s\-l/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string18_gsocket_offensive_tool_keyword = /blitz\s\-s\s/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string19_gsocket_offensive_tool_keyword = /dc3c1af9\-ea3d\-4401\-9158\-eb6dda735276/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string20_gsocket_offensive_tool_keyword = /docker\/gsocket/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string21_gsocket_offensive_tool_keyword = /GS_NETCAT_BIN/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string22_gsocket_offensive_tool_keyword = /gs\-helloworld\sgs\-pipe\sgs\-full\-pipe/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string23_gsocket_offensive_tool_keyword = /gs\-mount\s\~\// nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string24_gsocket_offensive_tool_keyword = /gs\-mount\s\-s/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string25_gsocket_offensive_tool_keyword = /gs\-netcat\s\&/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string26_gsocket_offensive_tool_keyword = /gs\-netcat\s\-/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string27_gsocket_offensive_tool_keyword = /gs\-netcat\.1/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string28_gsocket_offensive_tool_keyword = /gsocket\s\/usr\/sbin\/sshd/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string29_gsocket_offensive_tool_keyword = /gsocket\sopenvpn\s/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string30_gsocket_offensive_tool_keyword = /gsocket\sssh\s/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string31_gsocket_offensive_tool_keyword = /gsocket.{0,1000}\/gsocket\.h/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string32_gsocket_offensive_tool_keyword = /GSOCKET.{0,1000}Lclient_gs\.log/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string33_gsocket_offensive_tool_keyword = /gsocket\.1\.html/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string34_gsocket_offensive_tool_keyword = /gsocket\.io\/deploy/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string35_gsocket_offensive_tool_keyword = /gsocket\.io\/install\.sh/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string36_gsocket_offensive_tool_keyword = /gsocket_1\..{0,1000}\.deb/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string37_gsocket_offensive_tool_keyword = /GSOCKET_ARGS\=/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string38_gsocket_offensive_tool_keyword = /gsocket_linux\-aarch64\.tar\.gz/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string39_gsocket_offensive_tool_keyword = /gsocket_linux\-arm\.tar\.gz/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string40_gsocket_offensive_tool_keyword = /gsocket_linux\-armv6\.tar\.gz/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string41_gsocket_offensive_tool_keyword = /gsocket_linux\-armv7l\.tar\.gz/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string42_gsocket_offensive_tool_keyword = /gsocket_linux\-i686\.tar\.gz/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string43_gsocket_offensive_tool_keyword = /gsocket_linux\-mips32\.tar\.gz/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string44_gsocket_offensive_tool_keyword = /gsocket_linux\-mips64\.tar\.gz/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string45_gsocket_offensive_tool_keyword = /gsocket_linux\-mipsel\.tar\.gz/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string46_gsocket_offensive_tool_keyword = /gsocket_linux\-x86_64\.tar\.gz/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string47_gsocket_offensive_tool_keyword = /gsocket_macOS\.tar\.gz/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string48_gsocket_offensive_tool_keyword = /gsocket_openbsd\-x86_x64\.tar\.gz/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string49_gsocket_offensive_tool_keyword = /GSOCKET_SOCKS_IP\=/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string50_gsocket_offensive_tool_keyword = /GSOCKET_SOCKS_PORT\=/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string51_gsocket_offensive_tool_keyword = /gsocket\-1\..{0,1000}\.tar\.gz/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string52_gsocket_offensive_tool_keyword = /gsocket\-tor\// nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string53_gsocket_offensive_tool_keyword = /gsocket\-tor\\/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string54_gsocket_offensive_tool_keyword = /gs\-root\-shell\-key\.txt/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string55_gsocket_offensive_tool_keyword = /gs\-sftp\s\-/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string56_gsocket_offensive_tool_keyword = /hackerschoice\/gsocket/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string57_gsocket_offensive_tool_keyword = /hackerschoice\/gsocket\-relay/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string58_gsocket_offensive_tool_keyword = /kalilinux\/kali\-rolling/ nocase ascii wide
++
++    condition:
++        any of them
++}
++
++
+ rule gtfobins_offensive_tool_keyword
+ {
+     meta:
+--- a/yara_rules/greyware_tool_keyword/A-C/anydesk.yara
++++ b/yara_rules/greyware_tool_keyword/A-C/anydesk.yara
+@@ -82,49 +82,64 @@ rule anydesk
+         $string24 = /\\anydeskprintdriver\.inf/ nocase ascii wide
+         // Description: Anydesk RMM usage
+         // Reference: https://anydesk.com/
+-        $string25 = /\\AppData\\Roaming\\AnyDesk\\system\.conf/ nocase ascii wide
++        $string25 = /\\anydeskprintdriver\.inf/ nocase ascii wide
+         // Description: Anydesk RMM usage
+         // Reference: https://anydesk.com/
+-        $string26 = /\\AppData\\Roaming\\AnyDesk\\user\.conf/ nocase ascii wide
++        $string26 = /\\AppData\\Roaming\\AnyDesk\\system\.conf/ nocase ascii wide
++        // Description: Anydesk RMM usage
++        // Reference: https://anydesk.com/
++        $string27 = /\\AppData\\Roaming\\AnyDesk\\user\.conf/ nocase ascii wide
+         // Description: Anydesk RMM usage
+         // Reference: https://www.cert.ssi.gouv.fr/alerte/CERTFR-2024-ALE-003/
+-        $string27 = /\\ControlSet001\\Services\\AnyDesk/ nocase ascii wide
++        $string28 = /\\ControlSet001\\Services\\AnyDesk/ nocase ascii wide
++        // Description: Anydesk RMM usage
++        // Reference: https://anydesk.com/
++        $string29 = /\\Pictures\\AnyDesk/ nocase ascii wide
++        // Description: Anydesk RMM usage
++        // Reference: https://anydesk.com/
++        $string30 = /\\Prefetch\\ANYDESK\.EXE/ nocase ascii wide
+         // Description: Anydesk RMM usage
+         // Reference: https://anydesk.com/
+-        $string28 = /\\Prefetch\\ANYDESK\.EXE/ nocase ascii wide
++        $string31 = /\\ProgramFile.{0,1000}\\previous\-version/ nocase ascii wide
+         // Description: Anydesk RMM usage
+         // Reference: https://www.cert.ssi.gouv.fr/alerte/CERTFR-2024-ALE-003/
+-        $string29 = /\\SOFTWARE\\Clients\\Media\\AnyDesk/ nocase ascii wide
++        $string32 = /\\SOFTWARE\\Clients\\Media\\AnyDesk/ nocase ascii wide
++        // Description: Anydesk RMM usage
++        // Reference: https://anydesk.com/
++        $string33 = /\\Temp\\AnyDeskUninst/ nocase ascii wide
++        // Description: Anydesk RMM usage
++        // Reference: https://anydesk.com/
++        $string34 = /\\Videos\\AnyDesk/ nocase ascii wide
+         // Description: Anydesk RMM usage - compromised certificate - https://anydesk.com/en/changelog/windows
+         // Reference: https://anydesk.com/
+-        $string30 = /0DBF152DEAF0B981A8A938D53F769DB8/ nocase ascii wide
++        $string35 = /0DBF152DEAF0B981A8A938D53F769DB8/ nocase ascii wide
+         // Description: Anydesk RMM usage - compromised certificate - https://anydesk.com/en/changelog/windows
+         // Reference: https://anydesk.com/
+-        $string31 = /9CD1DDB78ED05282353B20CDFE8FA0A4FB6C1ECE/ nocase ascii wide
++        $string36 = /9CD1DDB78ED05282353B20CDFE8FA0A4FB6C1ECE/ nocase ascii wide
+         // Description: Anydesk RMM usage - compromised certificate - https://anydesk.com/en/changelog/windows
+         // Reference: https://anydesk.com/
+-        $string32 = /9D7620A4CEBA92370E8828B3CB1007AEFF63AB36A2CBE5F044FDDE14ABAB1EBF/ nocase ascii wide
++        $string37 = /9D7620A4CEBA92370E8828B3CB1007AEFF63AB36A2CBE5F044FDDE14ABAB1EBF/ nocase ascii wide
+         // Description: Anydesk RMM usage
+         // Reference: https://anydesk.com/
+-        $string33 = /AnyDesk\sSoftware\sGmbH/ nocase ascii wide
++        $string38 = /AnyDesk\sSoftware\sGmbH/ nocase ascii wide
+         // Description: setting the AnyDesk service password manually
+         // Reference: https://thedfirreport.com/2023/04/03/malicious-iso-file-leads-to-domain-wide-ransomware/
+-        $string34 = /anydesk\.exe\s\-\-set\-password/ nocase ascii wide
++        $string39 = /anydesk\.exe\s\-\-set\-password/ nocase ascii wide
+         // Description: Anydesk RMM usage
+         // Reference: https://anydesk.com/
+-        $string35 = /boot\.net\.anydesk\.com/ nocase ascii wide
++        $string40 = /boot\.net\.anydesk\.com/ nocase ascii wide
+         // Description: Anydesk RMM usage
+         // Reference: https://anydesk.com/
+-        $string36 = /C\:\\Program\sFiles\s\(x86\)\\AnyDesk/ nocase ascii wide
++        $string41 = /C\:\\Program\sFiles\s\(x86\)\\AnyDesk/ nocase ascii wide
+         // Description: Anydesk RMM usage
+         // Reference: https://anydesk.com/
+-        $string37 = /Desktop\\AnyDesk\.lnk/ nocase ascii wide
++        $string42 = /Desktop\\AnyDesk\.lnk/ nocase ascii wide
+         // Description: Anydesk RMM usage
+         // Reference: https://anydesk.com/
+-        $string38 = /HKCR\\\.anydesk\\/ nocase ascii wide
++        $string43 = /HKCR\\\.anydesk\\/ nocase ascii wide
+         // Description: Anydesk RMM usage
+         // Reference: https://anydesk.com/
+-        $string39 = /relay\-.{0,1000}\.net\.anydesk\.com/ nocase ascii wide
++        $string44 = /relay\-.{0,1000}\.net\.anydesk\.com/ nocase ascii wide
+ 
+     condition:
+         any of them
+--- a/yara_rules/greyware_tool_keyword/A-C/chattr.yara
++++ b/yara_rules/greyware_tool_keyword/A-C/chattr.yara
+@@ -14,6 +14,15 @@ rule chattr
+         // Description: lock out the ability to update the file
+         // Reference: N/A
+         $string2 = /chattr\s\+i\s.{0,1000}\.bash_history/ nocase ascii wide
++        // Description: changes the permissions and attributes of sensibles files
++        // Reference: N/A
++        $string3 = /chattr\s\-ia\s.{0,1000}\/etc\/passwd/ nocase ascii wide
++        // Description: changes the permissions and attributes of sensibles files
++        // Reference: N/A
++        $string4 = /chattr\s\-ia\s.{0,1000}\/etc\/shadow/ nocase ascii wide
++        // Description: changes the permissions and attributes of sensibles files
++        // Reference: N/A
++        $string5 = /chattr\s\-ia\s.{0,1000}\/etc\/sudoers/ nocase ascii wide
+ 
+     condition:
+         any of them
+--- a/yara_rules/greyware_tool_keyword/L-N/netsh.yara
++++ b/yara_rules/greyware_tool_keyword/L-N/netsh.yara
+@@ -9,7 +9,7 @@ rule netsh
+ 
+     strings:
+         // Description: gathering information about network configurations
+-        // Reference: 
++        // Reference: N/A
+         $string1 = /netsh\sadvfirewall\sfirewall\sshow\srule\sname\=all/ nocase ascii wide
+         // Description: Disable Windows Firewall
+         // Reference: N/A
+@@ -26,18 +26,21 @@ rule netsh
+         // Description: The actor has used the following commands to enable port forwarding [T1090] on the host
+         // Reference: https://media.defense.gov/2023/May/24/2003229517/-1/-1/0/CSA_Living_off_the_Land.PDF
+         $string6 = /netsh\sinterface\sportproxy\sadd\sv4tov4.{0,1000}listenaddress\=.{0,1000}\slistenport\=.{0,1000}connectaddress\=.{0,1000}connectport/ nocase ascii wide
++        // Description:  attempt to remove port proxy configurations
++        // Reference: https://media.defense.gov/2024/Feb/07/2003389936/-1/-1/0/JOINT-GUIDANCE-IDENTIFYING-AND-MITIGATING-LOTL.PDF
++        $string7 = /netsh\sinterface\sportproxy\sdelete\sv4tov4\slistenaddress\=0\.0\.0\.0\slistenport\=/ nocase ascii wide
+         // Description: commands from wmiexec2.0 -  is the same wmiexec that everyone knows and loves (debatable). This 2.0 version is obfuscated to avoid well known signatures from various AV engines.
+         // Reference: https://github.com/ice-wzl/wmiexec2
+-        $string7 = /netsh\sinterface\sportproxy\sdelete\sv4tov4\slistenport\=/ nocase ascii wide
++        $string8 = /netsh\sinterface\sportproxy\sdelete\sv4tov4\slistenport\=/ nocase ascii wide
+         // Description: commands from wmiexec2.0 -  is the same wmiexec that everyone knows and loves (debatable). This 2.0 version is obfuscated to avoid well known signatures from various AV engines.
+         // Reference: https://github.com/ice-wzl/wmiexec2
+-        $string8 = /netsh\sinterface\sportproxy\sshow\sv4tov4/ nocase ascii wide
++        $string9 = /netsh\sinterface\sportproxy\sshow\sv4tov4/ nocase ascii wide
+         // Description: display saved Wi-Fi profiles including plaintext passwords on a Windows system
+         // Reference: N/A
+-        $string9 = /netsh\swlan\sshow\sprofiles\skey\=clear/ nocase ascii wide
++        $string10 = /netsh\swlan\sshow\sprofiles\skey\=clear/ nocase ascii wide
+         // Description: display saved Wi-Fi profiles including plaintext passwords on a Windows system
+         // Reference: N/A
+-        $string10 = /netsh\.exe\swlan\sshow\sprofiles\skey\=clear/ nocase ascii wide
++        $string11 = /netsh\.exe\swlan\sshow\sprofiles\skey\=clear/ nocase ascii wide
+ 
+     condition:
+         any of them
+--- a/yara_rules/greyware_tool_keyword/U-W/vssadmin.yara
++++ b/yara_rules/greyware_tool_keyword/U-W/vssadmin.yara
+@@ -26,6 +26,9 @@ rule vssadmin
+         // Description: Deletes all Volume Shadow Copies from the system quietly (without prompts).
+         // Reference: N/A
+         $string6 = /vssadmin.{0,1000}\sDelete\sShadows\s\/All\s\/Quiet/ nocase ascii wide
++        // Description: the command is used to create a new Volume Shadow Copy for a specific volume which can be utilized by an attacker to collect data from the local system
++        // Reference: N/A
++        $string7 = /vssadmin\.exe\sCreate\sShadow\s\/for\=/ nocase ascii wide
+ 
+     condition:
+         any of them
+--- a/yara_rules/greyware_tool_keyword/X-Z/xmrig.yara
++++ b/yara_rules/greyware_tool_keyword/X-Z/xmrig.yara
+@@ -8,120 +8,231 @@ rule xmrig
+         rule_category = "greyware_tool_keyword"
+ 
+     strings:
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string1 = /\s\sxmrig\.exe/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string2 = /\sc3pool_miner/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string1 = /\s\-\-coin\s.{0,1000}\-\-nicehash\s/ nocase ascii wide
++        $string3 = /\s\-\-coin\s.{0,1000}\-\-nicehash\s/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string2 = /\s\-\-coin\=monero/ nocase ascii wide
++        $string4 = /\s\-\-coin\=monero/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string5 = /\s\-\-config\=.{0,1000}c3pool.{0,1000}config_background\.json/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string3 = /\s\-\-nicehash\s.{0,1000}\-\-coin\s/ nocase ascii wide
++        $string6 = /\s\-\-donate\-level\=/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string7 = /\sinstall\sc3pool_miner\s/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string4 = /\/xmrig\-.{0,1000}\-gcc\-win64\.zip/ nocase ascii wide
++        $string8 = /\s\-\-nicehash\s.{0,1000}\-\-coin\s/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string9 = /\%USERPROFILE\%\\\\nssm\.zip/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string5 = /\/xmrig\.exe/ nocase ascii wide
++        $string10 = /\/xmrig\-.{0,1000}\-gcc\-win64\.zip/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string6 = /\/xmrig\.git/ nocase ascii wide
++        $string11 = /\/xmrig\.exe/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string7 = /\\WinRing0x64\.sys/ nocase ascii wide
++        $string12 = /\/xmrig\.git/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string13 = /\\c3pool\\\\miner\.bat/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string14 = /\\c3pool\\config\.json/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string8 = /\\xmrig\-.{0,1000}\-gcc\-win64\.zip/ nocase ascii wide
++        $string15 = /\\WinRing0x64\.sys/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string9 = /\\xmrig\.exe/ nocase ascii wide
++        $string16 = /\\xmrig\-.{0,1000}\-gcc\-win64\.zip/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string10 = /\\xmrig\-6\.20\.0/ nocase ascii wide
++        $string17 = /\\xmrig\.exe/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string18 = /\\xmrig\.log/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string19 = /\\xmrig_setup\\/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string11 = /\\xmrig\-master/ nocase ascii wide
++        $string20 = /\\xmrig\-6\.20\.0/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string12 = /08384f3f05ad85b2aa935dbd2e46a053cb0001b28bbe593dde2a8c4b822c2a7d/ nocase ascii wide
++        $string21 = /\\xmrig\-master/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string22 = /\]\sCreating\sc3pool_miner\sservice/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string23 = /\]\sLooking\sfor\sthe\slatest\sversion\sof\sMonero\sminer/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string24 = /\]\sRemoving\sprevious\sc3pool\sminer\s/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string25 = /\]\sRunning\sminer\sin\sthe\sbackground/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string13 = /3b5cbf0dddc3ef7e3af7d783baef315bf47be6ce11ff83455a2165befe6711f5/ nocase ascii wide
++        $string26 = /08384f3f05ad85b2aa935dbd2e46a053cb0001b28bbe593dde2a8c4b822c2a7d/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string14 = /4fe9647d6a8bf4790df0277283f9874385e0cd05f3008406ca5624aba8d78924/ nocase ascii wide
++        $string27 = /0tZG9uYXRlLWxldmVsP/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string15 = /5575c76987333427f74263e090910eae45817f0ede6b452d645fd5f9951210c9/ nocase ascii wide
++        $string28 = /3b5cbf0dddc3ef7e3af7d783baef315bf47be6ce11ff83455a2165befe6711f5/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string16 = /5a6e7d5c10789763b0b06442dbc7f723f8ea9aec1402abedf439c6801a8d86f2/ nocase ascii wide
++        $string29 = /4fe9647d6a8bf4790df0277283f9874385e0cd05f3008406ca5624aba8d78924/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string17 = /99e3e313b62bb8b55e2637fc14a78adb6f33632a3c722486416252e2630cfdf6/ nocase ascii wide
++        $string30 = /5575c76987333427f74263e090910eae45817f0ede6b452d645fd5f9951210c9/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string18 = /dd7fef5e3594eb18dd676e550e128d4b64cc5a469ff6954a677dc414265db468/ nocase ascii wide
++        $string31 = /5a6e7d5c10789763b0b06442dbc7f723f8ea9aec1402abedf439c6801a8d86f2/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string19 = /donate\.v2\.xmrig\.com\:3333/ nocase ascii wide
++        $string32 = /99e3e313b62bb8b55e2637fc14a78adb6f33632a3c722486416252e2630cfdf6/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string33 = /C3Pool\smining\ssetup\sscript\sv/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string34 = /C3Pool\/xmrig_setup/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string35 = /c3pool_miner\sservice/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string36 = /c3pool_miner\.bat/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string37 = /c3pool_miner\.service/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string38 = /c3pool_miner\.sh/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string39 = /c3pool_miner\\/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string40 = /cpulimit\s\-e\sxmrig\s/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string20 = /e1ff2208b3786cac801ffb470b9475fbb3ced74eb503bfde7aa7f22af113989d/ nocase ascii wide
++        $string41 = /dd7fef5e3594eb18dd676e550e128d4b64cc5a469ff6954a677dc414265db468/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string42 = /Description\=Monero\sminer\sservice/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string21 = /ff6e67d725ee64b4607dc6490a706dc9234c708cff814477de52d3beb781c6a1/ nocase ascii wide
++        $string43 = /donate\.v2\.xmrig\.com\:3333/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string44 = /Downloading.{0,1000}\%MINER_LOCATION\%/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string22 = /github.{0,1000}\/xmrig\/xmrig/ nocase ascii wide
++        $string45 = /e1ff2208b3786cac801ffb470b9475fbb3ced74eb503bfde7aa7f22af113989d/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string23 = /gpg_keys\/xmrig\.asc/ nocase ascii wide
++        $string46 = /ff6e67d725ee64b4607dc6490a706dc9234c708cff814477de52d3beb781c6a1/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string24 = /solo_mine_example\.cmd/ nocase ascii wide
++        $string47 = /github.{0,1000}\/xmrig\/xmrig/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string25 = /src\/xmrig\.cpp/ nocase ascii wide
++        $string48 = /gpg_keys\/xmrig\.asc/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string49 = /https\:\/\/c3pool\.com\/\#\// nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string50 = /killall\sxmrig/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string26 = /src\\xmrig\.cpp/ nocase ascii wide
++        $string51 = /LS1kb25hdGUtbGV2ZWw9/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string52 = /mining\sin\sbackground\swill\sbe\sstarted\susing\syour\sstartup\sdirectory\sscript\sand\sonly\swork\swhen\syour\sare\slogged\sin\sthis\shost/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string53 = /Mining\swill\shappen\sto\s.{0,1000}\swallet/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string54 = /Monero\sminer\sis\salready\srunning\sin\sthe\sbackground/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string55 = /offline_miner_setup\.zip/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string56 = /setup\sand\srun\sin\sbackground\sMonero\sCPU\sminer/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string27 = /WinRing0.{0,1000}WinRing0x64\.sys/ nocase ascii wide
++        $string57 = /solo_mine_example\.cmd/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string28 = /xmrig\-.{0,1000}\-bionic\-x64\.tar\.gz/ nocase ascii wide
++        $string58 = /src\/xmrig\.cpp/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string29 = /xmrig\-.{0,1000}\-focal\-x64\.tar\.gz/ nocase ascii wide
++        $string59 = /src\\xmrig\.cpp/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string60 = /start\sdoing\sstuff\:\spreparing\sminer/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string61 = /support\@c3pool\.com/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string30 = /xmrig\-.{0,1000}\-freebsd\-static\-x64\.tar\.gz/ nocase ascii wide
++        $string62 = /WinRing0.{0,1000}WinRing0x64\.sys/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string31 = /xmrig\-.{0,1000}\-gcc\-win64\.zip/ nocase ascii wide
++        $string63 = /xmrig\-.{0,1000}\-bionic\-x64\.tar\.gz/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string32 = /xmrig\-.{0,1000}\-linux\-static\-x64\.tar\.gz/ nocase ascii wide
++        $string64 = /xmrig\-.{0,1000}\-focal\-x64\.tar\.gz/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string33 = /xmrig\-.{0,1000}\-linux\-x64\.tar\.gz/ nocase ascii wide
++        $string65 = /xmrig\-.{0,1000}\-freebsd\-static\-x64\.tar\.gz/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string34 = /xmrig\-.{0,1000}\-macos\-arm64\.tar\.gz/ nocase ascii wide
++        $string66 = /xmrig\-.{0,1000}\-gcc\-win64\.zip/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string35 = /xmrig\-.{0,1000}\-macos\-x64\.tar\.gz/ nocase ascii wide
++        $string67 = /xmrig\-.{0,1000}\-linux\-static\-x64\.tar\.gz/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string36 = /xmrig\-.{0,1000}\-msvc\-win64\.zip/ nocase ascii wide
++        $string68 = /xmrig\-.{0,1000}\-linux\-x64\.tar\.gz/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string37 = /xmrig\.exe\s\-/ nocase ascii wide
++        $string69 = /xmrig\-.{0,1000}\-macos\-arm64\.tar\.gz/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string38 = /xmrpool\.eu\:3333/ nocase ascii wide
++        $string70 = /xmrig\-.{0,1000}\-macos\-x64\.tar\.gz/ nocase ascii wide
++        // Description: CPU/GPU cryptominer often used by attackers on compromised machines
++        // Reference: https://github.com/xmrig/xmrig/
++        $string71 = /xmrig\-.{0,1000}\-msvc\-win64\.zip/ nocase ascii wide
++        // Description: CPU/GPU cryptominer often used by attackers on compromised machines
++        // Reference: https://github.com/xmrig/xmrig/
++        $string72 = /xmrig\.exe\s\-/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string73 = /xmrig\.tar\.gz/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string74 = /xmrig\.zip/ nocase ascii wide
++        // Description: CPU/GPU cryptominer often used by attackers on compromised machines
++        // Reference: https://github.com/xmrig/xmrig/
++        $string75 = /xmrpool\.eu\:3333/ nocase ascii wide
+ 
+     condition:
+         any of them
+--- a/yara_rules/greyware_tools.yara
++++ b/yara_rules/greyware_tools.yara
+@@ -704,49 +704,64 @@ rule anydesk_greyware_tool_keyword
+         $string24_anydesk_greyware_tool_keyword = /\\anydeskprintdriver\.inf/ nocase ascii wide
+         // Description: Anydesk RMM usage
+         // Reference: https://anydesk.com/
+-        $string25_anydesk_greyware_tool_keyword = /\\AppData\\Roaming\\AnyDesk\\system\.conf/ nocase ascii wide
++        $string25_anydesk_greyware_tool_keyword = /\\anydeskprintdriver\.inf/ nocase ascii wide
+         // Description: Anydesk RMM usage
+         // Reference: https://anydesk.com/
+-        $string26_anydesk_greyware_tool_keyword = /\\AppData\\Roaming\\AnyDesk\\user\.conf/ nocase ascii wide
++        $string26_anydesk_greyware_tool_keyword = /\\AppData\\Roaming\\AnyDesk\\system\.conf/ nocase ascii wide
++        // Description: Anydesk RMM usage
++        // Reference: https://anydesk.com/
++        $string27_anydesk_greyware_tool_keyword = /\\AppData\\Roaming\\AnyDesk\\user\.conf/ nocase ascii wide
+         // Description: Anydesk RMM usage
+         // Reference: https://www.cert.ssi.gouv.fr/alerte/CERTFR-2024-ALE-003/
+-        $string27_anydesk_greyware_tool_keyword = /\\ControlSet001\\Services\\AnyDesk/ nocase ascii wide
++        $string28_anydesk_greyware_tool_keyword = /\\ControlSet001\\Services\\AnyDesk/ nocase ascii wide
++        // Description: Anydesk RMM usage
++        // Reference: https://anydesk.com/
++        $string29_anydesk_greyware_tool_keyword = /\\Pictures\\AnyDesk/ nocase ascii wide
++        // Description: Anydesk RMM usage
++        // Reference: https://anydesk.com/
++        $string30_anydesk_greyware_tool_keyword = /\\Prefetch\\ANYDESK\.EXE/ nocase ascii wide
+         // Description: Anydesk RMM usage
+         // Reference: https://anydesk.com/
+-        $string28_anydesk_greyware_tool_keyword = /\\Prefetch\\ANYDESK\.EXE/ nocase ascii wide
++        $string31_anydesk_greyware_tool_keyword = /\\ProgramFile.{0,1000}\\previous\-version/ nocase ascii wide
+         // Description: Anydesk RMM usage
+         // Reference: https://www.cert.ssi.gouv.fr/alerte/CERTFR-2024-ALE-003/
+-        $string29_anydesk_greyware_tool_keyword = /\\SOFTWARE\\Clients\\Media\\AnyDesk/ nocase ascii wide
++        $string32_anydesk_greyware_tool_keyword = /\\SOFTWARE\\Clients\\Media\\AnyDesk/ nocase ascii wide
++        // Description: Anydesk RMM usage
++        // Reference: https://anydesk.com/
++        $string33_anydesk_greyware_tool_keyword = /\\Temp\\AnyDeskUninst/ nocase ascii wide
++        // Description: Anydesk RMM usage
++        // Reference: https://anydesk.com/
++        $string34_anydesk_greyware_tool_keyword = /\\Videos\\AnyDesk/ nocase ascii wide
+         // Description: Anydesk RMM usage - compromised certificate - https://anydesk.com/en/changelog/windows
+         // Reference: https://anydesk.com/
+-        $string30_anydesk_greyware_tool_keyword = /0DBF152DEAF0B981A8A938D53F769DB8/ nocase ascii wide
++        $string35_anydesk_greyware_tool_keyword = /0DBF152DEAF0B981A8A938D53F769DB8/ nocase ascii wide
+         // Description: Anydesk RMM usage - compromised certificate - https://anydesk.com/en/changelog/windows
+         // Reference: https://anydesk.com/
+-        $string31_anydesk_greyware_tool_keyword = /9CD1DDB78ED05282353B20CDFE8FA0A4FB6C1ECE/ nocase ascii wide
++        $string36_anydesk_greyware_tool_keyword = /9CD1DDB78ED05282353B20CDFE8FA0A4FB6C1ECE/ nocase ascii wide
+         // Description: Anydesk RMM usage - compromised certificate - https://anydesk.com/en/changelog/windows
+         // Reference: https://anydesk.com/
+-        $string32_anydesk_greyware_tool_keyword = /9D7620A4CEBA92370E8828B3CB1007AEFF63AB36A2CBE5F044FDDE14ABAB1EBF/ nocase ascii wide
++        $string37_anydesk_greyware_tool_keyword = /9D7620A4CEBA92370E8828B3CB1007AEFF63AB36A2CBE5F044FDDE14ABAB1EBF/ nocase ascii wide
+         // Description: Anydesk RMM usage
+         // Reference: https://anydesk.com/
+-        $string33_anydesk_greyware_tool_keyword = /AnyDesk\sSoftware\sGmbH/ nocase ascii wide
++        $string38_anydesk_greyware_tool_keyword = /AnyDesk\sSoftware\sGmbH/ nocase ascii wide
+         // Description: setting the AnyDesk service password manually
+         // Reference: https://thedfirreport.com/2023/04/03/malicious-iso-file-leads-to-domain-wide-ransomware/
+-        $string34_anydesk_greyware_tool_keyword = /anydesk\.exe\s\-\-set\-password/ nocase ascii wide
++        $string39_anydesk_greyware_tool_keyword = /anydesk\.exe\s\-\-set\-password/ nocase ascii wide
+         // Description: Anydesk RMM usage
+         // Reference: https://anydesk.com/
+-        $string35_anydesk_greyware_tool_keyword = /boot\.net\.anydesk\.com/ nocase ascii wide
++        $string40_anydesk_greyware_tool_keyword = /boot\.net\.anydesk\.com/ nocase ascii wide
+         // Description: Anydesk RMM usage
+         // Reference: https://anydesk.com/
+-        $string36_anydesk_greyware_tool_keyword = /C\:\\Program\sFiles\s\(x86\)\\AnyDesk/ nocase ascii wide
++        $string41_anydesk_greyware_tool_keyword = /C\:\\Program\sFiles\s\(x86\)\\AnyDesk/ nocase ascii wide
+         // Description: Anydesk RMM usage
+         // Reference: https://anydesk.com/
+-        $string37_anydesk_greyware_tool_keyword = /Desktop\\AnyDesk\.lnk/ nocase ascii wide
++        $string42_anydesk_greyware_tool_keyword = /Desktop\\AnyDesk\.lnk/ nocase ascii wide
+         // Description: Anydesk RMM usage
+         // Reference: https://anydesk.com/
+-        $string38_anydesk_greyware_tool_keyword = /HKCR\\\.anydesk\\/ nocase ascii wide
++        $string43_anydesk_greyware_tool_keyword = /HKCR\\\.anydesk\\/ nocase ascii wide
+         // Description: Anydesk RMM usage
+         // Reference: https://anydesk.com/
+-        $string39_anydesk_greyware_tool_keyword = /relay\-.{0,1000}\.net\.anydesk\.com/ nocase ascii wide
++        $string44_anydesk_greyware_tool_keyword = /relay\-.{0,1000}\.net\.anydesk\.com/ nocase ascii wide
+ 
+     condition:
+         any of them
+@@ -1636,6 +1651,15 @@ rule chattr_greyware_tool_keyword
+         // Description: lock out the ability to update the file
+         // Reference: N/A
+         $string2_chattr_greyware_tool_keyword = /chattr\s\+i\s.{0,1000}\.bash_history/ nocase ascii wide
++        // Description: changes the permissions and attributes of sensibles files
++        // Reference: N/A
++        $string3_chattr_greyware_tool_keyword = /chattr\s\-ia\s.{0,1000}\/etc\/passwd/ nocase ascii wide
++        // Description: changes the permissions and attributes of sensibles files
++        // Reference: N/A
++        $string4_chattr_greyware_tool_keyword = /chattr\s\-ia\s.{0,1000}\/etc\/shadow/ nocase ascii wide
++        // Description: changes the permissions and attributes of sensibles files
++        // Reference: N/A
++        $string5_chattr_greyware_tool_keyword = /chattr\s\-ia\s.{0,1000}\/etc\/sudoers/ nocase ascii wide
+ 
+     condition:
+         any of them
+@@ -5887,7 +5911,7 @@ rule netsh_greyware_tool_keyword
+ 
+     strings:
+         // Description: gathering information about network configurations
+-        // Reference: 
++        // Reference: N/A
+         $string1_netsh_greyware_tool_keyword = /netsh\sadvfirewall\sfirewall\sshow\srule\sname\=all/ nocase ascii wide
+         // Description: Disable Windows Firewall
+         // Reference: N/A
+@@ -5904,18 +5928,21 @@ rule netsh_greyware_tool_keyword
+         // Description: The actor has used the following commands to enable port forwarding [T1090] on the host
+         // Reference: https://media.defense.gov/2023/May/24/2003229517/-1/-1/0/CSA_Living_off_the_Land.PDF
+         $string6_netsh_greyware_tool_keyword = /netsh\sinterface\sportproxy\sadd\sv4tov4.{0,1000}listenaddress\=.{0,1000}\slistenport\=.{0,1000}connectaddress\=.{0,1000}connectport/ nocase ascii wide
++        // Description:  attempt to remove port proxy configurations
++        // Reference: https://media.defense.gov/2024/Feb/07/2003389936/-1/-1/0/JOINT-GUIDANCE-IDENTIFYING-AND-MITIGATING-LOTL.PDF
++        $string7_netsh_greyware_tool_keyword = /netsh\sinterface\sportproxy\sdelete\sv4tov4\slistenaddress\=0\.0\.0\.0\slistenport\=/ nocase ascii wide
+         // Description: commands from wmiexec2.0 -  is the same wmiexec that everyone knows and loves (debatable). This 2.0 version is obfuscated to avoid well known signatures from various AV engines.
+         // Reference: https://github.com/ice-wzl/wmiexec2
+-        $string7_netsh_greyware_tool_keyword = /netsh\sinterface\sportproxy\sdelete\sv4tov4\slistenport\=/ nocase ascii wide
++        $string8_netsh_greyware_tool_keyword = /netsh\sinterface\sportproxy\sdelete\sv4tov4\slistenport\=/ nocase ascii wide
+         // Description: commands from wmiexec2.0 -  is the same wmiexec that everyone knows and loves (debatable). This 2.0 version is obfuscated to avoid well known signatures from various AV engines.
+         // Reference: https://github.com/ice-wzl/wmiexec2
+-        $string8_netsh_greyware_tool_keyword = /netsh\sinterface\sportproxy\sshow\sv4tov4/ nocase ascii wide
++        $string9_netsh_greyware_tool_keyword = /netsh\sinterface\sportproxy\sshow\sv4tov4/ nocase ascii wide
+         // Description: display saved Wi-Fi profiles including plaintext passwords on a Windows system
+         // Reference: N/A
+-        $string9_netsh_greyware_tool_keyword = /netsh\swlan\sshow\sprofiles\skey\=clear/ nocase ascii wide
++        $string10_netsh_greyware_tool_keyword = /netsh\swlan\sshow\sprofiles\skey\=clear/ nocase ascii wide
+         // Description: display saved Wi-Fi profiles including plaintext passwords on a Windows system
+         // Reference: N/A
+-        $string10_netsh_greyware_tool_keyword = /netsh\.exe\swlan\sshow\sprofiles\skey\=clear/ nocase ascii wide
++        $string11_netsh_greyware_tool_keyword = /netsh\.exe\swlan\sshow\sprofiles\skey\=clear/ nocase ascii wide
+ 
+     condition:
+         any of them
+@@ -11212,6 +11239,9 @@ rule vssadmin_greyware_tool_keyword
+         // Description: Deletes all Volume Shadow Copies from the system quietly (without prompts).
+         // Reference: N/A
+         $string6_vssadmin_greyware_tool_keyword = /vssadmin.{0,1000}\sDelete\sShadows\s\/All\s\/Quiet/ nocase ascii wide
++        // Description: the command is used to create a new Volume Shadow Copy for a specific volume which can be utilized by an attacker to collect data from the local system
++        // Reference: N/A
++        $string7_vssadmin_greyware_tool_keyword = /vssadmin\.exe\sCreate\sShadow\s\/for\=/ nocase ascii wide
+ 
+     condition:
+         any of them
+@@ -11736,120 +11766,231 @@ rule xmrig_greyware_tool_keyword
+         rule_category = "greyware_tool_keyword"
+ 
+     strings:
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string1_xmrig_greyware_tool_keyword = /\s\sxmrig\.exe/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string2_xmrig_greyware_tool_keyword = /\sc3pool_miner/ nocase ascii wide
++        // Description: CPU/GPU cryptominer often used by attackers on compromised machines
++        // Reference: https://github.com/xmrig/xmrig/
++        $string3_xmrig_greyware_tool_keyword = /\s\-\-coin\s.{0,1000}\-\-nicehash\s/ nocase ascii wide
++        // Description: CPU/GPU cryptominer often used by attackers on compromised machines
++        // Reference: https://github.com/xmrig/xmrig/
++        $string4_xmrig_greyware_tool_keyword = /\s\-\-coin\=monero/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string5_xmrig_greyware_tool_keyword = /\s\-\-config\=.{0,1000}c3pool.{0,1000}config_background\.json/ nocase ascii wide
++        // Description: CPU/GPU cryptominer often used by attackers on compromised machines
++        // Reference: https://github.com/xmrig/xmrig/
++        $string6_xmrig_greyware_tool_keyword = /\s\-\-donate\-level\=/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string7_xmrig_greyware_tool_keyword = /\sinstall\sc3pool_miner\s/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string1_xmrig_greyware_tool_keyword = /\s\-\-coin\s.{0,1000}\-\-nicehash\s/ nocase ascii wide
++        $string8_xmrig_greyware_tool_keyword = /\s\-\-nicehash\s.{0,1000}\-\-coin\s/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string9_xmrig_greyware_tool_keyword = /\%USERPROFILE\%\\\\nssm\.zip/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string2_xmrig_greyware_tool_keyword = /\s\-\-coin\=monero/ nocase ascii wide
++        $string10_xmrig_greyware_tool_keyword = /\/xmrig\-.{0,1000}\-gcc\-win64\.zip/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string3_xmrig_greyware_tool_keyword = /\s\-\-nicehash\s.{0,1000}\-\-coin\s/ nocase ascii wide
++        $string11_xmrig_greyware_tool_keyword = /\/xmrig\.exe/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string4_xmrig_greyware_tool_keyword = /\/xmrig\-.{0,1000}\-gcc\-win64\.zip/ nocase ascii wide
++        $string12_xmrig_greyware_tool_keyword = /\/xmrig\.git/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string13_xmrig_greyware_tool_keyword = /\\c3pool\\\\miner\.bat/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string14_xmrig_greyware_tool_keyword = /\\c3pool\\config\.json/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string5_xmrig_greyware_tool_keyword = /\/xmrig\.exe/ nocase ascii wide
++        $string15_xmrig_greyware_tool_keyword = /\\WinRing0x64\.sys/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string6_xmrig_greyware_tool_keyword = /\/xmrig\.git/ nocase ascii wide
++        $string16_xmrig_greyware_tool_keyword = /\\xmrig\-.{0,1000}\-gcc\-win64\.zip/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string7_xmrig_greyware_tool_keyword = /\\WinRing0x64\.sys/ nocase ascii wide
++        $string17_xmrig_greyware_tool_keyword = /\\xmrig\.exe/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string18_xmrig_greyware_tool_keyword = /\\xmrig\.log/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string19_xmrig_greyware_tool_keyword = /\\xmrig_setup\\/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string8_xmrig_greyware_tool_keyword = /\\xmrig\-.{0,1000}\-gcc\-win64\.zip/ nocase ascii wide
++        $string20_xmrig_greyware_tool_keyword = /\\xmrig\-6\.20\.0/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string9_xmrig_greyware_tool_keyword = /\\xmrig\.exe/ nocase ascii wide
++        $string21_xmrig_greyware_tool_keyword = /\\xmrig\-master/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string22_xmrig_greyware_tool_keyword = /\]\sCreating\sc3pool_miner\sservice/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string23_xmrig_greyware_tool_keyword = /\]\sLooking\sfor\sthe\slatest\sversion\sof\sMonero\sminer/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string24_xmrig_greyware_tool_keyword = /\]\sRemoving\sprevious\sc3pool\sminer\s/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string25_xmrig_greyware_tool_keyword = /\]\sRunning\sminer\sin\sthe\sbackground/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string10_xmrig_greyware_tool_keyword = /\\xmrig\-6\.20\.0/ nocase ascii wide
++        $string26_xmrig_greyware_tool_keyword = /08384f3f05ad85b2aa935dbd2e46a053cb0001b28bbe593dde2a8c4b822c2a7d/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string11_xmrig_greyware_tool_keyword = /\\xmrig\-master/ nocase ascii wide
++        $string27_xmrig_greyware_tool_keyword = /0tZG9uYXRlLWxldmVsP/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string12_xmrig_greyware_tool_keyword = /08384f3f05ad85b2aa935dbd2e46a053cb0001b28bbe593dde2a8c4b822c2a7d/ nocase ascii wide
++        $string28_xmrig_greyware_tool_keyword = /3b5cbf0dddc3ef7e3af7d783baef315bf47be6ce11ff83455a2165befe6711f5/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string13_xmrig_greyware_tool_keyword = /3b5cbf0dddc3ef7e3af7d783baef315bf47be6ce11ff83455a2165befe6711f5/ nocase ascii wide
++        $string29_xmrig_greyware_tool_keyword = /4fe9647d6a8bf4790df0277283f9874385e0cd05f3008406ca5624aba8d78924/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string14_xmrig_greyware_tool_keyword = /4fe9647d6a8bf4790df0277283f9874385e0cd05f3008406ca5624aba8d78924/ nocase ascii wide
++        $string30_xmrig_greyware_tool_keyword = /5575c76987333427f74263e090910eae45817f0ede6b452d645fd5f9951210c9/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string15_xmrig_greyware_tool_keyword = /5575c76987333427f74263e090910eae45817f0ede6b452d645fd5f9951210c9/ nocase ascii wide
++        $string31_xmrig_greyware_tool_keyword = /5a6e7d5c10789763b0b06442dbc7f723f8ea9aec1402abedf439c6801a8d86f2/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string16_xmrig_greyware_tool_keyword = /5a6e7d5c10789763b0b06442dbc7f723f8ea9aec1402abedf439c6801a8d86f2/ nocase ascii wide
++        $string32_xmrig_greyware_tool_keyword = /99e3e313b62bb8b55e2637fc14a78adb6f33632a3c722486416252e2630cfdf6/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string33_xmrig_greyware_tool_keyword = /C3Pool\smining\ssetup\sscript\sv/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string34_xmrig_greyware_tool_keyword = /C3Pool\/xmrig_setup/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string35_xmrig_greyware_tool_keyword = /c3pool_miner\sservice/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string36_xmrig_greyware_tool_keyword = /c3pool_miner\.bat/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string37_xmrig_greyware_tool_keyword = /c3pool_miner\.service/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string38_xmrig_greyware_tool_keyword = /c3pool_miner\.sh/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string39_xmrig_greyware_tool_keyword = /c3pool_miner\\/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string40_xmrig_greyware_tool_keyword = /cpulimit\s\-e\sxmrig\s/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string17_xmrig_greyware_tool_keyword = /99e3e313b62bb8b55e2637fc14a78adb6f33632a3c722486416252e2630cfdf6/ nocase ascii wide
++        $string41_xmrig_greyware_tool_keyword = /dd7fef5e3594eb18dd676e550e128d4b64cc5a469ff6954a677dc414265db468/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string42_xmrig_greyware_tool_keyword = /Description\=Monero\sminer\sservice/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string18_xmrig_greyware_tool_keyword = /dd7fef5e3594eb18dd676e550e128d4b64cc5a469ff6954a677dc414265db468/ nocase ascii wide
++        $string43_xmrig_greyware_tool_keyword = /donate\.v2\.xmrig\.com\:3333/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string44_xmrig_greyware_tool_keyword = /Downloading.{0,1000}\%MINER_LOCATION\%/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string19_xmrig_greyware_tool_keyword = /donate\.v2\.xmrig\.com\:3333/ nocase ascii wide
++        $string45_xmrig_greyware_tool_keyword = /e1ff2208b3786cac801ffb470b9475fbb3ced74eb503bfde7aa7f22af113989d/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string20_xmrig_greyware_tool_keyword = /e1ff2208b3786cac801ffb470b9475fbb3ced74eb503bfde7aa7f22af113989d/ nocase ascii wide
++        $string46_xmrig_greyware_tool_keyword = /ff6e67d725ee64b4607dc6490a706dc9234c708cff814477de52d3beb781c6a1/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string21_xmrig_greyware_tool_keyword = /ff6e67d725ee64b4607dc6490a706dc9234c708cff814477de52d3beb781c6a1/ nocase ascii wide
++        $string47_xmrig_greyware_tool_keyword = /github.{0,1000}\/xmrig\/xmrig/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string22_xmrig_greyware_tool_keyword = /github.{0,1000}\/xmrig\/xmrig/ nocase ascii wide
++        $string48_xmrig_greyware_tool_keyword = /gpg_keys\/xmrig\.asc/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string49_xmrig_greyware_tool_keyword = /https\:\/\/c3pool\.com\/\#\// nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string50_xmrig_greyware_tool_keyword = /killall\sxmrig/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string23_xmrig_greyware_tool_keyword = /gpg_keys\/xmrig\.asc/ nocase ascii wide
++        $string51_xmrig_greyware_tool_keyword = /LS1kb25hdGUtbGV2ZWw9/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string52_xmrig_greyware_tool_keyword = /mining\sin\sbackground\swill\sbe\sstarted\susing\syour\sstartup\sdirectory\sscript\sand\sonly\swork\swhen\syour\sare\slogged\sin\sthis\shost/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string53_xmrig_greyware_tool_keyword = /Mining\swill\shappen\sto\s.{0,1000}\swallet/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string54_xmrig_greyware_tool_keyword = /Monero\sminer\sis\salready\srunning\sin\sthe\sbackground/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string55_xmrig_greyware_tool_keyword = /offline_miner_setup\.zip/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string56_xmrig_greyware_tool_keyword = /setup\sand\srun\sin\sbackground\sMonero\sCPU\sminer/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string24_xmrig_greyware_tool_keyword = /solo_mine_example\.cmd/ nocase ascii wide
++        $string57_xmrig_greyware_tool_keyword = /solo_mine_example\.cmd/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string25_xmrig_greyware_tool_keyword = /src\/xmrig\.cpp/ nocase ascii wide
++        $string58_xmrig_greyware_tool_keyword = /src\/xmrig\.cpp/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string26_xmrig_greyware_tool_keyword = /src\\xmrig\.cpp/ nocase ascii wide
++        $string59_xmrig_greyware_tool_keyword = /src\\xmrig\.cpp/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string60_xmrig_greyware_tool_keyword = /start\sdoing\sstuff\:\spreparing\sminer/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string61_xmrig_greyware_tool_keyword = /support\@c3pool\.com/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string27_xmrig_greyware_tool_keyword = /WinRing0.{0,1000}WinRing0x64\.sys/ nocase ascii wide
++        $string62_xmrig_greyware_tool_keyword = /WinRing0.{0,1000}WinRing0x64\.sys/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string28_xmrig_greyware_tool_keyword = /xmrig\-.{0,1000}\-bionic\-x64\.tar\.gz/ nocase ascii wide
++        $string63_xmrig_greyware_tool_keyword = /xmrig\-.{0,1000}\-bionic\-x64\.tar\.gz/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string29_xmrig_greyware_tool_keyword = /xmrig\-.{0,1000}\-focal\-x64\.tar\.gz/ nocase ascii wide
++        $string64_xmrig_greyware_tool_keyword = /xmrig\-.{0,1000}\-focal\-x64\.tar\.gz/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string30_xmrig_greyware_tool_keyword = /xmrig\-.{0,1000}\-freebsd\-static\-x64\.tar\.gz/ nocase ascii wide
++        $string65_xmrig_greyware_tool_keyword = /xmrig\-.{0,1000}\-freebsd\-static\-x64\.tar\.gz/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string31_xmrig_greyware_tool_keyword = /xmrig\-.{0,1000}\-gcc\-win64\.zip/ nocase ascii wide
++        $string66_xmrig_greyware_tool_keyword = /xmrig\-.{0,1000}\-gcc\-win64\.zip/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string32_xmrig_greyware_tool_keyword = /xmrig\-.{0,1000}\-linux\-static\-x64\.tar\.gz/ nocase ascii wide
++        $string67_xmrig_greyware_tool_keyword = /xmrig\-.{0,1000}\-linux\-static\-x64\.tar\.gz/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string33_xmrig_greyware_tool_keyword = /xmrig\-.{0,1000}\-linux\-x64\.tar\.gz/ nocase ascii wide
++        $string68_xmrig_greyware_tool_keyword = /xmrig\-.{0,1000}\-linux\-x64\.tar\.gz/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string34_xmrig_greyware_tool_keyword = /xmrig\-.{0,1000}\-macos\-arm64\.tar\.gz/ nocase ascii wide
++        $string69_xmrig_greyware_tool_keyword = /xmrig\-.{0,1000}\-macos\-arm64\.tar\.gz/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string35_xmrig_greyware_tool_keyword = /xmrig\-.{0,1000}\-macos\-x64\.tar\.gz/ nocase ascii wide
++        $string70_xmrig_greyware_tool_keyword = /xmrig\-.{0,1000}\-macos\-x64\.tar\.gz/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string36_xmrig_greyware_tool_keyword = /xmrig\-.{0,1000}\-msvc\-win64\.zip/ nocase ascii wide
++        $string71_xmrig_greyware_tool_keyword = /xmrig\-.{0,1000}\-msvc\-win64\.zip/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string37_xmrig_greyware_tool_keyword = /xmrig\.exe\s\-/ nocase ascii wide
++        $string72_xmrig_greyware_tool_keyword = /xmrig\.exe\s\-/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string73_xmrig_greyware_tool_keyword = /xmrig\.tar\.gz/ nocase ascii wide
++        // Description: Auto setup scripts and pre-compiled xmr miner for c3pool.com pool
++        // Reference: https://github.com/C3Pool/xmrig_setup/
++        $string74_xmrig_greyware_tool_keyword = /xmrig\.zip/ nocase ascii wide
+         // Description: CPU/GPU cryptominer often used by attackers on compromised machines
+         // Reference: https://github.com/xmrig/xmrig/
+-        $string38_xmrig_greyware_tool_keyword = /xmrpool\.eu\:3333/ nocase ascii wide
++        $string75_xmrig_greyware_tool_keyword = /xmrpool\.eu\:3333/ nocase ascii wide
+ 
+     condition:
+         any of them
+--- a/yara_rules/offensive_tool_keyword/A-C/commando-vm.yara
++++ b/yara_rules/offensive_tool_keyword/A-C/commando-vm.yara
+@@ -22,25 +22,28 @@ rule commando_vm
+         $string4 = /choco\sinstall\s.{0,1000}\scommon\.fireeye/ nocase ascii wide
+         // Description: CommandoVM - a fully customizable Windows-based security distribution for penetration testing and red teaming.
+         // Reference: https://github.com/mandiant/commando-vm
+-        $string5 = /commandovm\..{0,1000}\.installer\.fireeye/ nocase ascii wide
++        $string5 = /cmd\.cat\/chattr/ nocase ascii wide
+         // Description: CommandoVM - a fully customizable Windows-based security distribution for penetration testing and red teaming.
+         // Reference: https://github.com/mandiant/commando-vm
+-        $string6 = /commando\-vm\-master/ nocase ascii wide
++        $string6 = /commandovm\..{0,1000}\.installer\.fireeye/ nocase ascii wide
+         // Description: CommandoVM - a fully customizable Windows-based security distribution for penetration testing and red teaming.
+         // Reference: https://github.com/mandiant/commando-vm
+-        $string7 = /\-ExecutionPolicy\sBypass\s\-File\sWin10\.ps1\s/ nocase ascii wide
++        $string7 = /commando\-vm\-master/ nocase ascii wide
+         // Description: CommandoVM - a fully customizable Windows-based security distribution for penetration testing and red teaming.
+         // Reference: https://github.com/mandiant/commando-vm
+-        $string8 = /\-ExecutionPolicy\sBypass\s\-File\sWin11\.ps1\s/ nocase ascii wide
++        $string8 = /\-ExecutionPolicy\sBypass\s\-File\sWin10\.ps1\s/ nocase ascii wide
+         // Description: CommandoVM - a fully customizable Windows-based security distribution for penetration testing and red teaming.
+         // Reference: https://github.com/mandiant/commando-vm
+-        $string9 = /fireeye.{0,1000}commando/ nocase ascii wide
++        $string9 = /\-ExecutionPolicy\sBypass\s\-File\sWin11\.ps1\s/ nocase ascii wide
+         // Description: CommandoVM - a fully customizable Windows-based security distribution for penetration testing and red teaming.
+         // Reference: https://github.com/mandiant/commando-vm
+-        $string10 = /https\:\/\/www\.myget\.org\/F\/fireeye\/api\/v2/ nocase ascii wide
++        $string10 = /fireeye.{0,1000}commando/ nocase ascii wide
+         // Description: CommandoVM - a fully customizable Windows-based security distribution for penetration testing and red teaming.
+         // Reference: https://github.com/mandiant/commando-vm
+-        $string11 = /Unblock\-File\s\.\\install\.ps1/ nocase ascii wide
++        $string11 = /https\:\/\/www\.myget\.org\/F\/fireeye\/api\/v2/ nocase ascii wide
++        // Description: CommandoVM - a fully customizable Windows-based security distribution for penetration testing and red teaming.
++        // Reference: https://github.com/mandiant/commando-vm
++        $string12 = /Unblock\-File\s\.\\install\.ps1/ nocase ascii wide
+ 
+     condition:
+         any of them
+--- a/yara_rules/offensive_tool_keyword/E-H/gsocket.yara
++++ b/yara_rules/offensive_tool_keyword/E-H/gsocket.yara
+@@ -0,0 +1,188 @@
++rule gsocket
++{
++    meta:
++        description = "Detection patterns for the tool 'gsocket' taken from the ThreatHunting-Keywords github project" 
++        author = "@mthcht"
++        reference = "https://github.com/mthcht/ThreatHunting-Keywords"
++        tool = "gsocket"
++        rule_category = "offensive_tool_keyword"
++
++    strings:
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string1 = /\sgs\-netcat\s/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string2 = /\sgsocket\.io\/x/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string3 = /\sGSOCKET_SOCKS_IP/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string4 = /\sinstall\sgsocket/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string5 = /\/bin\/gs\-netcat/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string6 = /\/etc\/systemd\/gsc/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string7 = /\/gs\-netcat\s/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string8 = /\/gsocket\.1/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string9 = /\/gsocket\.git/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string10 = /\/gsocket\-ssl\.h/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string11 = /\/gsocket\-tor/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string12 = /\/gsocket\-util\.c/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string13 = /\/gs\-sftp/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string14 = /\\gs\-netcat\s/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string15 = /\\gs\-sftp/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string16 = /blitz\s\/.{0,1000}\s.{0,1000}\/etc\// nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string17 = /blitz\s\-l/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string18 = /blitz\s\-s\s/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string19 = /dc3c1af9\-ea3d\-4401\-9158\-eb6dda735276/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string20 = /docker\/gsocket/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string21 = /GS_NETCAT_BIN/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string22 = /gs\-helloworld\sgs\-pipe\sgs\-full\-pipe/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string23 = /gs\-mount\s\~\// nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string24 = /gs\-mount\s\-s/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string25 = /gs\-netcat\s\&/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string26 = /gs\-netcat\s\-/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string27 = /gs\-netcat\.1/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string28 = /gsocket\s\/usr\/sbin\/sshd/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string29 = /gsocket\sopenvpn\s/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string30 = /gsocket\sssh\s/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string31 = /gsocket.{0,1000}\/gsocket\.h/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string32 = /GSOCKET.{0,1000}Lclient_gs\.log/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string33 = /gsocket\.1\.html/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string34 = /gsocket\.io\/deploy/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string35 = /gsocket\.io\/install\.sh/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string36 = /gsocket_1\..{0,1000}\.deb/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string37 = /GSOCKET_ARGS\=/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string38 = /gsocket_linux\-aarch64\.tar\.gz/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string39 = /gsocket_linux\-arm\.tar\.gz/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string40 = /gsocket_linux\-armv6\.tar\.gz/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string41 = /gsocket_linux\-armv7l\.tar\.gz/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string42 = /gsocket_linux\-i686\.tar\.gz/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string43 = /gsocket_linux\-mips32\.tar\.gz/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string44 = /gsocket_linux\-mips64\.tar\.gz/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string45 = /gsocket_linux\-mipsel\.tar\.gz/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string46 = /gsocket_linux\-x86_64\.tar\.gz/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string47 = /gsocket_macOS\.tar\.gz/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string48 = /gsocket_openbsd\-x86_x64\.tar\.gz/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string49 = /GSOCKET_SOCKS_IP\=/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string50 = /GSOCKET_SOCKS_PORT\=/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string51 = /gsocket\-1\..{0,1000}\.tar\.gz/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string52 = /gsocket\-tor\// nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string53 = /gsocket\-tor\\/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string54 = /gs\-root\-shell\-key\.txt/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string55 = /gs\-sftp\s\-/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string56 = /hackerschoice\/gsocket/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string57 = /hackerschoice\/gsocket\-relay/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string58 = /kalilinux\/kali\-rolling/ nocase ascii wide
++
++    condition:
++        any of them
++}
+--- a/yara_rules/offensive_tools.yara
++++ b/yara_rules/offensive_tools.yara
+@@ -9762,25 +9762,28 @@ rule commando_vm_offensive_tool_keyword
+         $string4_commando_vm_offensive_tool_keyword = /choco\sinstall\s.{0,1000}\scommon\.fireeye/ nocase ascii wide
+         // Description: CommandoVM - a fully customizable Windows-based security distribution for penetration testing and red teaming.
+         // Reference: https://github.com/mandiant/commando-vm
+-        $string5_commando_vm_offensive_tool_keyword = /commandovm\..{0,1000}\.installer\.fireeye/ nocase ascii wide
++        $string5_commando_vm_offensive_tool_keyword = /cmd\.cat\/chattr/ nocase ascii wide
+         // Description: CommandoVM - a fully customizable Windows-based security distribution for penetration testing and red teaming.
+         // Reference: https://github.com/mandiant/commando-vm
+-        $string6_commando_vm_offensive_tool_keyword = /commando\-vm\-master/ nocase ascii wide
++        $string6_commando_vm_offensive_tool_keyword = /commandovm\..{0,1000}\.installer\.fireeye/ nocase ascii wide
+         // Description: CommandoVM - a fully customizable Windows-based security distribution for penetration testing and red teaming.
+         // Reference: https://github.com/mandiant/commando-vm
+-        $string7_commando_vm_offensive_tool_keyword = /\-ExecutionPolicy\sBypass\s\-File\sWin10\.ps1\s/ nocase ascii wide
++        $string7_commando_vm_offensive_tool_keyword = /commando\-vm\-master/ nocase ascii wide
+         // Description: CommandoVM - a fully customizable Windows-based security distribution for penetration testing and red teaming.
+         // Reference: https://github.com/mandiant/commando-vm
+-        $string8_commando_vm_offensive_tool_keyword = /\-ExecutionPolicy\sBypass\s\-File\sWin11\.ps1\s/ nocase ascii wide
++        $string8_commando_vm_offensive_tool_keyword = /\-ExecutionPolicy\sBypass\s\-File\sWin10\.ps1\s/ nocase ascii wide
+         // Description: CommandoVM - a fully customizable Windows-based security distribution for penetration testing and red teaming.
+         // Reference: https://github.com/mandiant/commando-vm
+-        $string9_commando_vm_offensive_tool_keyword = /fireeye.{0,1000}commando/ nocase ascii wide
++        $string9_commando_vm_offensive_tool_keyword = /\-ExecutionPolicy\sBypass\s\-File\sWin11\.ps1\s/ nocase ascii wide
+         // Description: CommandoVM - a fully customizable Windows-based security distribution for penetration testing and red teaming.
+         // Reference: https://github.com/mandiant/commando-vm
+-        $string10_commando_vm_offensive_tool_keyword = /https\:\/\/www\.myget\.org\/F\/fireeye\/api\/v2/ nocase ascii wide
++        $string10_commando_vm_offensive_tool_keyword = /fireeye.{0,1000}commando/ nocase ascii wide
+         // Description: CommandoVM - a fully customizable Windows-based security distribution for penetration testing and red teaming.
+         // Reference: https://github.com/mandiant/commando-vm
+-        $string11_commando_vm_offensive_tool_keyword = /Unblock\-File\s\.\\install\.ps1/ nocase ascii wide
++        $string11_commando_vm_offensive_tool_keyword = /https\:\/\/www\.myget\.org\/F\/fireeye\/api\/v2/ nocase ascii wide
++        // Description: CommandoVM - a fully customizable Windows-based security distribution for penetration testing and red teaming.
++        // Reference: https://github.com/mandiant/commando-vm
++        $string12_commando_vm_offensive_tool_keyword = /Unblock\-File\s\.\\install\.ps1/ nocase ascii wide
+ 
+     condition:
+         any of them
+@@ -26068,6 +26071,196 @@ rule Group3r_offensive_tool_keyword
+ }
+ 
+ 
++rule gsocket_offensive_tool_keyword
++{
++    meta:
++        description = "Detection patterns for the tool 'gsocket' taken from the ThreatHunting-Keywords github project" 
++        author = "@mthcht"
++        reference = "https://github.com/mthcht/ThreatHunting-Keywords"
++        tool = "gsocket"
++        rule_category = "offensive_tool_keyword"
++
++    strings:
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string1_gsocket_offensive_tool_keyword = /\sgs\-netcat\s/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string2_gsocket_offensive_tool_keyword = /\sgsocket\.io\/x/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string3_gsocket_offensive_tool_keyword = /\sGSOCKET_SOCKS_IP/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string4_gsocket_offensive_tool_keyword = /\sinstall\sgsocket/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string5_gsocket_offensive_tool_keyword = /\/bin\/gs\-netcat/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string6_gsocket_offensive_tool_keyword = /\/etc\/systemd\/gsc/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string7_gsocket_offensive_tool_keyword = /\/gs\-netcat\s/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string8_gsocket_offensive_tool_keyword = /\/gsocket\.1/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string9_gsocket_offensive_tool_keyword = /\/gsocket\.git/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string10_gsocket_offensive_tool_keyword = /\/gsocket\-ssl\.h/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string11_gsocket_offensive_tool_keyword = /\/gsocket\-tor/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string12_gsocket_offensive_tool_keyword = /\/gsocket\-util\.c/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string13_gsocket_offensive_tool_keyword = /\/gs\-sftp/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string14_gsocket_offensive_tool_keyword = /\\gs\-netcat\s/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string15_gsocket_offensive_tool_keyword = /\\gs\-sftp/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string16_gsocket_offensive_tool_keyword = /blitz\s\/.{0,1000}\s.{0,1000}\/etc\// nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string17_gsocket_offensive_tool_keyword = /blitz\s\-l/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string18_gsocket_offensive_tool_keyword = /blitz\s\-s\s/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string19_gsocket_offensive_tool_keyword = /dc3c1af9\-ea3d\-4401\-9158\-eb6dda735276/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string20_gsocket_offensive_tool_keyword = /docker\/gsocket/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string21_gsocket_offensive_tool_keyword = /GS_NETCAT_BIN/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string22_gsocket_offensive_tool_keyword = /gs\-helloworld\sgs\-pipe\sgs\-full\-pipe/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string23_gsocket_offensive_tool_keyword = /gs\-mount\s\~\// nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string24_gsocket_offensive_tool_keyword = /gs\-mount\s\-s/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string25_gsocket_offensive_tool_keyword = /gs\-netcat\s\&/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string26_gsocket_offensive_tool_keyword = /gs\-netcat\s\-/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string27_gsocket_offensive_tool_keyword = /gs\-netcat\.1/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string28_gsocket_offensive_tool_keyword = /gsocket\s\/usr\/sbin\/sshd/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string29_gsocket_offensive_tool_keyword = /gsocket\sopenvpn\s/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string30_gsocket_offensive_tool_keyword = /gsocket\sssh\s/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string31_gsocket_offensive_tool_keyword = /gsocket.{0,1000}\/gsocket\.h/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string32_gsocket_offensive_tool_keyword = /GSOCKET.{0,1000}Lclient_gs\.log/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string33_gsocket_offensive_tool_keyword = /gsocket\.1\.html/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string34_gsocket_offensive_tool_keyword = /gsocket\.io\/deploy/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string35_gsocket_offensive_tool_keyword = /gsocket\.io\/install\.sh/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string36_gsocket_offensive_tool_keyword = /gsocket_1\..{0,1000}\.deb/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string37_gsocket_offensive_tool_keyword = /GSOCKET_ARGS\=/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string38_gsocket_offensive_tool_keyword = /gsocket_linux\-aarch64\.tar\.gz/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string39_gsocket_offensive_tool_keyword = /gsocket_linux\-arm\.tar\.gz/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string40_gsocket_offensive_tool_keyword = /gsocket_linux\-armv6\.tar\.gz/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string41_gsocket_offensive_tool_keyword = /gsocket_linux\-armv7l\.tar\.gz/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string42_gsocket_offensive_tool_keyword = /gsocket_linux\-i686\.tar\.gz/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string43_gsocket_offensive_tool_keyword = /gsocket_linux\-mips32\.tar\.gz/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string44_gsocket_offensive_tool_keyword = /gsocket_linux\-mips64\.tar\.gz/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string45_gsocket_offensive_tool_keyword = /gsocket_linux\-mipsel\.tar\.gz/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string46_gsocket_offensive_tool_keyword = /gsocket_linux\-x86_64\.tar\.gz/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string47_gsocket_offensive_tool_keyword = /gsocket_macOS\.tar\.gz/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string48_gsocket_offensive_tool_keyword = /gsocket_openbsd\-x86_x64\.tar\.gz/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string49_gsocket_offensive_tool_keyword = /GSOCKET_SOCKS_IP\=/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string50_gsocket_offensive_tool_keyword = /GSOCKET_SOCKS_PORT\=/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string51_gsocket_offensive_tool_keyword = /gsocket\-1\..{0,1000}\.tar\.gz/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string52_gsocket_offensive_tool_keyword = /gsocket\-tor\// nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string53_gsocket_offensive_tool_keyword = /gsocket\-tor\\/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string54_gsocket_offensive_tool_keyword = /gs\-root\-shell\-key\.txt/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string55_gsocket_offensive_tool_keyword = /gs\-sftp\s\-/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string56_gsocket_offensive_tool_keyword = /hackerschoice\/gsocket/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string57_gsocket_offensive_tool_keyword = /hackerschoice\/gsocket\-relay/ nocase ascii wide
++        // Description: The Global Socket Tookit allows two users behind NAT/Firewall to establish a TCP connection with each other. Mostly abused by attackers 
++        // Reference: https://github.com/hackerschoice/gsocket
++        $string58_gsocket_offensive_tool_keyword = /kalilinux\/kali\-rolling/ nocase ascii wide
++
++    condition:
++        any of them
++}
++
++
+ rule gtfobins_offensive_tool_keyword
+ {
+     meta:

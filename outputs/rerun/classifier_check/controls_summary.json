@@ -1,0 +1,173 @@
+{
+ "seed": 20261217,
+ "per_mutation_target": 10,
+ "max_line_bytes": 14000,
+ "pool_per_group": 400,
+ "anatomy_sha256": "986da4798138d68321cba342a4118e34696ec928d63b64ceab4c74b385eb4d76",
+ "roundtrip": {
+  "n_sampled": 3000,
+  "n_parse_failures": 0,
+  "n_same_label": 3000,
+  "n_compared": 3000,
+  "same_label_by_class": {
+   "metadata_only|True": 1966,
+   "cosmetic_only|True": 202,
+   "strings_only|True": 319,
+   "condition_only|True": 471,
+   "strings_and_condition|True": 42
+  },
+  "examples_of_difference": []
+ },
+ "per_mutation": {
+  "whitespace_reflow": {
+   "tried": 10,
+   "accepted": 10,
+   "classifier_correct": 10,
+   "truth": "cosmetic_only",
+   "top_reject_reasons": []
+  },
+  "comment_strings": {
+   "tried": 10,
+   "accepted": 10,
+   "classifier_correct": 10,
+   "truth": "cosmetic_only",
+   "top_reject_reasons": []
+  },
+  "comment_condition": {
+   "tried": 10,
+   "accepted": 10,
+   "classifier_correct": 10,
+   "truth": "cosmetic_only",
+   "top_reject_reasons": []
+  },
+  "strings_reorder": {
+   "tried": 17,
+   "not_applicable": 7,
+   "accepted": 10,
+   "classifier_correct": 10,
+   "truth": "cosmetic_only",
+   "top_reject_reasons": []
+  },
+  "hex_spacing": {
+   "tried": 26,
+   "not_applicable": 16,
+   "accepted": 10,
+   "classifier_correct": 10,
+   "truth": "cosmetic_only",
+   "top_reject_reasons": []
+  },
+  "hex_case": {
+   "tried": 26,
+   "not_applicable": 16,
+   "accepted": 10,
+   "classifier_correct": 10,
+   "truth": "cosmetic_only",
+   "top_reject_reasons": []
+  },
+  "rename_all": {
+   "tried": 12,
+   "not_applicable": 2,
+   "accepted": 10,
+   "classifier_correct": 10,
+   "truth": "cosmetic_only",
+   "top_reject_reasons": []
+  },
+  "desc_edit": {
+   "tried": 10,
+   "accepted": 10,
+   "classifier_correct": 10,
+   "truth": "metadata_only",
+   "top_reject_reasons": []
+  },
+  "tag_add": {
+   "tried": 10,
+   "accepted": 10,
+   "classifier_correct": 10,
+   "truth": "metadata_only",
+   "top_reject_reasons": []
+  },
+  "char_change": {
+   "tried": 24,
+   "not_applicable": 14,
+   "accepted": 10,
+   "classifier_correct": 10,
+   "truth": "strings_only",
+   "top_reject_reasons": []
+  },
+  "nocase_add": {
+   "tried": 72,
+   "not_applicable": 62,
+   "accepted": 10,
+   "classifier_correct": 10,
+   "truth": "strings_only",
+   "top_reject_reasons": []
+  },
+  "hex_jump_widen": {
+   "tried": 455,
+   "not_applicable": 445,
+   "accepted": 10,
+   "classifier_correct": 10,
+   "truth": "strings_only",
+   "top_reject_reasons": []
+  },
+  "n_of_them": {
+   "tried": 54,
+   "not_applicable": 44,
+   "accepted": 10,
+   "classifier_correct": 10,
+   "truth": "condition_only",
+   "top_reject_reasons": []
+  },
+  "any_to_all": {
+   "tried": 107,
+   "not_applicable": 97,
+   "accepted": 10,
+   "classifier_correct": 10,
+   "truth": "condition_only",
+   "top_reject_reasons": []
+  },
+  "filesize_double": {
+   "tried": 54,
+   "not_applicable": 43,
+   "base_does_not_compile": 1,
+   "accepted": 10,
+   "classifier_correct": 10,
+   "truth": "condition_only",
+   "top_reject_reasons": [
+    [
+     "CompileError: error[E014]: invalid regular expression\n  --> ",
+     1
+    ]
+   ]
+  },
+  "and_to_or": {
+   "tried": 35,
+   "not_applicable": 25,
+   "accepted": 10,
+   "classifier_correct": 10,
+   "truth": "condition_only",
+   "top_reject_reasons": []
+  },
+  "private_add": {
+   "tried": 10,
+   "accepted": 10,
+   "classifier_correct": 10,
+   "truth": "condition_only",
+   "top_reject_reasons": []
+  },
+  "char_and_condition": {
+   "tried": 36,
+   "not_applicable": 26,
+   "accepted": 10,
+   "classifier_correct": 10,
+   "truth": "strings_and_condition",
+   "top_reject_reasons": []
+  }
+ },
+ "n_controls": 180,
+ "n_classifier_correct": 180,
+ "versions": {
+  "plyara": "2.2.8",
+  "yara_x": "1.25.0"
+ }
+}

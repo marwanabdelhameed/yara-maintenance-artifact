@@ -1,0 +1,1551 @@
+{
+  "lineages_total": 15729,
+  "rows": 385718,
+  "dedup_index": "data/processed/rule_revision_index_dedup.jsonl",
+  "dedup_key_count": 804476,
+  "measures": {
+    "Abs_Delta_V": {
+      "pooled_paper_statistic": {
+        "r": 0.012122099539590314,
+        "p_raw": 9.34612081090689e-208,
+        "p_bonferroni4": 3.738448324362756e-207,
+        "n_early": 15729,
+        "n_mature": 369989
+      },
+      "groups": {
+        "all": {
+          "n_lineages": 15729,
+          "n_informative": 487,
+          "n_all_tied": 15242,
+          "T": 0.010145697725846843,
+          "se_cluster": 0.007771929773041542,
+          "t": 1.30542838421407,
+          "p_wild_webb": 0.0685,
+          "p_wild_rademacher": 0.1097,
+          "ci95_cluster_boot": [
+            0.0010901971656565913,
+            0.06923053216819808
+          ],
+          "n_clusters": 17,
+          "effective_clusters": 2.4691419780604345,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": 0.32768312018448664,
+            "ci95_cluster_boot": [
+              0.07362236039236651,
+              0.7630563913311623
+            ],
+            "n_clusters": 10
+          },
+          "repo_equal_weight": {
+            "n_repos": 17,
+            "n_repos_Tg_zero": 7,
+            "n_repos_with_informative_lineage": 10,
+            "mean_Tg": 0.02003315551745535,
+            "median_Tg": 0.0,
+            "wilcoxon_signed_rank_nonzero_Tg": {
+              "statistic": 25.0,
+              "p": 0.82421875
+            }
+          },
+          "pooled_paper_statistic": {
+            "r": 0.012122099539590314,
+            "p_raw": 9.34612081090689e-208,
+            "p_bonferroni4": 3.738448324362756e-207,
+            "n_early": 15729,
+            "n_mature": 369989
+          },
+          "p_bonferroni4_wild_webb": 0.274
+        },
+        "aggregator": {
+          "n_lineages": 9346,
+          "n_informative": 149,
+          "n_all_tied": 9197,
+          "T": 0.0015143691941641442,
+          "se_cluster": 0.0,
+          "t": NaN,
+          "p_wild_webb": NaN,
+          "p_wild_rademacher": NaN,
+          "ci95_cluster_boot": [
+            NaN,
+            NaN
+          ],
+          "n_clusters": 1,
+          "effective_clusters": 1.0,
+          "boundary_verdicts": null,
+          "T_informative_only": {
+            "T": 0.09498855361515497,
+            "ci95_cluster_boot": [
+              NaN,
+              NaN
+            ],
+            "n_clusters": 1
+          },
+          "repo_equal_weight": {
+            "n_repos": 1,
+            "n_repos_Tg_zero": 0,
+            "n_repos_with_informative_lineage": 1,
+            "mean_Tg": 0.0015143691941641442,
+            "median_Tg": 0.0015143691941641442,
+            "wilcoxon_signed_rank_nonzero_Tg": null
+          },
+          "pooled_paper_statistic": {
+            "r": 0.0032086015273478097,
+            "p_raw": 1.8053385518785045e-16,
+            "p_bonferroni4": 7.221354207514018e-16,
+            "n_early": 9346,
+            "n_mature": 306121
+          }
+        },
+        "program_generated": {
+          "n_lineages": 1600,
+          "n_informative": 70,
+          "n_all_tied": 1530,
+          "T": 0.008574076863763408,
+          "se_cluster": 0.010861880033974702,
+          "t": 0.789373187417343,
+          "p_wild_webb": 0.8761,
+          "p_wild_rademacher": 1.0,
+          "ci95_cluster_boot": [
+            -0.004539951573849876,
+            0.11433448337090824
+          ],
+          "n_clusters": 6,
+          "effective_clusters": 1.6671290344848246,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": 0.19597889974316365,
+            "ci95_cluster_boot": [
+              -0.11309523809523808,
+              0.8542408476819341
+            ],
+            "n_clusters": 3
+          },
+          "repo_equal_weight": {
+            "n_repos": 6,
+            "n_repos_Tg_zero": 3,
+            "n_repos_with_informative_lineage": 3,
+            "mean_Tg": 0.018427307869720497,
+            "median_Tg": 0.0,
+            "wilcoxon_signed_rank_nonzero_Tg": null
+          },
+          "pooled_paper_statistic": {
+            "r": 0.009174769339957312,
+            "p_raw": 9.412502888202126e-07,
+            "p_bonferroni4": 3.7650011552808503e-06,
+            "n_early": 1600,
+            "n_mature": 21135
+          }
+        },
+        "hand_maintained": {
+          "n_lineages": 4774,
+          "n_informative": 266,
+          "n_all_tied": 4508,
+          "T": 0.027672782165723803,
+          "se_cluster": 0.021736595995841507,
+          "t": 1.2730964025378197,
+          "p_wild_webb": 0.2702,
+          "p_wild_rademacher": 0.3696,
+          "ci95_cluster_boot": [
+            -0.0010839443804105254,
+            0.7596429044027296
+          ],
+          "n_clusters": 6,
+          "effective_clusters": 2.0144107980755908,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": true,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": 0.49665361676377995,
+            "ci95_cluster_boot": [
+              -0.14704184704184706,
+              0.9153893849206348
+            ],
+            "n_clusters": 4
+          },
+          "repo_equal_weight": {
+            "n_repos": 6,
+            "n_repos_Tg_zero": 2,
+            "n_repos_with_informative_lineage": 4,
+            "mean_Tg": 0.10474757123070898,
+            "median_Tg": 0.008111761311174517,
+            "wilcoxon_signed_rank_nonzero_Tg": null
+          },
+          "pooled_paper_statistic": {
+            "r": 0.02805923374010555,
+            "p_raw": 1.9983855693801787e-102,
+            "p_bonferroni4": 7.993542277520715e-102,
+            "n_early": 4774,
+            "n_mature": 42682
+          }
+        },
+        "hand_maintained_excl_infection_scanner": {
+          "n_lineages": 2927,
+          "n_informative": 266,
+          "n_all_tied": 2661,
+          "T": 0.04513490333418703,
+          "se_cluster": 0.03954361168984965,
+          "t": 1.1413955732772025,
+          "p_wild_webb": 0.2711,
+          "p_wild_rademacher": 0.3801,
+          "ci95_cluster_boot": [
+            -0.17089577089577088,
+            0.7791005291005291
+          ],
+          "n_clusters": 5,
+          "effective_clusters": 1.084114267608145,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": true,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": 0.49665361676377995,
+            "ci95_cluster_boot": [
+              -0.14704184704184706,
+              0.9153893849206348
+            ],
+            "n_clusters": 4
+          },
+          "repo_equal_weight": {
+            "n_repos": 5,
+            "n_repos_Tg_zero": 1,
+            "n_repos_with_informative_lineage": 4,
+            "mean_Tg": 0.12569708547685077,
+            "median_Tg": 0.016223522622349034,
+            "wilcoxon_signed_rank_nonzero_Tg": null
+          },
+          "pooled_paper_statistic": {
+            "r": 0.04348572897390657,
+            "p_raw": 8.257482762016137e-73,
+            "p_bonferroni4": 3.302993104806455e-72,
+            "n_early": 2927,
+            "n_mature": 20288
+          }
+        },
+        "below_threshold": {
+          "n_lineages": 9,
+          "n_informative": 2,
+          "n_all_tied": 7,
+          "T": -0.044444444444444446,
+          "se_cluster": 0.034743820443136515,
+          "t": -1.2792042981336627,
+          "p_wild_webb": 0.1643,
+          "p_wild_rademacher": 0.5113,
+          "ci95_cluster_boot": [
+            -0.2,
+            0.0
+          ],
+          "n_clusters": 4,
+          "effective_clusters": 3.0,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": true,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": -0.2,
+            "ci95_cluster_boot": [
+              -0.2,
+              -0.2
+            ],
+            "n_clusters": 2
+          },
+          "repo_equal_weight": {
+            "n_repos": 4,
+            "n_repos_Tg_zero": 2,
+            "n_repos_with_informative_lineage": 2,
+            "mean_Tg": -0.1,
+            "median_Tg": -0.1,
+            "wilcoxon_signed_rank_nonzero_Tg": null
+          },
+          "pooled_paper_statistic": {
+            "r": -0.039215686274509776,
+            "p_raw": 0.5715171184053037,
+            "p_bonferroni4": 1.0,
+            "n_early": 9,
+            "n_mature": 51
+          }
+        }
+      },
+      "S1_signed_rank_zsplit": {
+        "p": 0.38722431347163233,
+        "n": 15729,
+        "n_zero_diff": 15242
+      },
+      "permutation_diagnostic": {
+        "p_mc": 9.99990000099999e-06,
+        "b": 100000,
+        "draw_sd": 0.0005960279650239536
+      },
+      "controls": {
+        "null_n_perm": 200,
+        "null_reject_rate_primary_0.05": 0.03,
+        "null_reject_rate_S1_0.05": 1.0,
+        "null_mean_T": -5.240802873088981e-05,
+        "power_boost_T_mean": 0.020354997169020516,
+        "power_boost_reject_rate_primary": 0.0,
+        "power_fullboost_T_mean": 0.030518234845823965,
+        "power_fullboost_reject_rate_primary": 0.0,
+        "power_fullboost_p_mean": 0.096
+      }
+    },
+    "Abs_Delta_Ns": {
+      "pooled_paper_statistic": {
+        "r": 0.011580223755867314,
+        "p_raw": 5.092393448549472e-44,
+        "p_bonferroni4": 2.036957379419789e-43,
+        "n_early": 15729,
+        "n_mature": 369989
+      },
+      "groups": {
+        "all": {
+          "n_lineages": 15729,
+          "n_informative": 1559,
+          "n_all_tied": 14170,
+          "T": -0.0019198828833391984,
+          "se_cluster": 0.0035934636606801,
+          "t": -0.5342708496948709,
+          "p_wild_webb": 0.6705,
+          "p_wild_rademacher": 0.6452,
+          "ci95_cluster_boot": [
+            -0.0342138550262156,
+            0.002301937422507984
+          ],
+          "n_clusters": 17,
+          "effective_clusters": 2.4691419780604345,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": -0.019370005049417837,
+            "ci95_cluster_boot": [
+              -0.14968733942674667,
+              0.024451575449001853
+            ],
+            "n_clusters": 13
+          },
+          "repo_equal_weight": {
+            "n_repos": 17,
+            "n_repos_Tg_zero": 4,
+            "n_repos_with_informative_lineage": 13,
+            "mean_Tg": 0.0237651188850252,
+            "median_Tg": 0.0,
+            "wilcoxon_signed_rank_nonzero_Tg": {
+              "statistic": 36.0,
+              "p": 0.541748046875
+            }
+          },
+          "pooled_paper_statistic": {
+            "r": 0.011580223755867314,
+            "p_raw": 5.092393448549472e-44,
+            "p_bonferroni4": 2.036957379419789e-43,
+            "n_early": 15729,
+            "n_mature": 369989
+          },
+          "p_bonferroni4_wild_webb": 1.0
+        },
+        "aggregator": {
+          "n_lineages": 9346,
+          "n_informative": 541,
+          "n_all_tied": 8805,
+          "T": 0.0016239944437466253,
+          "se_cluster": 0.0,
+          "t": NaN,
+          "p_wild_webb": NaN,
+          "p_wild_rademacher": NaN,
+          "ci95_cluster_boot": [
+            NaN,
+            NaN
+          ],
+          "n_clusters": 1,
+          "effective_clusters": 1.0,
+          "boundary_verdicts": null,
+          "T_informative_only": {
+            "T": 0.02805517942930851,
+            "ci95_cluster_boot": [
+              NaN,
+              NaN
+            ],
+            "n_clusters": 1
+          },
+          "repo_equal_weight": {
+            "n_repos": 1,
+            "n_repos_Tg_zero": 0,
+            "n_repos_with_informative_lineage": 1,
+            "mean_Tg": 0.0016239944437466253,
+            "median_Tg": 0.0016239944437466253,
+            "wilcoxon_signed_rank_nonzero_Tg": null
+          },
+          "pooled_paper_statistic": {
+            "r": 0.004782195793583854,
+            "p_raw": 4.363357799863482e-15,
+            "p_bonferroni4": 1.7453431199453927e-14,
+            "n_early": 9346,
+            "n_mature": 306121
+          }
+        },
+        "program_generated": {
+          "n_lineages": 1600,
+          "n_informative": 472,
+          "n_all_tied": 1128,
+          "T": -0.03644711373525709,
+          "se_cluster": 0.027860077049530165,
+          "t": -1.3082201341532806,
+          "p_wild_webb": 0.1435,
+          "p_wild_rademacher": 0.0664,
+          "ci95_cluster_boot": [
+            -0.16066489427208,
+            -0.00956176778094586
+          ],
+          "n_clusters": 6,
+          "effective_clusters": 1.6671290344848246,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": true,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": -0.12354953808561735,
+            "ci95_cluster_boot": [
+              -0.17734367300608253,
+              -0.06331151147327617
+            ],
+            "n_clusters": 5
+          },
+          "repo_equal_weight": {
+            "n_repos": 6,
+            "n_repos_Tg_zero": 1,
+            "n_repos_with_informative_lineage": 5,
+            "mean_Tg": -0.08419166138183691,
+            "median_Tg": -0.058167884365467354,
+            "wilcoxon_signed_rank_nonzero_Tg": null
+          },
+          "pooled_paper_statistic": {
+            "r": 0.007463597113792186,
+            "p_raw": 0.27567940554486736,
+            "p_bonferroni4": 1.0,
+            "n_early": 1600,
+            "n_mature": 21135
+          }
+        },
+        "hand_maintained": {
+          "n_lineages": 4774,
+          "n_informative": 542,
+          "n_all_tied": 4232,
+          "T": 0.0023892665898156257,
+          "se_cluster": 0.002120807971061281,
+          "t": 1.1265831807582298,
+          "p_wild_webb": 0.6875,
+          "p_wild_rademacher": 0.6866,
+          "ci95_cluster_boot": [
+            -0.03279919005725457,
+            0.0057746065200167266
+          ],
+          "n_clusters": 6,
+          "effective_clusters": 2.0144107980755908,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": 0.02104494225051615,
+            "ci95_cluster_boot": [
+              -0.33947772657450076,
+              0.176046176046176
+            ],
+            "n_clusters": 5
+          },
+          "repo_equal_weight": {
+            "n_repos": 6,
+            "n_repos_Tg_zero": 1,
+            "n_repos_with_informative_lineage": 5,
+            "mean_Tg": 0.1549592028524876,
+            "median_Tg": 0.002612096291950528,
+            "wilcoxon_signed_rank_nonzero_Tg": null
+          },
+          "pooled_paper_statistic": {
+            "r": 0.0006964532102422538,
+            "p_raw": 0.7774557775449118,
+            "p_bonferroni4": 1.0,
+            "n_early": 4774,
+            "n_mature": 42682
+          }
+        },
+        "hand_maintained_excl_infection_scanner": {
+          "n_lineages": 2927,
+          "n_informative": 542,
+          "n_all_tied": 2385,
+          "T": 0.0038969452339527835,
+          "se_cluster": 0.0020199663394237627,
+          "t": 1.9292129566200928,
+          "p_wild_webb": 0.6908,
+          "p_wild_rademacher": 0.6831,
+          "ci95_cluster_boot": [
+            -0.041195931439833876,
+            0.176046176046176
+          ],
+          "n_clusters": 5,
+          "effective_clusters": 1.084114267608145,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": 0.02104494225051615,
+            "ci95_cluster_boot": [
+              -0.33947772657450076,
+              0.176046176046176
+            ],
+            "n_clusters": 5
+          },
+          "repo_equal_weight": {
+            "n_repos": 5,
+            "n_repos_Tg_zero": 0,
+            "n_repos_with_informative_lineage": 5,
+            "mean_Tg": 0.18595104342298513,
+            "median_Tg": 0.005224192583901056,
+            "wilcoxon_signed_rank_nonzero_Tg": null
+          },
+          "pooled_paper_statistic": {
+            "r": -0.01155418684304399,
+            "p_raw": 0.010239865042990723,
+            "p_bonferroni4": 0.04095946017196289,
+            "n_early": 2927,
+            "n_mature": 20288
+          }
+        },
+        "below_threshold": {
+          "n_lineages": 9,
+          "n_informative": 4,
+          "n_all_tied": 5,
+          "T": 0.17037037037037034,
+          "se_cluster": 0.24230262568586852,
+          "t": 0.7031305165931044,
+          "p_wild_webb": 0.7746,
+          "p_wild_rademacher": 1.0,
+          "ci95_cluster_boot": [
+            -0.4,
+            0.6199999999999999
+          ],
+          "n_clusters": 4,
+          "effective_clusters": 3.0,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": true,
+              "verdict": "interval reaches boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": true,
+              "verdict": "interval reaches boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": true,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": 0.38333333333333325,
+            "ci95_cluster_boot": [
+              -0.8,
+              0.7777777777777777
+            ],
+            "n_clusters": 2
+          },
+          "repo_equal_weight": {
+            "n_repos": 4,
+            "n_repos_Tg_zero": 2,
+            "n_repos_with_informative_lineage": 2,
+            "mean_Tg": -0.005555555555555591,
+            "median_Tg": 0.0,
+            "wilcoxon_signed_rank_nonzero_Tg": null
+          },
+          "pooled_paper_statistic": {
+            "r": 0.023965141612200425,
+            "p_raw": 0.9069173832784496,
+            "p_bonferroni4": 1.0,
+            "n_early": 9,
+            "n_mature": 51
+          }
+        }
+      },
+      "S1_signed_rank_zsplit": {
+        "p": 4.990927315695668e-49,
+        "n": 15729,
+        "n_zero_diff": 14176
+      },
+      "permutation_diagnostic": {
+        "p_mc": 0.07872921270787292,
+        "b": 100000,
+        "draw_sd": 0.0010914540705716878
+      },
+      "controls": {
+        "null_n_perm": 200,
+        "null_reject_rate_primary_0.05": 0.03,
+        "null_reject_rate_S1_0.05": 1.0,
+        "null_mean_T": -8.051427683005806e-05,
+        "power_boost_T_mean": 0.0481403216490361,
+        "power_boost_reject_rate_primary": 0.0,
+        "power_fullboost_T_mean": 0.09419692549333723,
+        "power_fullboost_reject_rate_primary": 0.0,
+        "power_fullboost_p_mean": 0.08700000000000001
+      }
+    },
+    "Abs_Delta_M": {
+      "pooled_paper_statistic": {
+        "r": 0.011488894638937097,
+        "p_raw": 2.0327008215565425e-205,
+        "p_bonferroni4": 8.13080328622617e-205,
+        "n_early": 15729,
+        "n_mature": 369989
+      },
+      "groups": {
+        "all": {
+          "n_lineages": 15729,
+          "n_informative": 428,
+          "n_all_tied": 15301,
+          "T": 0.009924856970878828,
+          "se_cluster": 0.007641661532925078,
+          "t": 1.2987825917330034,
+          "p_wild_webb": 0.0655,
+          "p_wild_rademacher": 0.0922,
+          "ci95_cluster_boot": [
+            0.0011456957283859563,
+            0.06822602995555585
+          ],
+          "n_clusters": 17,
+          "effective_clusters": 2.4691419780604345,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": 0.36473849367979694,
+            "ci95_cluster_boot": [
+              0.0945304701452399,
+              0.867910173160173
+            ],
+            "n_clusters": 9
+          },
+          "repo_equal_weight": {
+            "n_repos": 17,
+            "n_repos_Tg_zero": 8,
+            "n_repos_with_informative_lineage": 9,
+            "mean_Tg": 0.026633855546922956,
+            "median_Tg": 0.0,
+            "wilcoxon_signed_rank_nonzero_Tg": {
+              "statistic": 22.0,
+              "p": 0.9765625
+            }
+          },
+          "pooled_paper_statistic": {
+            "r": 0.011488894638937097,
+            "p_raw": 2.0327008215565425e-205,
+            "p_bonferroni4": 8.13080328622617e-205,
+            "n_early": 15729,
+            "n_mature": 369989
+          },
+          "p_bonferroni4_wild_webb": 0.262
+        },
+        "aggregator": {
+          "n_lineages": 9346,
+          "n_informative": 147,
+          "n_all_tied": 9199,
+          "T": 0.0015091583546773734,
+          "se_cluster": 0.0,
+          "t": NaN,
+          "p_wild_webb": NaN,
+          "p_wild_rademacher": NaN,
+          "ci95_cluster_boot": [
+            NaN,
+            NaN
+          ],
+          "n_clusters": 1,
+          "effective_clusters": 1.0,
+          "boundary_verdicts": null,
+          "T_informative_only": {
+            "T": 0.09594961893071242,
+            "ci95_cluster_boot": [
+              NaN,
+              NaN
+            ],
+            "n_clusters": 1
+          },
+          "repo_equal_weight": {
+            "n_repos": 1,
+            "n_repos_Tg_zero": 0,
+            "n_repos_with_informative_lineage": 1,
+            "mean_Tg": 0.0015091583546773734,
+            "median_Tg": 0.0015091583546773734,
+            "wilcoxon_signed_rank_nonzero_Tg": null
+          },
+          "pooled_paper_statistic": {
+            "r": 0.0032348069870029583,
+            "p_raw": 5.342330349624598e-17,
+            "p_bonferroni4": 2.1369321398498393e-16,
+            "n_early": 9346,
+            "n_mature": 306121
+          }
+        },
+        "program_generated": {
+          "n_lineages": 1600,
+          "n_informative": 19,
+          "n_all_tied": 1581,
+          "T": 0.008743225501828902,
+          "se_cluster": 0.010769533354456877,
+          "t": 0.8118481287966479,
+          "p_wild_webb": 0.725,
+          "p_wild_rademacher": 1.0,
+          "ci95_cluster_boot": [
+            -0.0014735535908174343,
+            0.11252256949168908
+          ],
+          "n_clusters": 6,
+          "effective_clusters": 1.6671290344848246,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": 0.7362716212066445,
+            "ci95_cluster_boot": [
+              -0.11309523809523808,
+              0.8361971340656894
+            ],
+            "n_clusters": 2
+          },
+          "repo_equal_weight": {
+            "n_repos": 6,
+            "n_repos_Tg_zero": 4,
+            "n_repos_with_informative_lineage": 2,
+            "mean_Tg": 0.019752373120075387,
+            "median_Tg": 0.0,
+            "wilcoxon_signed_rank_nonzero_Tg": null
+          },
+          "pooled_paper_statistic": {
+            "r": 0.006868257629524477,
+            "p_raw": 1.2311346240017785e-06,
+            "p_bonferroni4": 4.924538496007114e-06,
+            "n_early": 1600,
+            "n_mature": 21135
+          }
+        },
+        "hand_maintained": {
+          "n_lineages": 4774,
+          "n_informative": 260,
+          "n_all_tied": 4514,
+          "T": 0.026898684647928807,
+          "se_cluster": 0.021659812880945185,
+          "t": 1.2418705921320503,
+          "p_wild_webb": 0.2677,
+          "p_wild_rademacher": 0.3696,
+          "ci95_cluster_boot": [
+            -0.0007713774497274091,
+            0.7586239815497455
+          ],
+          "n_clusters": 6,
+          "effective_clusters": 2.0144107980755908,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": true,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": 0.49390123272773895,
+            "ci95_cluster_boot": [
+              -0.0859307359307359,
+              0.9143477182539681
+            ],
+            "n_clusters": 4
+          },
+          "repo_equal_weight": {
+            "n_repos": 6,
+            "n_repos_Tg_zero": 2,
+            "n_repos_with_informative_lineage": 4,
+            "mean_Tg": 0.12212535787042678,
+            "median_Tg": 0.007442090927297696,
+            "wilcoxon_signed_rank_nonzero_Tg": null
+          },
+          "pooled_paper_statistic": {
+            "r": 0.027256490831828906,
+            "p_raw": 1.0935199732487841e-103,
+            "p_bonferroni4": 4.3740798929951365e-103,
+            "n_early": 4774,
+            "n_mature": 42682
+          }
+        },
+        "hand_maintained_excl_infection_scanner": {
+          "n_lineages": 2927,
+          "n_informative": 260,
+          "n_all_tied": 2667,
+          "T": 0.04387233362118624,
+          "se_cluster": 0.03955572564324597,
+          "t": 1.109127260535475,
+          "p_wild_webb": 0.2685,
+          "p_wild_rademacher": 0.3801,
+          "ci95_cluster_boot": [
+            -0.12987012987012986,
+            0.7773227513227511
+          ],
+          "n_clusters": 5,
+          "effective_clusters": 1.084114267608145,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": true,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": 0.49390123272773895,
+            "ci95_cluster_boot": [
+              -0.0859307359307359,
+              0.9143477182539681
+            ],
+            "n_clusters": 4
+          },
+          "repo_equal_weight": {
+            "n_repos": 5,
+            "n_repos_Tg_zero": 1,
+            "n_repos_with_informative_lineage": 4,
+            "mean_Tg": 0.14655042944451213,
+            "median_Tg": 0.014884181854595393,
+            "wilcoxon_signed_rank_nonzero_Tg": null
+          },
+          "pooled_paper_statistic": {
+            "r": 0.042434047091206795,
+            "p_raw": 2.558603616546111e-74,
+            "p_bonferroni4": 1.0234414466184444e-73,
+            "n_early": 2927,
+            "n_mature": 20288
+          }
+        },
+        "below_threshold": {
+          "n_lineages": 9,
+          "n_informative": 2,
+          "n_all_tied": 7,
+          "T": -0.044444444444444446,
+          "se_cluster": 0.034743820443136515,
+          "t": -1.2792042981336627,
+          "p_wild_webb": 0.1643,
+          "p_wild_rademacher": 0.5113,
+          "ci95_cluster_boot": [
+            -0.2,
+            0.0
+          ],
+          "n_clusters": 4,
+          "effective_clusters": 3.0,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": true,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": -0.2,
+            "ci95_cluster_boot": [
+              -0.2,
+              -0.2
+            ],
+            "n_clusters": 2
+          },
+          "repo_equal_weight": {
+            "n_repos": 4,
+            "n_repos_Tg_zero": 2,
+            "n_repos_with_informative_lineage": 2,
+            "mean_Tg": -0.1,
+            "median_Tg": -0.1,
+            "wilcoxon_signed_rank_nonzero_Tg": null
+          },
+          "pooled_paper_statistic": {
+            "r": -0.039215686274509776,
+            "p_raw": 0.5714618538085414,
+            "p_bonferroni4": 1.0,
+            "n_early": 9,
+            "n_mature": 51
+          }
+        }
+      },
+      "S1_signed_rank_zsplit": {
+        "p": 0.8497987527148858,
+        "n": 15729,
+        "n_zero_diff": 15302
+      },
+      "permutation_diagnostic": {
+        "p_mc": 9.99990000099999e-06,
+        "b": 100000,
+        "draw_sd": 0.0005515563980207502
+      },
+      "controls": {
+        "null_n_perm": 200,
+        "null_reject_rate_primary_0.05": 0.005,
+        "null_reject_rate_S1_0.05": 1.0,
+        "null_mean_T": -5.267780002525895e-05,
+        "power_boost_T_mean": 0.018168126492212396,
+        "power_boost_reject_rate_primary": 0.0,
+        "power_fullboost_T_mean": 0.02651386736136719,
+        "power_fullboost_reject_rate_primary": 0.0,
+        "power_fullboost_p_mean": 0.1155
+      }
+    },
+    "Abs_Delta_RDA": {
+      "pooled_paper_statistic": {
+        "r": 0.00237663503341512,
+        "p_raw": 5.324852673512646e-11,
+        "p_bonferroni4": 2.1299410694050584e-10,
+        "n_early": 15729,
+        "n_mature": 369989
+      },
+      "groups": {
+        "all": {
+          "n_lineages": 15729,
+          "n_informative": 302,
+          "n_all_tied": 15427,
+          "T": -0.00025416426460571036,
+          "se_cluster": 0.001006445653945755,
+          "t": -0.25253650170703523,
+          "p_wild_webb": 0.8173,
+          "p_wild_rademacher": 0.8173,
+          "ci95_cluster_boot": [
+            -0.009100179275594972,
+            0.0015331269638619047
+          ],
+          "n_clusters": 17,
+          "effective_clusters": 2.4691419780604345,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": -0.013237581847626545,
+            "ci95_cluster_boot": [
+              -0.23378112037300905,
+              0.06119057699553054
+            ],
+            "n_clusters": 9
+          },
+          "repo_equal_weight": {
+            "n_repos": 17,
+            "n_repos_Tg_zero": 8,
+            "n_repos_with_informative_lineage": 9,
+            "mean_Tg": -0.011532638862321106,
+            "median_Tg": 0.0,
+            "wilcoxon_signed_rank_nonzero_Tg": {
+              "statistic": 18.0,
+              "p": 0.65234375
+            }
+          },
+          "pooled_paper_statistic": {
+            "r": 0.00237663503341512,
+            "p_raw": 5.324852673512646e-11,
+            "p_bonferroni4": 2.1299410694050584e-10,
+            "n_early": 15729,
+            "n_mature": 369989
+          },
+          "p_bonferroni4_wild_webb": 1.0
+        },
+        "aggregator": {
+          "n_lineages": 9346,
+          "n_informative": 98,
+          "n_all_tied": 9248,
+          "T": 0.00035971203808757475,
+          "se_cluster": 0.0,
+          "t": NaN,
+          "p_wild_webb": NaN,
+          "p_wild_rademacher": NaN,
+          "ci95_cluster_boot": [
+            NaN,
+            NaN
+          ],
+          "n_clusters": 1,
+          "effective_clusters": 1.0,
+          "boundary_verdicts": null,
+          "T_informative_only": {
+            "T": 0.034304782734351766,
+            "ci95_cluster_boot": [
+              NaN,
+              NaN
+            ],
+            "n_clusters": 1
+          },
+          "repo_equal_weight": {
+            "n_repos": 1,
+            "n_repos_Tg_zero": 0,
+            "n_repos_with_informative_lineage": 1,
+            "mean_Tg": 0.00035971203808757475,
+            "median_Tg": 0.00035971203808757475,
+            "wilcoxon_signed_rank_nonzero_Tg": null
+          },
+          "pooled_paper_statistic": {
+            "r": 0.0016617209334581773,
+            "p_raw": 6.151244484717121e-09,
+            "p_bonferroni4": 2.4604977938868485e-08,
+            "n_early": 9346,
+            "n_mature": 306121
+          }
+        },
+        "program_generated": {
+          "n_lineages": 1600,
+          "n_informative": 61,
+          "n_all_tied": 1539,
+          "T": -0.008532061688311688,
+          "se_cluster": 0.00869906909155039,
+          "t": -0.9808016925166255,
+          "p_wild_webb": 0.1307,
+          "p_wild_rademacher": 0.2555,
+          "ci95_cluster_boot": [
+            -0.0527729599390837,
+            -0.0003131654766378554
+          ],
+          "n_clusters": 6,
+          "effective_clusters": 1.6671290344848246,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": -0.22379178198850327,
+            "ci95_cluster_boot": [
+              -0.8583333333333334,
+              -0.19475962633857363
+            ],
+            "n_clusters": 3
+          },
+          "repo_equal_weight": {
+            "n_repos": 6,
+            "n_repos_Tg_zero": 3,
+            "n_repos_with_informative_lineage": 3,
+            "mean_Tg": -0.09024730762018897,
+            "median_Tg": -0.0235197006383447,
+            "wilcoxon_signed_rank_nonzero_Tg": null
+          },
+          "pooled_paper_statistic": {
+            "r": -0.004400283889283152,
+            "p_raw": 0.007843222495356997,
+            "p_bonferroni4": 0.03137288998142799,
+            "n_early": 1600,
+            "n_mature": 21135
+          }
+        },
+        "hand_maintained": {
+          "n_lineages": 4774,
+          "n_informative": 142,
+          "n_all_tied": 4632,
+          "T": 0.001443586149004819,
+          "se_cluster": 0.0014197478693961539,
+          "t": 1.0167905021183825,
+          "p_wild_webb": 0.5616,
+          "p_wild_rademacher": 0.6255,
+          "ci95_cluster_boot": [
+            -0.020108130588479937,
+            0.025866666666666666
+          ],
+          "n_clusters": 6,
+          "effective_clusters": 2.0144107980755908,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": 0.0485329596855564,
+            "ci95_cluster_boot": [
+              -0.31476190476190474,
+              0.6150793650793651
+            ],
+            "n_clusters": 4
+          },
+          "repo_equal_weight": {
+            "n_repos": 6,
+            "n_repos_Tg_zero": 2,
+            "n_repos_with_informative_lineage": 4,
+            "mean_Tg": 0.15751154550393123,
+            "median_Tg": 0.001308085285242411,
+            "wilcoxon_signed_rank_nonzero_Tg": null
+          },
+          "pooled_paper_statistic": {
+            "r": 0.0003410074645815442,
+            "p_raw": 0.8146292430202654,
+            "p_bonferroni4": 1.0,
+            "n_early": 4774,
+            "n_mature": 42682
+          }
+        },
+        "hand_maintained_excl_infection_scanner": {
+          "n_lineages": 2927,
+          "n_informative": 142,
+          "n_all_tied": 2785,
+          "T": 0.00235452008040622,
+          "se_cluster": 0.001851495083203898,
+          "t": 1.2716858401437763,
+          "p_wild_webb": 0.5506,
+          "p_wild_rademacher": 0.6232,
+          "ci95_cluster_boot": [
+            -0.032922335600907036,
+            0.5146520146520147
+          ],
+          "n_clusters": 5,
+          "effective_clusters": 1.084114267608145,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": 0.0485329596855564,
+            "ci95_cluster_boot": [
+              -0.31476190476190474,
+              0.6150793650793651
+            ],
+            "n_clusters": 4
+          },
+          "repo_equal_weight": {
+            "n_repos": 5,
+            "n_repos_Tg_zero": 1,
+            "n_repos_with_informative_lineage": 4,
+            "mean_Tg": 0.18901385460471748,
+            "median_Tg": 0.002616170570484822,
+            "wilcoxon_signed_rank_nonzero_Tg": null
+          },
+          "pooled_paper_statistic": {
+            "r": -0.0036696544140866205,
+            "p_raw": 0.17111919680505971,
+            "p_bonferroni4": 0.6844767872202389,
+            "n_early": 2927,
+            "n_mature": 20288
+          }
+        },
+        "below_threshold": {
+          "n_lineages": 9,
+          "n_informative": 1,
+          "n_all_tied": 8,
+          "T": -0.06666666666666667,
+          "se_cluster": 0.07027283689263066,
+          "t": -0.9486832980505138,
+          "p_wild_webb": 1.0,
+          "p_wild_rademacher": 1.0,
+          "ci95_cluster_boot": [
+            -0.3,
+            0.0
+          ],
+          "n_clusters": 4,
+          "effective_clusters": 3.0,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": true,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": -0.6,
+            "ci95_cluster_boot": [
+              NaN,
+              NaN
+            ],
+            "n_clusters": 1
+          },
+          "repo_equal_weight": {
+            "n_repos": 4,
+            "n_repos_Tg_zero": 3,
+            "n_repos_with_informative_lineage": 1,
+            "mean_Tg": -0.15,
+            "median_Tg": 0.0,
+            "wilcoxon_signed_rank_nonzero_Tg": null
+          },
+          "pooled_paper_statistic": {
+            "r": -0.05882352941176472,
+            "p_raw": 0.4761137376276743,
+            "p_bonferroni4": 1.0,
+            "n_early": 9,
+            "n_mature": 51
+          }
+        }
+      },
+      "S1_signed_rank_zsplit": {
+        "p": 0.0055498911102360654,
+        "n": 15729,
+        "n_zero_diff": 15427
+      },
+      "permutation_diagnostic": {
+        "p_mc": 0.6225937740622594,
+        "b": 100000,
+        "draw_sd": 0.0005161980794428991
+      },
+      "controls": {
+        "null_n_perm": 200,
+        "null_reject_rate_primary_0.05": 0.035,
+        "null_reject_rate_S1_0.05": 1.0,
+        "null_mean_T": 1.8391011993238976e-05,
+        "power_boost_T_mean": 0.009172116125775294,
+        "power_boost_reject_rate_primary": 0.0,
+        "power_fullboost_T_mean": 0.01897883190911299,
+        "power_fullboost_reject_rate_primary": 0.0,
+        "power_fullboost_p_mean": 0.10350000000000001
+      }
+    }
+  },
+  "secondary": {
+    "Abs_Delta_V": {
+      "any_change_outcome": "Abs_Delta_V > 0",
+      "n_rows": 385718,
+      "rate_change_position1": 0.013986903172483947,
+      "rate_change_later_positions": 0.0018541091762187525,
+      "S2_conditional_logit": {
+        "n_mixed_lineages": 487,
+        "n_rows": 6583,
+        "coef_is_pos1": 1.4904727284051071,
+        "se": 0.09517329245279729,
+        "p": 2.8114486055296516e-55
+      },
+      "S3_gee_exchangeable": {
+        "coef_is_pos1": 0.2591113920663212,
+        "se_robust": 0.08780457950137918,
+        "p": 0.0031674600655527156,
+        "n_clusters": 17,
+        "converged": true,
+        "usable": true
+      },
+      "S3_gee_independence_robust": {
+        "coef_is_pos1": 2.0329468633539056,
+        "se_robust": 0.43413574251583864,
+        "p": 2.8305891874977664e-06,
+        "n_clusters": 17,
+        "converged": true,
+        "usable": true
+      }
+    },
+    "Abs_Delta_Ns": {
+      "any_change_outcome": "Abs_Delta_Ns > 0",
+      "n_rows": 385718,
+      "rate_change_position1": 0.021679699917350116,
+      "rate_change_later_positions": 0.010086786363918927,
+      "S2_conditional_logit": {
+        "n_mixed_lineages": 1545,
+        "n_rows": 30419,
+        "coef_is_pos1": -0.11427068082924302,
+        "se": 0.07063014006490988,
+        "p": 0.1056897130364003
+      },
+      "S3_gee_exchangeable": {
+        "coef_is_pos1": 16629.484732649747,
+        "se_robust": 0.0,
+        "p": 0.0,
+        "n_clusters": 17,
+        "converged": true,
+        "usable": false
+      },
+      "S3_gee_independence_robust": {
+        "coef_is_pos1": 0.776930203201212,
+        "se_robust": 0.21278837314612903,
+        "p": 0.0002610307932700399,
+        "n_clusters": 17,
+        "converged": true,
+        "usable": true
+      }
+    },
+    "Abs_Delta_M": {
+      "any_change_outcome": "Abs_Delta_M > 0",
+      "n_rows": 385718,
+      "rate_change_position1": 0.01316040434865535,
+      "rate_change_later_positions": 0.0016649143623188797,
+      "S2_conditional_logit": {
+        "n_mixed_lineages": 428,
+        "n_rows": 6158,
+        "coef_is_pos1": 1.652931029206721,
+        "se": 0.10128915221631936,
+        "p": 7.238818178916958e-60
+      },
+      "S3_gee_exchangeable": {
+        "coef_is_pos1": 0.29974905382390465,
+        "se_robust": 0.10007092111140588,
+        "p": 0.0027411554025506637,
+        "n_clusters": 17,
+        "converged": true,
+        "usable": true
+      },
+      "S3_gee_independence_robust": {
+        "coef_is_pos1": 2.0790204308939844,
+        "se_robust": 0.4708568503436521,
+        "p": 1.0082427778343973e-05,
+        "n_clusters": 17,
+        "converged": true,
+        "usable": true
+      }
+    },
+    "Abs_Delta_RDA": {
+      "any_change_outcome": "Abs_Delta_RDA > 0",
+      "n_rows": 385718,
+      "rate_change_position1": 0.004259647784347384,
+      "rate_change_later_positions": 0.001886542572887302,
+      "S2_conditional_logit": {
+        "n_mixed_lineages": 299,
+        "n_rows": 3501,
+        "coef_is_pos1": -0.20286411254655654,
+        "se": 0.15348486034589817,
+        "p": 0.18626118286199655
+      },
+      "S3_gee_exchangeable": {
+        "coef_is_pos1": NaN,
+        "se_robust": NaN,
+        "p": NaN,
+        "n_clusters": 17,
+        "converged": false,
+        "usable": false
+      },
+      "S3_gee_independence_robust": {
+        "coef_is_pos1": 0.8168210714303763,
+        "se_robust": 0.3030510173515014,
+        "p": 0.007031994390206708,
+        "n_clusters": 17,
+        "converged": true,
+        "usable": true
+      }
+    }
+  },
+  "wall_seconds": 92.25505089759827
+}

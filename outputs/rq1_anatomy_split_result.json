@@ -1,0 +1,148 @@
+{
+  "total_revisions_streamed": 804476,
+  "expected_total_revisions": 804476,
+  "total_matches_expected": true,
+  "repository_count_by_group": {
+    "aggregator": 2,
+    "program_generated": 10,
+    "hand_maintained": 12,
+    "below_threshold": 101
+  },
+  "below_threshold_repositories": 101,
+  "groups": {
+    "aggregator": {
+      "population": "aggregator",
+      "revisions": 332849,
+      "metadata_only_pct_v1_count_based": 99.4,
+      "detection_logic_pct_v1_count_based": 0.6,
+      "by_category": {
+        "metadata_only": 330926,
+        "strings_and_condition": 764,
+        "strings_only": 945,
+        "condition_only": 214
+      }
+    },
+    "program_generated": {
+      "population": "program_generated",
+      "revisions": 406492,
+      "metadata_only_pct_v1_count_based": 67.7,
+      "detection_logic_pct_v1_count_based": 32.3,
+      "by_category": {
+        "metadata_only": 275053,
+        "strings_only": 4278,
+        "condition_only": 119632,
+        "strings_and_condition": 7529
+      }
+    },
+    "hand_maintained": {
+      "population": "hand_maintained",
+      "revisions": 64072,
+      "metadata_only_pct_v1_count_based": 94.0,
+      "detection_logic_pct_v1_count_based": 6.0,
+      "by_category": {
+        "metadata_only": 60207,
+        "strings_and_condition": 798,
+        "strings_only": 2718,
+        "condition_only": 349
+      }
+    },
+    "below_threshold": {
+      "population": "below_threshold",
+      "revisions": 1063,
+      "metadata_only_pct_v1_count_based": 67.8,
+      "detection_logic_pct_v1_count_based": 32.2,
+      "by_category": {
+        "metadata_only": 721,
+        "strings_only": 122,
+        "strings_and_condition": 155,
+        "condition_only": 65
+      }
+    },
+    "infection_scanner": {
+      "population": "infection_scanner",
+      "revisions": 26034,
+      "metadata_only_pct_v1_count_based": 100.0,
+      "detection_logic_pct_v1_count_based": 0.0,
+      "by_category": {
+        "metadata_only": 26034
+      }
+    },
+    "hand_maintained_excl_infection_scanner": {
+      "population": "hand_maintained_excl_infection_scanner",
+      "revisions": 38038,
+      "metadata_only_pct_v1_count_based": 89.8,
+      "detection_logic_pct_v1_count_based": 10.2,
+      "by_category": {
+        "metadata_only": 34173,
+        "strings_and_condition": 798,
+        "strings_only": 2718,
+        "condition_only": 349
+      }
+    }
+  },
+  "hand_maintained_metadata_only_quartiles": {
+    "n": 12,
+    "median": 86.6,
+    "q1": 79.8,
+    "q3": 95.9
+  },
+  "hand_maintained_detection_logic_quartiles": {
+    "n": 12,
+    "median": 13.4,
+    "q1": 4.1,
+    "q3": 20.2
+  },
+  "hand_maintained_exceed_50pct_detection_logic": 1,
+  "hand_maintained_median_metadata_only_pct_computed_v1": 86.6,
+  "hand_maintained_median_metadata_only_pct_paper_v2": 58.7,
+  "comparison_against_table_iv": {
+    "aggregator": {
+      "revisions_match": true,
+      "revisions_paper": 332849,
+      "revisions_computed": 332849,
+      "metadata_only_pct_paper_v2_text_aware": 97.8,
+      "metadata_only_pct_computed_v1_count_based": 99.4,
+      "note": "revision counts are a direct, exact reproduction; percentages differ because the paper's Table IV uses a text-aware classifier whose per-revision output is not shipped in this package (see module docstring)"
+    },
+    "program_generated": {
+      "revisions_match": true,
+      "revisions_paper": 406492,
+      "revisions_computed": 406492,
+      "metadata_only_pct_paper_v2_text_aware": 43.0,
+      "metadata_only_pct_computed_v1_count_based": 67.7,
+      "note": "revision counts are a direct, exact reproduction; percentages differ because the paper's Table IV uses a text-aware classifier whose per-revision output is not shipped in this package (see module docstring)"
+    },
+    "hand_maintained": {
+      "revisions_match": true,
+      "revisions_paper": 64072,
+      "revisions_computed": 64072,
+      "metadata_only_pct_paper_v2_text_aware": 47.7,
+      "metadata_only_pct_computed_v1_count_based": 94.0,
+      "note": "revision counts are a direct, exact reproduction; percentages differ because the paper's Table IV uses a text-aware classifier whose per-revision output is not shipped in this package (see module docstring)"
+    },
+    "infection_scanner": {
+      "revisions_match": true,
+      "revisions_paper": 26034,
+      "revisions_computed": 26034,
+      "metadata_only_pct_paper_v2_text_aware": 0.0,
+      "metadata_only_pct_computed_v1_count_based": 100.0,
+      "note": "revision counts are a direct, exact reproduction; percentages differ because the paper's Table IV uses a text-aware classifier whose per-revision output is not shipped in this package (see module docstring)"
+    },
+    "hand_maintained_excl_infection_scanner": {
+      "revisions_match": true,
+      "revisions_paper": 38038,
+      "revisions_computed": 38038,
+      "metadata_only_pct_paper_v2_text_aware": 80.3,
+      "metadata_only_pct_computed_v1_count_based": 89.8,
+      "note": "revision counts are a direct, exact reproduction; percentages differ because the paper's Table IV uses a text-aware classifier whose per-revision output is not shipped in this package (see module docstring)"
+    },
+    "below_threshold": {
+      "revisions_match": true,
+      "revisions_paper": 1063,
+      "revisions_computed": 1063,
+      "metadata_only_pct_paper_v2_text_aware": 34.8,
+      "metadata_only_pct_computed_v1_count_based": 67.8,
+      "note": "revision counts are a direct, exact reproduction; percentages differ because the paper's Table IV uses a text-aware classifier whose per-revision output is not shipped in this package (see module docstring)"
+    }
+  }
+}

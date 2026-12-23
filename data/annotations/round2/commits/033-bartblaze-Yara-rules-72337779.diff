@@ -1,0 +1,19 @@
+# 033  bartblaze/Yara-rules  commit 72337779144eea066e5fc471a67cbefe89c0bd4e
+# URL: https://github.com/bartblaze/Yara-rules/commit/72337779144eea066e5fc471a67cbefe89c0bd4e
+# Date: 2025-03-11T13:50:49Z
+# Message:
+#   Fix date
+# Files touched: 1
+#   modified: rules/APT/RoyalRoad_RTF.yar (+1 -1)
+
+--- a/rules/APT/RoyalRoad_RTF.yar
++++ b/rules/APT/RoyalRoad_RTF.yar
+@@ -6,7 +6,7 @@ rule RoyalRoad_RTF
+         version = "1.0"
+         creation_date = "2020-01-01"
+         first_imported = "2021-12-30"
+-        last_modified = "2025-03-17"
++        last_modified = "2025-03-10"
+         status = "RELEASED"
+         sharing = "TLP:WHITE"
+         source = "BARTBLAZE"

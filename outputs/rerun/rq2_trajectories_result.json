@@ -1,0 +1,479 @@
+{
+  "record_grain": {
+    "full": {
+      "top10": {
+        "n_windows": 2596,
+        "top": [
+          {
+            "sequence": "Content Expansion -> Content Expansion -> Content Expansion",
+            "count": 907,
+            "share_pct": 34.94
+          },
+          {
+            "sequence": "Content Expansion -> Signature Reduction -> Content Expansion",
+            "count": 381,
+            "share_pct": 14.68
+          },
+          {
+            "sequence": "Signature Reduction -> Content Expansion -> Signature Reduction",
+            "count": 326,
+            "share_pct": 12.56
+          },
+          {
+            "sequence": "Content Expansion -> Content Expansion -> Signature Reduction",
+            "count": 151,
+            "share_pct": 5.82
+          },
+          {
+            "sequence": "Signature Reduction -> Content Expansion -> Content Expansion",
+            "count": 123,
+            "share_pct": 4.74
+          },
+          {
+            "sequence": "Structural Modification -> Structural Modification -> Structural Modification",
+            "count": 117,
+            "share_pct": 4.51
+          },
+          {
+            "sequence": "Content Expansion -> Signature Reduction -> Signature Reduction",
+            "count": 74,
+            "share_pct": 2.85
+          },
+          {
+            "sequence": "Content Expansion -> Structural Modification -> Structural Modification",
+            "count": 65,
+            "share_pct": 2.5
+          },
+          {
+            "sequence": "Signature Reduction -> Signature Reduction -> Content Expansion",
+            "count": 59,
+            "share_pct": 2.27
+          },
+          {
+            "sequence": "Structural Modification -> Content Expansion -> Content Expansion",
+            "count": 58,
+            "share_pct": 2.23
+          }
+        ]
+      },
+      "named": {
+        "n_windows": 2596,
+        "content_expansion_x3": {
+          "count": 907,
+          "share_pct": 34.94
+        },
+        "alternating_sr_first": {
+          "count": 326,
+          "share_pct": 12.56
+        },
+        "alternating_ce_first": {
+          "count": 381,
+          "share_pct": 14.68
+        },
+        "alternating_combined": {
+          "count": 707,
+          "share_pct": 27.23
+        }
+      }
+    },
+    "mature_commits_gt_5": {
+      "top10": {
+        "n_windows": 477,
+        "top": [
+          {
+            "sequence": "Content Expansion -> Content Expansion -> Content Expansion",
+            "count": 133,
+            "share_pct": 27.88
+          },
+          {
+            "sequence": "Content Expansion -> Signature Reduction -> Content Expansion",
+            "count": 116,
+            "share_pct": 24.32
+          },
+          {
+            "sequence": "Signature Reduction -> Content Expansion -> Signature Reduction",
+            "count": 96,
+            "share_pct": 20.13
+          },
+          {
+            "sequence": "Structural Modification -> Structural Modification -> Structural Modification",
+            "count": 43,
+            "share_pct": 9.01
+          },
+          {
+            "sequence": "Signature Reduction -> Content Expansion -> Content Expansion",
+            "count": 27,
+            "share_pct": 5.66
+          },
+          {
+            "sequence": "Content Expansion -> Content Expansion -> Signature Reduction",
+            "count": 22,
+            "share_pct": 4.61
+          },
+          {
+            "sequence": "Content Expansion -> Signature Reduction -> Signature Reduction",
+            "count": 14,
+            "share_pct": 2.94
+          },
+          {
+            "sequence": "Signature Reduction -> Signature Reduction -> Content Expansion",
+            "count": 11,
+            "share_pct": 2.31
+          },
+          {
+            "sequence": "Structural Modification -> Content Expansion -> Content Expansion",
+            "count": 4,
+            "share_pct": 0.84
+          },
+          {
+            "sequence": "Signature Reduction -> Signature Reduction -> Signature Reduction",
+            "count": 3,
+            "share_pct": 0.63
+          }
+        ]
+      },
+      "named": {
+        "n_windows": 477,
+        "content_expansion_x3": {
+          "count": 133,
+          "share_pct": 27.88
+        },
+        "alternating_sr_first": {
+          "count": 96,
+          "share_pct": 20.13
+        },
+        "alternating_ce_first": {
+          "count": 116,
+          "share_pct": 24.32
+        },
+        "alternating_combined": {
+          "count": 212,
+          "share_pct": 44.44
+        }
+      }
+    },
+    "category_share_by_position": {
+      "boundary_1": {
+        "boundary": 1,
+        "position_1": {
+          "n": 305270,
+          "Content Expansion": {
+            "count": 3435,
+            "share_pct": 1.13
+          },
+          "Signature Reduction": {
+            "count": 3022,
+            "share_pct": 0.99
+          },
+          "Structural Modification": {
+            "count": 59932,
+            "share_pct": 19.63
+          },
+          "Metadata": {
+            "count": 238881,
+            "share_pct": 78.25
+          }
+        },
+        "positions_gt_boundary": {
+          "n": 1061242,
+          "Content Expansion": {
+            "count": 4261,
+            "share_pct": 0.4
+          },
+          "Signature Reduction": {
+            "count": 7237,
+            "share_pct": 0.68
+          },
+          "Structural Modification": {
+            "count": 60978,
+            "share_pct": 5.75
+          },
+          "Metadata": {
+            "count": 988766,
+            "share_pct": 93.17
+          }
+        }
+      },
+      "boundary_5": {
+        "boundary": 5,
+        "position_1": {
+          "n": 305270,
+          "Content Expansion": {
+            "count": 3435,
+            "share_pct": 1.13
+          },
+          "Signature Reduction": {
+            "count": 3022,
+            "share_pct": 0.99
+          },
+          "Structural Modification": {
+            "count": 59932,
+            "share_pct": 19.63
+          },
+          "Metadata": {
+            "count": 238881,
+            "share_pct": 78.25
+          }
+        },
+        "positions_gt_boundary": {
+          "n": 665639,
+          "Content Expansion": {
+            "count": 1395,
+            "share_pct": 0.21
+          },
+          "Signature Reduction": {
+            "count": 1248,
+            "share_pct": 0.19
+          },
+          "Structural Modification": {
+            "count": 644,
+            "share_pct": 0.1
+          },
+          "Metadata": {
+            "count": 662352,
+            "share_pct": 99.51
+          }
+        }
+      }
+    }
+  },
+  "dedup_grain": {
+    "full": {
+      "top10": {
+        "n_windows": 2108,
+        "top": [
+          {
+            "sequence": "Content Expansion -> Content Expansion -> Content Expansion",
+            "count": 634,
+            "share_pct": 30.08
+          },
+          {
+            "sequence": "Content Expansion -> Signature Reduction -> Content Expansion",
+            "count": 382,
+            "share_pct": 18.12
+          },
+          {
+            "sequence": "Signature Reduction -> Content Expansion -> Signature Reduction",
+            "count": 325,
+            "share_pct": 15.42
+          },
+          {
+            "sequence": "Content Expansion -> Content Expansion -> Signature Reduction",
+            "count": 145,
+            "share_pct": 6.88
+          },
+          {
+            "sequence": "Signature Reduction -> Content Expansion -> Content Expansion",
+            "count": 110,
+            "share_pct": 5.22
+          },
+          {
+            "sequence": "Structural Modification -> Structural Modification -> Structural Modification",
+            "count": 103,
+            "share_pct": 4.89
+          },
+          {
+            "sequence": "Signature Reduction -> Signature Reduction -> Content Expansion",
+            "count": 57,
+            "share_pct": 2.7
+          },
+          {
+            "sequence": "Content Expansion -> Signature Reduction -> Signature Reduction",
+            "count": 52,
+            "share_pct": 2.47
+          },
+          {
+            "sequence": "Content Expansion -> Content Expansion -> Structural Modification",
+            "count": 41,
+            "share_pct": 1.94
+          },
+          {
+            "sequence": "Structural Modification -> Content Expansion -> Content Expansion",
+            "count": 36,
+            "share_pct": 1.71
+          }
+        ]
+      },
+      "named": {
+        "n_windows": 2108,
+        "content_expansion_x3": {
+          "count": 634,
+          "share_pct": 30.08
+        },
+        "alternating_sr_first": {
+          "count": 325,
+          "share_pct": 15.42
+        },
+        "alternating_ce_first": {
+          "count": 382,
+          "share_pct": 18.12
+        },
+        "alternating_combined": {
+          "count": 707,
+          "share_pct": 33.54
+        }
+      }
+    },
+    "mature_commits_gt_5": {
+      "top10": {
+        "n_windows": 413,
+        "top": [
+          {
+            "sequence": "Content Expansion -> Signature Reduction -> Content Expansion",
+            "count": 116,
+            "share_pct": 28.09
+          },
+          {
+            "sequence": "Signature Reduction -> Content Expansion -> Signature Reduction",
+            "count": 96,
+            "share_pct": 23.24
+          },
+          {
+            "sequence": "Content Expansion -> Content Expansion -> Content Expansion",
+            "count": 82,
+            "share_pct": 19.85
+          },
+          {
+            "sequence": "Structural Modification -> Structural Modification -> Structural Modification",
+            "count": 43,
+            "share_pct": 10.41
+          },
+          {
+            "sequence": "Signature Reduction -> Content Expansion -> Content Expansion",
+            "count": 24,
+            "share_pct": 5.81
+          },
+          {
+            "sequence": "Content Expansion -> Content Expansion -> Signature Reduction",
+            "count": 22,
+            "share_pct": 5.33
+          },
+          {
+            "sequence": "Content Expansion -> Signature Reduction -> Signature Reduction",
+            "count": 12,
+            "share_pct": 2.91
+          },
+          {
+            "sequence": "Signature Reduction -> Signature Reduction -> Content Expansion",
+            "count": 10,
+            "share_pct": 2.42
+          },
+          {
+            "sequence": "Signature Reduction -> Signature Reduction -> Signature Reduction",
+            "count": 3,
+            "share_pct": 0.73
+          },
+          {
+            "sequence": "Content Expansion -> Structural Modification -> Content Expansion",
+            "count": 2,
+            "share_pct": 0.48
+          }
+        ]
+      },
+      "named": {
+        "n_windows": 413,
+        "content_expansion_x3": {
+          "count": 82,
+          "share_pct": 19.85
+        },
+        "alternating_sr_first": {
+          "count": 96,
+          "share_pct": 23.24
+        },
+        "alternating_ce_first": {
+          "count": 116,
+          "share_pct": 28.09
+        },
+        "alternating_combined": {
+          "count": 212,
+          "share_pct": 51.33
+        }
+      }
+    },
+    "category_share_by_position": {
+      "boundary_1": {
+        "boundary": 1,
+        "position_1": {
+          "n": 305270,
+          "Content Expansion": {
+            "count": 3435,
+            "share_pct": 1.13
+          },
+          "Signature Reduction": {
+            "count": 3022,
+            "share_pct": 0.99
+          },
+          "Structural Modification": {
+            "count": 59932,
+            "share_pct": 19.63
+          },
+          "Metadata": {
+            "count": 238881,
+            "share_pct": 78.25
+          }
+        },
+        "positions_gt_boundary": {
+          "n": 499206,
+          "Content Expansion": {
+            "count": 3632,
+            "share_pct": 0.73
+          },
+          "Signature Reduction": {
+            "count": 7109,
+            "share_pct": 1.42
+          },
+          "Structural Modification": {
+            "count": 60439,
+            "share_pct": 12.11
+          },
+          "Metadata": {
+            "count": 428026,
+            "share_pct": 85.74
+          }
+        }
+      },
+      "boundary_5": {
+        "boundary": 5,
+        "position_1": {
+          "n": 305270,
+          "Content Expansion": {
+            "count": 3435,
+            "share_pct": 1.13
+          },
+          "Signature Reduction": {
+            "count": 3022,
+            "share_pct": 0.99
+          },
+          "Structural Modification": {
+            "count": 59932,
+            "share_pct": 19.63
+          },
+          "Metadata": {
+            "count": 238881,
+            "share_pct": 78.25
+          }
+        },
+        "positions_gt_boundary": {
+          "n": 307073,
+          "Content Expansion": {
+            "count": 1013,
+            "share_pct": 0.33
+          },
+          "Signature Reduction": {
+            "count": 1139,
+            "share_pct": 0.37
+          },
+          "Structural Modification": {
+            "count": 157,
+            "share_pct": 0.05
+          },
+          "Metadata": {
+            "count": 304764,
+            "share_pct": 99.25
+          }
+        }
+      }
+    }
+  },
+  "wall_time_seconds": 34.8
+}

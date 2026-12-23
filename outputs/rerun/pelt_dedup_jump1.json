@@ -1,0 +1,60 @@
+{
+  "input": "data\\processed\\rules_metrics_deltas_fixed.jsonl",
+  "dedup_index": "default",
+  "records_kept": 804476,
+  "expected_dedup_count": 804476,
+  "count_matches_expected": true,
+  "jump": 1,
+  "pen": 2.0,
+  "n_lineages_with_changepoint": 470,
+  "tau": 2,
+  "bonferroni_k": 4,
+  "alpha_adj": 0.0125,
+  "metrics": {
+    "Abs_Delta_V": {
+      "label": "Halstead Volume (V)",
+      "u_stat": 69423515940.5,
+      "p_raw": 0.0,
+      "p_adj": 0.0,
+      "significant_at_alpha_adj": true,
+      "median_early": 0.0,
+      "median_mature": 0.0,
+      "n_early": 305270,
+      "n_mature": 382840
+    },
+    "Abs_Delta_Ns": {
+      "label": "String Count (Ns)",
+      "u_stat": 58966143173.0,
+      "p_raw": 5.8586363923058175e-195,
+      "p_adj": 2.343454556922327e-194,
+      "significant_at_alpha_adj": true,
+      "median_early": 0.0,
+      "median_mature": 0.0,
+      "n_early": 305270,
+      "n_mature": 382840
+    },
+    "Abs_Delta_M": {
+      "label": "McCabe Complexity (M)",
+      "u_stat": 63293029708.0,
+      "p_raw": 0.0,
+      "p_adj": 0.0,
+      "significant_at_alpha_adj": true,
+      "median_early": 0.0,
+      "median_mature": 0.0,
+      "n_early": 305270,
+      "n_mature": 382840
+    },
+    "Abs_Delta_RDA": {
+      "label": "Atom Density (RDA)",
+      "u_stat": 58490897562.0,
+      "p_raw": 1.8570377933131798e-13,
+      "p_adj": 7.428151173252719e-13,
+      "significant_at_alpha_adj": true,
+      "median_early": 0.0,
+      "median_mature": 0.0,
+      "n_early": 305270,
+      "n_mature": 382840
+    }
+  },
+  "wall_time_seconds": 185.32744002342224
+}

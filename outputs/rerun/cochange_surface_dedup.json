@@ -1,0 +1,82 @@
+{
+  "input": "data\\processed\\rules_metrics_deltas_fixed.jsonl",
+  "records_kept": 804476,
+  "expected_dedup_count": 804476,
+  "count_matches_expected": true,
+  "n_updates": 804476,
+  "single_dimension_count": 769764,
+  "single_dimension_pct": 95.7,
+  "meta_only_count": 666907,
+  "meta_only_pct": 82.9,
+  "n_dims_distribution": {
+    "1": {
+      "count": 769764,
+      "pct": 95.69
+    },
+    "2": {
+      "count": 32951,
+      "pct": 4.1
+    },
+    "3": {
+      "count": 1306,
+      "pct": 0.16
+    },
+    "4": {
+      "count": 455,
+      "pct": 0.06
+    }
+  },
+  "top_10_combinations": [
+    {
+      "dims": "Meta_Only",
+      "count": 666907,
+      "pct": 82.9
+    },
+    {
+      "dims": "AST_Nodes_Changed",
+      "count": 94134,
+      "pct": 11.7
+    },
+    {
+      "dims": "AST_Nodes_Changed + M_Changed",
+      "count": 25546,
+      "pct": 3.18
+    },
+    {
+      "dims": "Ns_Changed",
+      "count": 8057,
+      "pct": 1.0
+    },
+    {
+      "dims": "AST_Nodes_Changed + Ns_Changed",
+      "count": 6523,
+      "pct": 0.81
+    },
+    {
+      "dims": "Ns_Changed + RDA_Changed",
+      "count": 876,
+      "pct": 0.11
+    },
+    {
+      "dims": "AST_Nodes_Changed + M_Changed + Ns_Changed",
+      "count": 701,
+      "pct": 0.09
+    },
+    {
+      "dims": "RDA_Changed",
+      "count": 666,
+      "pct": 0.08
+    },
+    {
+      "dims": "AST_Nodes_Changed + Ns_Changed + RDA_Changed",
+      "count": 586,
+      "pct": 0.07
+    },
+    {
+      "dims": "AST_Nodes_Changed + M_Changed + Ns_Changed + RDA_Changed",
+      "count": 455,
+      "pct": 0.06
+    }
+  ],
+  "wall_time_seconds": 23.06593680381775
+}

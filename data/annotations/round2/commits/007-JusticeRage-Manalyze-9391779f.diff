@@ -1,0 +1,59 @@
+# 007  JusticeRage/Manalyze  commit 9391779fdd59261b9bd03529404ac33b49f8c25e
+# URL: https://github.com/JusticeRage/Manalyze/commit/9391779fdd59261b9bd03529404ac33b49f8c25e
+# Date: 2014-06-27T13:50:23Z
+# Message:
+#   The Section and Resource classes were not used to use across DLL boundaries. This is now fixed.
+#   Various longstanding parsing issues have been resolved:
+#       * (Ignored) VarFileInfo structures could be located before StringFileInfo structures
+#       * Sections ignoring the FileAlignment attribute are now read properly (and reported)
+#       * Various (but not all) corner cases regarding import parsing.
+# Files touched: 20. Rule files: 2 (patches below). Other files: 18 (listed only).
+#   modified: bin/yara_rules/magic.yara (+2 -2)
+#   modified: bin/yara_rules/suspicious_strings.yara (+2 -0)
+# Other files (no patch shown):
+#   modified: CMakeLists.txt (+1 -1)
+#   modified: dump.cpp (+22 -13)
+#   modified: external/yara_rules/update_clamav_signatures.sh (+1 -1)
+#   modified: imports.cpp (+20 -11)
+#   modified: main.cpp (+45 -25)
+#   removed: mandiant_modules.h (+0 -67)
+#   modified: pe.cpp (+17 -8)
+#   modified: pe.h (+3 -4)
+#   modified: plugin_framework/plugin_manager.cpp (+3 -3)
+#   modified: plugin_framework/result.h (+1 -0)
+#   modified: plugins/plugin_authenticode.cpp (+3 -0)
+#   modified: plugins/plugin_imports.cpp (+7 -5)
+#   modified: plugins/plugin_packer_detection.cpp (+5 -5)
+#   added: plugins/plugin_resources.cpp (+93 -0)
+#   modified: resources.cpp (+86 -45)
+#   modified: resources.h (+15 -11)
+#   modified: section.cpp (+8 -5)
+#   modified: section.h (+27 -13)
+
+--- a/bin/yara_rules/magic.yara
++++ b/bin/yara_rules/magic.yara
+@@ -1154,11 +1154,11 @@ rule RedHat_Package_Manager_file__rpm
+     condition:
+         $a at 0
+ }
+-rule Keyboard_driver_file 
++rule Driver_file 
+ {
+     meta:
+         extension = ".sys"
+-        description = "Keyboard driver file"
++        description = "Driver file"
+ 
+     strings:
+         $a = { FF 4B 45 59 42 20 20 20 }
+--- a/bin/yara_rules/suspicious_strings.yara
++++ b/bin/yara_rules/suspicious_strings.yara
+@@ -171,6 +171,8 @@ rule Dropper_Strings
+         $a0 = "CurrentVersion\\Run" nocase wide ascii
+         $a1 = "CurrentControlSet\\Services" nocase wide ascii
+         $a2 = "Programs\\Startup" nocase wide ascii
++        $a3 = "%temp%" nocase wide ascii
++        $a4 = "%allusersprofile%" nocase wide ascii
+     condition:
+         any of them
+ }

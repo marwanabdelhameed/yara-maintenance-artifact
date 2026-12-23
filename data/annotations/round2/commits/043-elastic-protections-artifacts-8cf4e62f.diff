@@ -1,0 +1,222 @@
+# 043  elastic/protections-artifacts  commit 8cf4e62fe83da49cf0dc04873daae04a92711058
+# URL: https://github.com/elastic/protections-artifacts/commit/8cf4e62fe83da49cf0dc04873daae04a92711058
+# Date: 2024-08-22T23:12:38Z
+# Message:
+#   Updating artifacts
+# Files touched: 7
+#   modified: yara/rules/MacOS_Creddump_KeychainAccess.yar (+3 -3)
+#   added: yara/rules/MacOS_Infostealer_MdQueryPassw.yar (+20 -0)
+#   added: yara/rules/MacOS_Infostealer_MdQuerySecret.yar (+20 -0)
+#   added: yara/rules/MacOS_Infostealer_MdQueryTCC.yar (+20 -0)
+#   added: yara/rules/MacOS_Infostealer_MdQueryToken.yar (+20 -0)
+#   modified: yara/rules/Multi_Ransomware_BlackCat.yar (+21 -0)
+#   modified: yara/rules/Multi_Trojan_Mythic.yar (+61 -0)
+
+--- a/yara/rules/MacOS_Creddump_KeychainAccess.yar
++++ b/yara/rules/MacOS_Creddump_KeychainAccess.yar
+@@ -2,9 +2,9 @@ rule MacOS_Creddump_KeychainAccess_535c1511 {
+     meta:
+         author = "Elastic Security"
+         id = "535c1511-5b45-4845-85c1-ec53f9787b96"
+-        fingerprint = "713fd9a4ed51875cb2ce546f146e643fc7fccd2b2e280f0f2707de4eb4b70ee1"
++        fingerprint = "7c103fa75b24cdf322f6c7cf3ec56e8cc2b14666c9d9fb56a4b1a735efaf1b5b"
+         creation_date = "2023-04-11"
+-        last_modified = "2024-01-30"
++        last_modified = "2024-08-19"
+         threat_name = "Macos.Creddump.KeychainAccess"
+         severity = 100
+         arch_context = "x86, arm64"
+@@ -21,6 +21,6 @@ rule MacOS_Creddump_KeychainAccess_535c1511 {
+         $strings7 = "SecKeychainItemCopyAccess" ascii wide nocase
+         $strings8 = "Failed to get password" ascii wide nocase
+     condition:
+-        all of ($strings1, $strings2) or any of ($strings3, $strings4, $strings5) or all of ($strings6, $strings7, $strings8)
++        all of ($strings1, $strings2) or $strings4 or all of ($strings3, $strings5) or all of ($strings6, $strings7, $strings8)
+ }
+ 
+--- a/yara/rules/MacOS_Infostealer_MdQueryPassw.yar
++++ b/yara/rules/MacOS_Infostealer_MdQueryPassw.yar
+@@ -0,0 +1,20 @@
++rule MacOS_Infostealer_MdQueryPassw_6125f987 {
++    meta:
++        author = "Elastic Security"
++        id = "6125f987-b5a4-4999-ab39-ff312a43f6d9"
++        fingerprint = "744e5e82bd90dc75031c2ce8208e9b8d10f062a57666f7e7be9428321f2929cc"
++        creation_date = "2023-04-11"
++        last_modified = "2024-08-19"
++        threat_name = "MacOS.Infostealer.MdQueryPassw"
++        severity = 100
++        arch_context = "x86, arm64"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "macos"
++    strings:
++        $string1 = /kMDItemTextContent\s{1,50}==\s{1,50}\S{1,50}passw/ ascii wide nocase
++        $string2 = /kMDItemDisplayName\s{1,50}==\s{1,50}\S{1,50}passw\S{1,50}/ ascii wide nocase
++    condition:
++        any of ($string1, $string2)
++}
++
+--- a/yara/rules/MacOS_Infostealer_MdQuerySecret.yar
++++ b/yara/rules/MacOS_Infostealer_MdQuerySecret.yar
+@@ -0,0 +1,20 @@
++rule MacOS_Infostealer_MdQuerySecret_5535ab96 {
++    meta:
++        author = "Elastic Security"
++        id = "5535ab96-36aa-42ed-ab85-d8fd7fa6a368"
++        fingerprint = "4fdad65ffdce106e837bbec747e63269f782a9b1ab2cfa9d2db204d252960ab4"
++        creation_date = "2023-04-11"
++        last_modified = "2024-08-19"
++        threat_name = "MacOS.Infostealer.MdQuerySecret"
++        severity = 100
++        arch_context = "x86, arm64"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "macos"
++    strings:
++        $string1 = /kMDItemTextContent\s{1,50}==\s{1,50}\S{1,50}secret/ ascii wide nocase
++        $string2 = /kMDItemDisplayName\s{1,50}==\s{1,50}\S{1,50}secret\S{1,50}/ ascii wide nocase
++    condition:
++        any of ($string1, $string2)
++}
++
+--- a/yara/rules/MacOS_Infostealer_MdQueryTCC.yar
++++ b/yara/rules/MacOS_Infostealer_MdQueryTCC.yar
+@@ -0,0 +1,20 @@
++rule MacOS_Infostealer_MdQueryTCC_142313cb {
++    meta:
++        author = "Elastic Security"
++        id = "142313cb-4726-442d-957c-5078440b8940"
++        fingerprint = "280fa2c49461d0b53425768b9114696104c3ed0241ed157c22e36cdbaa334ac9"
++        creation_date = "2023-04-11"
++        last_modified = "2024-08-19"
++        threat_name = "MacOS.Infostealer.MdQueryTCC"
++        reference_sample = "d895075057e491b34b0f8c0392b44e43ade425d19eaaacea6ef8c5c9bd3487d8"
++        severity = 100
++        arch_context = "x86, arm64"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "macos"
++    strings:
++        $string1 = { 6B 4D 44 49 74 65 6D 44 69 73 70 6C 61 79 4E 61 6D 65 20 ( 3D | 3D ) 20 2A 54 43 43 2E 64 62 }
++    condition:
++        any of them
++}
++
+--- a/yara/rules/MacOS_Infostealer_MdQueryToken.yar
++++ b/yara/rules/MacOS_Infostealer_MdQueryToken.yar
+@@ -0,0 +1,20 @@
++rule MacOS_Infostealer_MdQueryToken_1c52d574 {
++    meta:
++        author = "Elastic Security"
++        id = "1c52d574-4fb7-4f14-b100-291e3f296c94"
++        fingerprint = "f603e5383d08050cd84949fb60ce5618c4dfff54bcb3f035290adc1c1cc0e0e1"
++        creation_date = "2023-04-11"
++        last_modified = "2024-08-19"
++        threat_name = "MacOS.Infostealer.MdQueryToken"
++        severity = 100
++        arch_context = "x86, arm64"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "macos"
++    strings:
++        $string1 = /kMDItemTextContent\s{1,50}==\s{1,50}\S{1,50}token/ ascii wide nocase
++        $string2 = /kMDItemDisplayName\s{1,50}==\s{1,50}\S{1,50}token\S{1,50}/ ascii wide nocase
++    condition:
++        any of ($string1, $string2)
++}
++
+--- a/yara/rules/Multi_Ransomware_BlackCat.yar
++++ b/yara/rules/Multi_Ransomware_BlackCat.yar
+@@ -112,3 +112,24 @@ rule Multi_Ransomware_BlackCat_e066d802 {
+         2 of them
+ }
+ 
++rule Multi_Ransomware_BlackCat_0ffb0a37 {
++    meta:
++        author = "Elastic Security"
++        id = "0ffb0a37-e4c3-45be-bd4d-7033e88635aa"
++        fingerprint = "319b956ddd57bea22cbee7e521649969c5b1f42ee4af49ad6f25847fb8ee9559"
++        creation_date = "2023-07-29"
++        last_modified = "2024-06-12"
++        threat_name = "Multi.Ransomware.BlackCat"
++        reference_sample = "57136b118a0d6d3c71e522ea53e3305dae58b51f06c29cd01c0c28fa0fa34287"
++        severity = 100
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "multi"
++    strings:
++        $a1 = { C8 C8 00 00 00 89 20 00 00 45 01 00 00 32 22 08 0A 20 64 85 }
++        $a2 = { 67 69 74 68 75 62 2E 63 6F 6D 2D 31 65 63 63 36 32 39 39 64 62 39 65 63 38 32 33 2F 73 69 6D 70 6C 65 6C 6F 67 2D }
++    condition:
++        all of them
++}
++
+--- a/yara/rules/Multi_Trojan_Mythic.yar
++++ b/yara/rules/Multi_Trojan_Mythic.yar
+@@ -27,3 +27,64 @@ rule Multi_Trojan_Mythic_4beb7e17 {
+         7 of them
+ }
+ 
++rule Multi_Trojan_Mythic_e0ea7ef9 {
++    meta:
++        author = "Elastic Security"
++        id = "e0ea7ef9-452c-404c-95ba-4057ec40ef4b"
++        fingerprint = "57afe989db139314a7505a2ccc01367cdd13132318dc19b57d4b79f65bfe982c"
++        creation_date = "2024-05-23"
++        last_modified = "2024-06-12"
++        threat_name = "Multi.Trojan.Mythic"
++        reference_sample = "e091d63c8e8b0a32a3d25cffdf02419fdbec714f31e4061bafd80b1971831c5f"
++        severity = 100
++        arch_context = "x86, arm64"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "multi"
++    strings:
++        $profile1 = "src/profiles/mod.rs"
++        $profile2 = "src/profiles/http.rs"
++        $rs_ssh1 = "src/ssh/spawn.rs"
++        $rs_ssh2 = "src/ssh/agent.rs"
++        $rs_ssh3 = "src/ssh/cat.rs"
++        $rs_ssh4 = "src/ssh/upload.rs"
++        $rs_ssh5 = "src/ssh/exec.rs"
++        $rs_ssh6 = "src/ssh/download.rs"
++        $rs_ssh7 = "src/ssh/rm.rs"
++        $rs_ssh8 = "src/ssh/ls.rs"
++        $rs_misc1 = "src/utils/linux.rs"
++        $rs_misc2 = "src/portscan.rs"
++        $rs_misc3 = "src/payloadvars.rs"
++        $rs_misc4 = "src/getprivs.rs"
++    condition:
++        all of ($profile*) and 8 of ($rs*)
++}
++
++rule Multi_Trojan_Mythic_528324b4 {
++    meta:
++        author = "Elastic Security"
++        id = "528324b4-822d-4e48-b4ab-f5b234348773"
++        fingerprint = "5188aa792c02acf7a6346f395389390ae187cb08083bfca27283a4f4dd4d7206"
++        creation_date = "2024-05-23"
++        last_modified = "2024-06-12"
++        threat_name = "Multi.Trojan.Mythic"
++        reference_sample = "2cd883eab722a5eacbca7fa82e0eebb5f6c30cffa955abcb1ab8cf169af97202"
++        severity = 100
++        arch_context = "x86, arm64"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "multi"
++    strings:
++        $import1 = "Autofac"
++        $import2 = "Obfuscar"
++        $import3 = "Agent.Profiles.Http"
++        $import4 = "Agent.Managers.Linux"
++        $import5 = "Agent.Managers.Reflection"
++        $athena1 = "Athena.Commands.dll"
++        $athena2 = "Athena.Handler.Linux.dll"
++        $athena3 = "Athena.dll"
++        $athena4 = "Athena.Profiles.HTTP.dll"
++    condition:
++        (2 of ($import*)) or (2 of ($athena*))
++}
++

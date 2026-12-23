@@ -1,0 +1,113 @@
+{
+  "by_repo_top10": [
+    {
+      "repo": "chainguard-dev/malcontent",
+      "plyara_success_distinct_revisions": 374636,
+      "yaramod_success_distinct_revisions": 329217,
+      "yaramod_failures": 45419,
+      "yaramod_failure_rate": 0.12123501211842962
+    },
+    {
+      "repo": "zourick/yrepo",
+      "plyara_success_distinct_revisions": 15672,
+      "yaramod_success_distinct_revisions": 389,
+      "yaramod_failures": 15283,
+      "yaramod_failure_rate": 0.9751786625829505
+    },
+    {
+      "repo": "HydraDragonAntivirus/HydraDragonPlatform",
+      "plyara_success_distinct_revisions": 92054,
+      "yaramod_success_distinct_revisions": 85501,
+      "yaramod_failures": 6553,
+      "yaramod_failure_rate": 0.07118647750233559
+    },
+    {
+      "repo": "Neo23x0/signature-base",
+      "plyara_success_distinct_revisions": 36000,
+      "yaramod_success_distinct_revisions": 31449,
+      "yaramod_failures": 4551,
+      "yaramod_failure_rate": 0.12641666666666668
+    },
+    {
+      "repo": "JusticeRage/Manalyze",
+      "plyara_success_distinct_revisions": 5344,
+      "yaramod_success_distinct_revisions": 1255,
+      "yaramod_failures": 4089,
+      "yaramod_failure_rate": 0.7651571856287425
+    },
+    {
+      "repo": "ruppde/yara_rules",
+      "plyara_success_distinct_revisions": 3819,
+      "yaramod_success_distinct_revisions": 1389,
+      "yaramod_failures": 2430,
+      "yaramod_failure_rate": 0.6362922230950511
+    },
+    {
+      "repo": "tjnel/certgraveyard_yara",
+      "plyara_success_distinct_revisions": 2040,
+      "yaramod_success_distinct_revisions": 0,
+      "yaramod_failures": 2040,
+      "yaramod_failure_rate": 1.0
+    },
+    {
+      "repo": "SupportIntelligence/Icewater",
+      "plyara_success_distinct_revisions": 1467,
+      "yaramod_success_distinct_revisions": 17,
+      "yaramod_failures": 1450,
+      "yaramod_failure_rate": 0.9884117246080436
+    },
+    {
+      "repo": "reversinglabs/reversinglabs-yara-rules",
+      "plyara_success_distinct_revisions": 875,
+      "yaramod_success_distinct_revisions": 238,
+      "yaramod_failures": 637,
+      "yaramod_failure_rate": 0.728
+    },
+    {
+      "repo": "lprat/static_file_analysis",
+      "plyara_success_distinct_revisions": 607,
+      "yaramod_success_distinct_revisions": 5,
+      "yaramod_failures": 602,
+      "yaramod_failure_rate": 0.9917627677100495
+    }
+  ],
+  "by_repo_total_repositories": 138,
+  "by_repo_top10_failure_share_of_all_failures": 0.9801385463256901,
+  "bulk_producer_split": {
+    "per_repo": {
+      "roadwy/DefenderYara": {
+        "plyara_success_distinct_revisions": 146801,
+        "yaramod_success_distinct_revisions": 146796,
+        "yaramod_failures": 5,
+        "yaramod_failure_rate": 3.405971348969013e-05
+      },
+      "HydraDragonAntivirus/HydraDragonPlatform": {
+        "plyara_success_distinct_revisions": 92054,
+        "yaramod_success_distinct_revisions": 85501,
+        "yaramod_failures": 6553,
+        "yaramod_failure_rate": 0.07118647750233559
+      }
+    },
+    "bulk_producers_combined": {
+      "repositories": 2,
+      "plyara_success_distinct_revisions": 238855,
+      "yaramod_success_distinct_revisions": 232297,
+      "yaramod_failures": 6558,
+      "yaramod_failure_rate": 0.02745598794247556
+    },
+    "all_other_repositories": {
+      "repositories": 136,
+      "plyara_success_distinct_revisions": 650358,
+      "yaramod_success_distinct_revisions": 572179,
+      "yaramod_failures": 78179,
+      "yaramod_failure_rate": 0.12020917709938218
+    }
+  },
+  "active_source_population": {
+    "active_repositories": 125,
+    "plyara_success_distinct_revisions": 887123,
+    "yaramod_success_distinct_revisions": 804476,
+    "yaramod_failures": 82647,
+    "yaramod_failure_rate": 0.09316295485518919
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "description": "Inductive maintenance-intent taxonomy used in RQ4 (Section III-F).",
+  "categories": [
+    {
+      "id": "false_positive_mitigation",
+      "label": "False Positive Mitigation",
+      "description": "Adjustments to reduce noise or whitelist benign matches."
+    },
+    {
+      "id": "threat_adaptation",
+      "label": "Threat Adaptation",
+      "description": "Updates covering new malware variants or expanded detection."
+    },
+    {
+      "id": "performance_optimization",
+      "label": "Performance Optimization",
+      "description": "Logic or atom refactoring intended to reduce scanning overhead."
+    },
+    {
+      "id": "policy_metadata_update",
+      "label": "Policy and Metadata Update",
+      "description": "Tags, author, licensing, or provenance without detection-logic change."
+    },
+    {
+      "id": "structural_refactoring",
+      "label": "Structural Refactoring",
+      "description": "Cleanup or boolean reorganization without changing detection semantics."
+    }
+  ],
+  "refactoring_subtypes": [
+    "Identifier normalization and renaming",
+    "String pool reordering",
+    "Condition modernization",
+    "Quantifier-to-arithmetic rewriting"
+  ],
+  "annotation_protocol": {
+    "pilot_sample_size": 300,
+    "inter_annotator_kappa": 0.82,
+    "resolution": "consensus after discussion"
+  }
+}

@@ -1,0 +1,19 @@
+# 031  bartblaze/Yara-rules  commit 33a443e14468862cc0d3d0cee4d15d66269fd298
+# URL: https://github.com/bartblaze/Yara-rules/commit/33a443e14468862cc0d3d0cee4d15d66269fd298
+# Date: 2025-12-15T16:48:57Z
+# Message:
+#   Update description for RoyalRoad RTF rule
+# Files touched: 1
+#   modified: rules/APT/RoyalRoad_RTF.yar (+1 -1)
+
+--- a/rules/APT/RoyalRoad_RTF.yar
++++ b/rules/APT/RoyalRoad_RTF.yar
+@@ -11,7 +11,7 @@ rule RoyalRoad_RTF
+         sharing = "TLP:CLEAR"
+         source = "BARTBLAZE"
+         author = "@bartblaze"
+-        description = "Identifies RoyalRoad RTF, used by multiple China-based APT groups."
++        description = "Identifies RoyalRoad RTF, used by multiple China-nexus APT groups."
+         category = "MALWARE"
+         malware = "ROYALROAD"        
+         malware_type = "EXPLOITKIT"

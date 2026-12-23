@@ -1,0 +1,51 @@
+{
+  "input": "data\\processed\\rules_metrics_deltas_fixed.jsonl",
+  "records_kept": 804476,
+  "expected_dedup_count": 804476,
+  "count_matches_expected": true,
+  "row_totals": {
+    "Meta": 772323,
+    "Ns": 17198,
+    "M": 26721,
+    "AST": 127970,
+    "RDA": 2608
+  },
+  "matrix": {
+    "AST": {
+      "AST": 1.0,
+      "M": 0.208807,
+      "Meta": 0.776745,
+      "Ns": 0.064585,
+      "RDA": 0.00833
+    },
+    "M": {
+      "AST": 1.0,
+      "M": 1.0,
+      "Meta": 0.972119,
+      "Ns": 0.043262,
+      "RDA": 0.017739
+    },
+    "Meta": {
+      "AST": 0.128703,
+      "M": 0.033634,
+      "Meta": 1.0,
+      "Ns": 0.01771,
+      "RDA": 0.001354
+    },
+    "Ns": {
+      "AST": 0.480579,
+      "M": 0.067217,
+      "Meta": 0.795325,
+      "Ns": 1.0,
+      "RDA": 0.111466
+    },
+    "RDA": {
+      "AST": 0.408742,
+      "M": 0.181748,
+      "Meta": 0.401074,
+      "Ns": 0.735046,
+      "RDA": 1.0
+    }
+  },
+  "wall_time_seconds": 26.01850128173828
+}

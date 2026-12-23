@@ -1,0 +1,19 @@
+# 024  advanced-threat-research/Yara-Rules  commit 09be8dc413f57192a5ff6135222753a3d3227f83
+# URL: https://github.com/advanced-threat-research/Yara-Rules/commit/09be8dc413f57192a5ff6135222753a3d3227f83
+# Date: 2020-10-12T08:51:40Z
+# Message:
+#   Update RANSOM_wannaren.yar
+# Files touched: 1
+#   modified: ransomware/RANSOM_wannaren.yar (+1 -1)
+
+--- a/ransomware/RANSOM_wannaren.yar
++++ b/ransomware/RANSOM_wannaren.yar
+@@ -3,7 +3,7 @@ rule wannaren_ransomware {
+     meta:
+ 
+         description = "Rule to detect WannaRen Ransomware"
+-        author = "Marc Rivero | McAfee ATR Team"
++        author = "McAfee ATR Team"
+         date = "2020-04-25"
+         rule_version = "v1"
+         malware_type = "ransomware"

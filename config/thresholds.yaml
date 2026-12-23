@@ -1,0 +1,21 @@
+# Edit-distance thresholds, calibrated on 300 annotated commits (Cohen's kappa = 0.64). No number in the paper uses them.
+edit_distance:
+  trivial_max: 20
+  moderate_max: 419
+
+# Maintenance burst detection. No number in the paper uses it.
+burst:
+  max_minutes_between_commits: 60
+  min_commits_in_burst: 3
+
+# Shared detection content across rules (Section III-E, RQ3)
+ioc_propagation:
+  min_rules_per_commit: 2
+  max_rules_per_commit: 100
+  levenshtein_similarity: 0.90
+  mass_propagation_coverage: 0.50
+
+# FP-Growth co-change. No number in the paper uses it.
+fpgrowth:
+  min_occurrences: 2
+  max_items_per_commit: 200

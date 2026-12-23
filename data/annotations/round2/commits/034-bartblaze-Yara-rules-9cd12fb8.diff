@@ -1,0 +1,17 @@
+# 034  bartblaze/Yara-rules  commit 9cd12fb82020468c8992564f84410e48fa1a60e1
+# URL: https://github.com/bartblaze/Yara-rules/commit/9cd12fb82020468c8992564f84410e48fa1a60e1
+# Date: 2021-05-25T16:09:38Z
+# Message:
+#   Update Avaddon.yar
+# Files touched: 1
+#   modified: rules/ransomware/Avaddon.yar (+1 -1)
+
+--- a/rules/ransomware/Avaddon.yar
++++ b/rules/ransomware/Avaddon.yar
+@@ -22,5 +22,5 @@ strings:
+         f6 74 ?? 83 7f 14 10 72 ?? 8b 3f }
+ 
+ condition:
+-	3 of ($s*) or $code
++	4 of ($s*) or $code
+ }

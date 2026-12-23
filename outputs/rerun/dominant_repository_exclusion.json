@@ -1,0 +1,2624 @@
+{
+  "regime_excluded_counts": {
+    "E0": 0,
+    "E1": 1,
+    "E2": 4,
+    "E3": 12,
+    "E4": 13,
+    "E5": 126,
+    "E5b": 127
+  },
+  "rq2": {
+    "E0": {
+      "lineages_kept": 15729,
+      "lineages_total": 15729,
+      "repositories_kept": 17,
+      "Abs_Delta_V": {
+        "pooled_paper_statistic": {
+          "r": 0.012122099539590314,
+          "p_raw": 9.34612081090689e-208,
+          "p_bonferroni4": 3.738448324362756e-207,
+          "n_early": 15729,
+          "n_mature": 369989
+        },
+        "T": {
+          "n_lineages": 15729,
+          "n_informative": 487,
+          "n_all_tied": 15242,
+          "T": 0.010145697725846843,
+          "se_cluster": 0.007771929773041542,
+          "t": 1.30542838421407,
+          "p_wild_webb": 0.0685,
+          "p_wild_rademacher": 0.1097,
+          "ci95_cluster_boot": [
+            0.0010901971656565913,
+            0.06923053216819808
+          ],
+          "n_clusters": 17,
+          "effective_clusters": 2.4691419780604345,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": 0.32768312018448664,
+            "ci95_cluster_boot": [
+              0.07362236039236651,
+              0.7630563913311623
+            ],
+            "n_clusters": 10
+          },
+          "repo_equal_weight": {
+            "n_repos": 17,
+            "n_repos_Tg_zero": 7,
+            "n_repos_with_informative_lineage": 10,
+            "mean_Tg": 0.02003315551745535,
+            "median_Tg": 0.0,
+            "wilcoxon_signed_rank_nonzero_Tg": {
+              "statistic": 25.0,
+              "p": 0.82421875
+            }
+          }
+        }
+      },
+      "Abs_Delta_Ns": {
+        "pooled_paper_statistic": {
+          "r": 0.011580223755867314,
+          "p_raw": 5.092393448549472e-44,
+          "p_bonferroni4": 2.036957379419789e-43,
+          "n_early": 15729,
+          "n_mature": 369989
+        },
+        "T": {
+          "n_lineages": 15729,
+          "n_informative": 1559,
+          "n_all_tied": 14170,
+          "T": -0.0019198828833391984,
+          "se_cluster": 0.0035934636606801,
+          "t": -0.5342708496948709,
+          "p_wild_webb": 0.6705,
+          "p_wild_rademacher": 0.6452,
+          "ci95_cluster_boot": [
+            -0.0342138550262156,
+            0.002301937422507984
+          ],
+          "n_clusters": 17,
+          "effective_clusters": 2.4691419780604345,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": -0.019370005049417837,
+            "ci95_cluster_boot": [
+              -0.14968733942674667,
+              0.024451575449001853
+            ],
+            "n_clusters": 13
+          },
+          "repo_equal_weight": {
+            "n_repos": 17,
+            "n_repos_Tg_zero": 4,
+            "n_repos_with_informative_lineage": 13,
+            "mean_Tg": 0.0237651188850252,
+            "median_Tg": 0.0,
+            "wilcoxon_signed_rank_nonzero_Tg": {
+              "statistic": 36.0,
+              "p": 0.541748046875
+            }
+          }
+        }
+      },
+      "Abs_Delta_M": {
+        "pooled_paper_statistic": {
+          "r": 0.011488894638937097,
+          "p_raw": 2.0327008215565425e-205,
+          "p_bonferroni4": 8.13080328622617e-205,
+          "n_early": 15729,
+          "n_mature": 369989
+        },
+        "T": {
+          "n_lineages": 15729,
+          "n_informative": 428,
+          "n_all_tied": 15301,
+          "T": 0.009924856970878828,
+          "se_cluster": 0.007641661532925078,
+          "t": 1.2987825917330034,
+          "p_wild_webb": 0.0655,
+          "p_wild_rademacher": 0.0922,
+          "ci95_cluster_boot": [
+            0.0011456957283859563,
+            0.06822602995555585
+          ],
+          "n_clusters": 17,
+          "effective_clusters": 2.4691419780604345,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": 0.36473849367979694,
+            "ci95_cluster_boot": [
+              0.0945304701452399,
+              0.867910173160173
+            ],
+            "n_clusters": 9
+          },
+          "repo_equal_weight": {
+            "n_repos": 17,
+            "n_repos_Tg_zero": 8,
+            "n_repos_with_informative_lineage": 9,
+            "mean_Tg": 0.026633855546922956,
+            "median_Tg": 0.0,
+            "wilcoxon_signed_rank_nonzero_Tg": {
+              "statistic": 22.0,
+              "p": 0.9765625
+            }
+          }
+        }
+      },
+      "Abs_Delta_RDA": {
+        "pooled_paper_statistic": {
+          "r": 0.00237663503341512,
+          "p_raw": 5.324852673512646e-11,
+          "p_bonferroni4": 2.1299410694050584e-10,
+          "n_early": 15729,
+          "n_mature": 369989
+        },
+        "T": {
+          "n_lineages": 15729,
+          "n_informative": 302,
+          "n_all_tied": 15427,
+          "T": -0.00025416426460571036,
+          "se_cluster": 0.001006445653945755,
+          "t": -0.25253650170703523,
+          "p_wild_webb": 0.8173,
+          "p_wild_rademacher": 0.8173,
+          "ci95_cluster_boot": [
+            -0.009100179275594972,
+            0.0015331269638619047
+          ],
+          "n_clusters": 17,
+          "effective_clusters": 2.4691419780604345,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": -0.013237581847626545,
+            "ci95_cluster_boot": [
+              -0.23378112037300905,
+              0.06119057699553054
+            ],
+            "n_clusters": 9
+          },
+          "repo_equal_weight": {
+            "n_repos": 17,
+            "n_repos_Tg_zero": 8,
+            "n_repos_with_informative_lineage": 9,
+            "mean_Tg": -0.011532638862321106,
+            "median_Tg": 0.0,
+            "wilcoxon_signed_rank_nonzero_Tg": {
+              "statistic": 18.0,
+              "p": 0.65234375
+            }
+          }
+        }
+      }
+    },
+    "E1": {
+      "lineages_kept": 6383,
+      "lineages_total": 15729,
+      "repositories_kept": 16,
+      "Abs_Delta_V": {
+        "pooled_paper_statistic": {
+          "r": 0.023245507210493788,
+          "p_raw": 2.1028227926548745e-104,
+          "p_bonferroni4": 8.411291170619498e-104,
+          "n_early": 6383,
+          "n_mature": 63868
+        },
+        "T": {
+          "n_lineages": 6383,
+          "n_informative": 338,
+          "n_all_tied": 6045,
+          "T": 0.022783704377438024,
+          "se_cluster": 0.015878795095591775,
+          "t": 1.434850959425956,
+          "p_wild_webb": 0.1524,
+          "p_wild_rademacher": 0.2225,
+          "ci95_cluster_boot": [
+            -0.00035806486125427434,
+            0.1472675371136434
+          ],
+          "n_clusters": 16,
+          "effective_clusters": 3.170731781344144,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": true,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": 0.430261494204695,
+            "ci95_cluster_boot": [
+              0.05491468960755124,
+              0.8691368095890708
+            ],
+            "n_clusters": 9
+          },
+          "repo_equal_weight": {
+            "n_repos": 16,
+            "n_repos_Tg_zero": 7,
+            "n_repos_with_informative_lineage": 9,
+            "mean_Tg": 0.02119057966266105,
+            "median_Tg": 0.0,
+            "wilcoxon_signed_rank_nonzero_Tg": {
+              "statistic": 20.0,
+              "p": 0.79296875
+            }
+          }
+        }
+      },
+      "Abs_Delta_Ns": {
+        "pooled_paper_statistic": {
+          "r": -0.001331564109082417,
+          "p_raw": 0.6163265434890668,
+          "p_bonferroni4": 1.0,
+          "n_early": 6383,
+          "n_mature": 63868
+        },
+        "T": {
+          "n_lineages": 6383,
+          "n_informative": 1018,
+          "n_all_tied": 5365,
+          "T": -0.00710883439500207,
+          "se_cluster": 0.008387659333076903,
+          "t": -0.8475349454129877,
+          "p_wild_webb": 0.4582,
+          "p_wild_rademacher": 0.4543,
+          "ci95_cluster_boot": [
+            -0.07347368682858164,
+            0.0030992869680570084
+          ],
+          "n_clusters": 16,
+          "effective_clusters": 3.170731781344144,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": -0.044573369295970826,
+            "ci95_cluster_boot": [
+              -0.17280875535811002,
+              0.021255110504536226
+            ],
+            "n_clusters": 12
+          },
+          "repo_equal_weight": {
+            "n_repos": 16,
+            "n_repos_Tg_zero": 4,
+            "n_repos_with_informative_lineage": 12,
+            "mean_Tg": 0.025148939162605105,
+            "median_Tg": -0.0001984126984126977,
+            "wilcoxon_signed_rank_nonzero_Tg": {
+              "statistic": 30.0,
+              "p": 0.5185546875
+            }
+          }
+        }
+      },
+      "Abs_Delta_M": {
+        "pooled_paper_statistic": {
+          "r": 0.02220235814386906,
+          "p_raw": 5.359626223033241e-113,
+          "p_bonferroni4": 2.1438504892132965e-112,
+          "n_early": 6383,
+          "n_mature": 63868
+        },
+        "T": {
+          "n_lineages": 6383,
+          "n_informative": 281,
+          "n_all_tied": 6102,
+          "T": 0.022247137915108628,
+          "se_cluster": 0.01581661816566732,
+          "t": 1.4065673004232884,
+          "p_wild_webb": 0.1435,
+          "p_wild_rademacher": 0.1895,
+          "ci95_cluster_boot": [
+            -0.0001511547370259846,
+            0.1467039076600577
+          ],
+          "n_clusters": 16,
+          "effective_clusters": 3.170731781344144,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": true,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": 0.5053504673029836,
+            "ci95_cluster_boot": [
+              0.17497619047619564,
+              0.8921289799795653
+            ],
+            "n_clusters": 8
+          },
+          "repo_equal_weight": {
+            "n_repos": 16,
+            "n_repos_Tg_zero": 8,
+            "n_repos_with_informative_lineage": 8,
+            "mean_Tg": 0.028204149121438305,
+            "median_Tg": 0.0,
+            "wilcoxon_signed_rank_nonzero_Tg": {
+              "statistic": 18.0,
+              "p": 1.0
+            }
+          }
+        }
+      },
+      "Abs_Delta_RDA": {
+        "pooled_paper_statistic": {
+          "r": -0.0005286292685698912,
+          "p_raw": 0.6419748793397567,
+          "p_bonferroni4": 1.0,
+          "n_early": 6383,
+          "n_mature": 63868
+        },
+        "T": {
+          "n_lineages": 6383,
+          "n_informative": 204,
+          "n_all_tied": 6179,
+          "T": -0.0011530030433886407,
+          "se_cluster": 0.002552821601910104,
+          "t": -0.45165829156488113,
+          "p_wild_webb": 0.6773,
+          "p_wild_rademacher": 0.6374,
+          "ci95_cluster_boot": [
+            -0.021314841609041495,
+            0.002280558704973349
+          ],
+          "n_clusters": 16,
+          "effective_clusters": 3.170731781344144,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": -0.03607656091151811,
+            "ci95_cluster_boot": [
+              -0.31669733044733017,
+              0.0832407890040365
+            ],
+            "n_clusters": 8
+          },
+          "repo_equal_weight": {
+            "n_repos": 16,
+            "n_repos_Tg_zero": 8,
+            "n_repos_with_informative_lineage": 8,
+            "mean_Tg": -0.012275910793596662,
+            "median_Tg": 0.0,
+            "wilcoxon_signed_rank_nonzero_Tg": {
+              "statistic": 14.0,
+              "p": 0.640625
+            }
+          }
+        }
+      }
+    },
+    "E2": {
+      "lineages_kept": 6332,
+      "lineages_total": 15729,
+      "repositories_kept": 15,
+      "Abs_Delta_V": {
+        "pooled_paper_statistic": {
+          "r": 0.023041033867787553,
+          "p_raw": 2.5243918565035632e-113,
+          "p_bonferroni4": 1.0097567426014253e-112,
+          "n_early": 6332,
+          "n_mature": 63567
+        },
+        "T": {
+          "n_lineages": 6332,
+          "n_informative": 287,
+          "n_all_tied": 6045,
+          "T": 0.023058396398226134,
+          "se_cluster": 0.016070769885250455,
+          "t": 1.4348034700807228,
+          "p_wild_webb": 0.1491,
+          "p_wild_rademacher": 0.1992,
+          "ci95_cluster_boot": [
+            -0.00020386206694542402,
+            0.1451878119602089
+          ],
+          "n_clusters": 15,
+          "effective_clusters": 3.1208978022600733,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": true,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": 0.5087308919636512,
+            "ci95_cluster_boot": [
+              0.10830952380952893,
+              0.8950569037488797
+            ],
+            "n_clusters": 8
+          },
+          "repo_equal_weight": {
+            "n_repos": 15,
+            "n_repos_Tg_zero": 7,
+            "n_repos_with_informative_lineage": 8,
+            "mean_Tg": 0.02335803131648675,
+            "median_Tg": 0.0,
+            "wilcoxon_signed_rank_nonzero_Tg": {
+              "statistic": 16.0,
+              "p": 0.8125
+            }
+          }
+        }
+      },
+      "Abs_Delta_Ns": {
+        "pooled_paper_statistic": {
+          "r": -0.0011658005484257439,
+          "p_raw": 0.6559100143430524,
+          "p_bonferroni4": 1.0,
+          "n_early": 6332,
+          "n_mature": 63567
+        },
+        "T": {
+          "n_lineages": 6332,
+          "n_informative": 973,
+          "n_all_tied": 5359,
+          "T": -0.00631196408874998,
+          "se_cluster": 0.008171873084144087,
+          "t": -0.7724011403208287,
+          "p_wild_webb": 0.5484,
+          "p_wild_rademacher": 0.5577,
+          "ci95_cluster_boot": [
+            -0.06581731351334572,
+            0.0038212847171630016
+          ],
+          "n_clusters": 15,
+          "effective_clusters": 3.1208978022600733,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": -0.04107641994857654,
+            "ci95_cluster_boot": [
+              -0.17813702964763517,
+              0.027711549565908565
+            ],
+            "n_clusters": 11
+          },
+          "repo_equal_weight": {
+            "n_repos": 15,
+            "n_repos_Tg_zero": 4,
+            "n_repos_with_informative_lineage": 11,
+            "mean_Tg": 0.033895251882377915,
+            "median_Tg": 0.0,
+            "wilcoxon_signed_rank_nonzero_Tg": {
+              "statistic": 27.0,
+              "p": 0.6376953125
+            }
+          }
+        }
+      },
+      "Abs_Delta_M": {
+        "pooled_paper_statistic": {
+          "r": 0.02239304143565035,
+          "p_raw": 1.7421584694858692e-113,
+          "p_bonferroni4": 6.968633877943477e-113,
+          "n_early": 6332,
+          "n_mature": 63567
+        },
+        "T": {
+          "n_lineages": 6332,
+          "n_informative": 281,
+          "n_all_tied": 6051,
+          "T": 0.02242632364373632,
+          "se_cluster": 0.015987412614212063,
+          "t": 1.4027487864922161,
+          "p_wild_webb": 0.144,
+          "p_wild_rademacher": 0.1922,
+          "ci95_cluster_boot": [
+            -0.00011881048758461554,
+            0.14474566106590742
+          ],
+          "n_clusters": 15,
+          "effective_clusters": 3.1208978022600733,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": true,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": 0.5053504673029836,
+            "ci95_cluster_boot": [
+              0.17497619047619564,
+              0.8921289799795653
+            ],
+            "n_clusters": 8
+          },
+          "repo_equal_weight": {
+            "n_repos": 15,
+            "n_repos_Tg_zero": 7,
+            "n_repos_with_informative_lineage": 8,
+            "mean_Tg": 0.0300844257295342,
+            "median_Tg": 0.0,
+            "wilcoxon_signed_rank_nonzero_Tg": {
+              "statistic": 18.0,
+              "p": 1.0
+            }
+          }
+        }
+      },
+      "Abs_Delta_RDA": {
+        "pooled_paper_statistic": {
+          "r": -0.000507482810626958,
+          "p_raw": 0.6573943595831637,
+          "p_bonferroni4": 1.0,
+          "n_early": 6332,
+          "n_mature": 63567
+        },
+        "T": {
+          "n_lineages": 6332,
+          "n_informative": 204,
+          "n_all_tied": 6128,
+          "T": -0.001162289707193571,
+          "se_cluster": 0.002576284174272367,
+          "t": -0.45114965142455316,
+          "p_wild_webb": 0.6635,
+          "p_wild_rademacher": 0.6446,
+          "ci95_cluster_boot": [
+            -0.023452214568898004,
+            0.0022536961794586523
+          ],
+          "n_clusters": 15,
+          "effective_clusters": 3.1208978022600733,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": -0.03607656091151811,
+            "ci95_cluster_boot": [
+              -0.31669733044733017,
+              0.0832407890040365
+            ],
+            "n_clusters": 8
+          },
+          "repo_equal_weight": {
+            "n_repos": 15,
+            "n_repos_Tg_zero": 7,
+            "n_repos_with_informative_lineage": 8,
+            "mean_Tg": -0.013094304846503098,
+            "median_Tg": 0.0,
+            "wilcoxon_signed_rank_nonzero_Tg": {
+              "statistic": 14.0,
+              "p": 0.640625
+            }
+          }
+        }
+      }
+    },
+    "E3": {
+      "lineages_kept": 4783,
+      "lineages_total": 15729,
+      "repositories_kept": 10,
+      "Abs_Delta_V": {
+        "pooled_paper_statistic": {
+          "r": 0.02795645477975528,
+          "p_raw": 1.9644723529239577e-101,
+          "p_bonferroni4": 7.857889411695831e-101,
+          "n_early": 4783,
+          "n_mature": 42733
+        },
+        "T": {
+          "n_lineages": 4783,
+          "n_informative": 268,
+          "n_all_tied": 4515,
+          "T": 0.027537081760226942,
+          "se_cluster": 0.021648002387319763,
+          "t": 1.2720380045946726,
+          "p_wild_webb": 0.2868,
+          "p_wild_rademacher": 0.3725,
+          "ci95_cluster_boot": [
+            -0.003783888803541067,
+            0.7231620551302264
+          ],
+          "n_clusters": 10,
+          "effective_clusters": 2.0220083130318662,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": true,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": 0.49145470917599055,
+            "ci95_cluster_boot": [
+              -0.21704961704961706,
+              0.9051690106094252
+            ],
+            "n_clusters": 6
+          },
+          "repo_equal_weight": {
+            "n_repos": 10,
+            "n_repos_Tg_zero": 4,
+            "n_repos_with_informative_lineage": 6,
+            "mean_Tg": 0.022848542738425376,
+            "median_Tg": 0.0,
+            "wilcoxon_signed_rank_nonzero_Tg": {
+              "statistic": 9.0,
+              "p": 0.78125
+            }
+          }
+        }
+      },
+      "Abs_Delta_Ns": {
+        "pooled_paper_statistic": {
+          "r": 0.000818955976536806,
+          "p_raw": 0.7415192988046699,
+          "p_bonferroni4": 1.0,
+          "n_early": 4783,
+          "n_mature": 42733
+        },
+        "T": {
+          "n_lineages": 4783,
+          "n_informative": 546,
+          "n_all_tied": 4237,
+          "T": 0.0027053506236908074,
+          "se_cluster": 0.0021011519896521184,
+          "t": 1.2875558917271492,
+          "p_wild_webb": 0.6233,
+          "p_wild_rademacher": 0.6376,
+          "ci95_cluster_boot": [
+            -0.029571142403884178,
+            0.022734311427920345
+          ],
+          "n_clusters": 10,
+          "effective_clusters": 2.0220083130318662,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": 0.023699069657716263,
+            "ci95_cluster_boot": [
+              -0.3146608946608946,
+              0.30567256208703436
+            ],
+            "n_clusters": 7
+          },
+          "repo_equal_weight": {
+            "n_repos": 10,
+            "n_repos_Tg_zero": 3,
+            "n_repos_with_informative_lineage": 7,
+            "mean_Tg": 0.09075329948927033,
+            "median_Tg": 0.0,
+            "wilcoxon_signed_rank_nonzero_Tg": {
+              "statistic": 12.0,
+              "p": 0.8125
+            }
+          }
+        }
+      },
+      "Abs_Delta_M": {
+        "pooled_paper_statistic": {
+          "r": 0.027156051393983693,
+          "p_raw": 1.2312325266409777e-102,
+          "p_bonferroni4": 4.924930106563911e-102,
+          "n_early": 4783,
+          "n_mature": 42733
+        },
+        "T": {
+          "n_lineages": 4783,
+          "n_informative": 262,
+          "n_all_tied": 4521,
+          "T": 0.02676444083403975,
+          "se_cluster": 0.021571204961993103,
+          "t": 1.2407485294028198,
+          "p_wild_webb": 0.2811,
+          "p_wild_rademacher": 0.3725,
+          "ci95_cluster_boot": [
+            -0.0018541017307379054,
+            0.7221935623318723
+          ],
+          "n_clusters": 10,
+          "effective_clusters": 2.0220083130318662,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": true,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": 0.48860427675271817,
+            "ci95_cluster_boot": [
+              -0.17602397602397601,
+              0.9030964717493214
+            ],
+            "n_clusters": 6
+          },
+          "repo_equal_weight": {
+            "n_repos": 10,
+            "n_repos_Tg_zero": 4,
+            "n_repos_with_informative_lineage": 6,
+            "mean_Tg": 0.03327521472225606,
+            "median_Tg": 0.0,
+            "wilcoxon_signed_rank_nonzero_Tg": {
+              "statistic": 10.0,
+              "p": 1.0
+            }
+          }
+        }
+      },
+      "Abs_Delta_RDA": {
+        "pooled_paper_statistic": {
+          "r": 0.0002638558069552044,
+          "p_raw": 0.8563103130001241,
+          "p_bonferroni4": 1.0,
+          "n_early": 4783,
+          "n_mature": 42733
+        },
+        "T": {
+          "n_lineages": 4783,
+          "n_informative": 143,
+          "n_all_tied": 4640,
+          "T": 0.001315425522757476,
+          "se_cluster": 0.0014406155628844956,
+          "t": 0.9130996198067194,
+          "p_wild_webb": 0.5935,
+          "p_wild_rademacher": 0.6251,
+          "ci95_cluster_boot": [
+            -0.025996171214303733,
+            0.04105972656702581
+          ],
+          "n_clusters": 10,
+          "effective_clusters": 2.0220083130318662,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": 0.04399776416327978,
+            "ci95_cluster_boot": [
+              -0.3504761904761905,
+              0.5216117216117216
+            ],
+            "n_clusters": 5
+          },
+          "repo_equal_weight": {
+            "n_repos": 10,
+            "n_repos_Tg_zero": 5,
+            "n_repos_with_informative_lineage": 5,
+            "mean_Tg": 0.034506927302358735,
+            "median_Tg": 0.0,
+            "wilcoxon_signed_rank_nonzero_Tg": null
+          }
+        }
+      }
+    },
+    "E4": {
+      "lineages_kept": 2936,
+      "lineages_total": 15729,
+      "repositories_kept": 9,
+      "Abs_Delta_V": {
+        "pooled_paper_statistic": {
+          "r": 0.04324891320992008,
+          "p_raw": 4.924307314432726e-72,
+          "p_bonferroni4": 1.9697229257730903e-71,
+          "n_early": 2936,
+          "n_mature": 20339
+        },
+        "T": {
+          "n_lineages": 2936,
+          "n_informative": 268,
+          "n_all_tied": 2668,
+          "T": 0.04486030724086017,
+          "se_cluster": 0.0392461163271981,
+          "t": 1.1430508656412293,
+          "p_wild_webb": 0.2932,
+          "p_wild_rademacher": 0.3753,
+          "ci95_cluster_boot": [
+            -0.12268021833239226,
+            0.7542752311243504
+          ],
+          "n_clusters": 9,
+          "effective_clusters": 1.0907877044539833,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": true,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": 0.49145470917599055,
+            "ci95_cluster_boot": [
+              -0.21704961704961706,
+              0.9051690106094252
+            ],
+            "n_clusters": 6
+          },
+          "repo_equal_weight": {
+            "n_repos": 9,
+            "n_repos_Tg_zero": 3,
+            "n_repos_with_informative_lineage": 6,
+            "mean_Tg": 0.02538726970936152,
+            "median_Tg": 0.0,
+            "wilcoxon_signed_rank_nonzero_Tg": {
+              "statistic": 9.0,
+              "p": 0.78125
+            }
+          }
+        }
+      },
+      "Abs_Delta_Ns": {
+        "pooled_paper_statistic": {
+          "r": -0.011538767348484025,
+          "p_raw": 0.010816490187540957,
+          "p_bonferroni4": 0.043265960750163826,
+          "n_early": 2936,
+          "n_mature": 20339
+        },
+        "T": {
+          "n_lineages": 2936,
+          "n_informative": 546,
+          "n_all_tied": 2390,
+          "T": 0.004407252054875045,
+          "se_cluster": 0.001952200593476615,
+          "t": 2.2575815567324993,
+          "p_wild_webb": 0.5729,
+          "p_wild_rademacher": 0.6416,
+          "ci95_cluster_boot": [
+            -0.04214543230605509,
+            0.22858569460842165
+          ],
+          "n_clusters": 9,
+          "effective_clusters": 1.0907877044539833,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": 0.023699069657716263,
+            "ci95_cluster_boot": [
+              -0.3146608946608946,
+              0.30567256208703436
+            ],
+            "n_clusters": 7
+          },
+          "repo_equal_weight": {
+            "n_repos": 9,
+            "n_repos_Tg_zero": 2,
+            "n_repos_with_informative_lineage": 7,
+            "mean_Tg": 0.10083699943252258,
+            "median_Tg": 0.0,
+            "wilcoxon_signed_rank_nonzero_Tg": {
+              "statistic": 12.0,
+              "p": 0.8125
+            }
+          }
+        }
+      },
+      "Abs_Delta_M": {
+        "pooled_paper_statistic": {
+          "r": 0.042202648754831706,
+          "p_raw": 1.7012005164474128e-73,
+          "p_bonferroni4": 6.804802065789651e-73,
+          "n_early": 2936,
+          "n_mature": 20339
+        },
+        "T": {
+          "n_lineages": 2936,
+          "n_informative": 262,
+          "n_all_tied": 2674,
+          "T": 0.043601607802865164,
+          "se_cluster": 0.03926022431832119,
+          "t": 1.1105796912759365,
+          "p_wild_webb": 0.2891,
+          "p_wild_rademacher": 0.3753,
+          "ci95_cluster_boot": [
+            -0.1018181818181818,
+            0.7527590376254029
+          ],
+          "n_clusters": 9,
+          "effective_clusters": 1.0907877044539833,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": true,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": 0.48860427675271817,
+            "ci95_cluster_boot": [
+              -0.17602397602397601,
+              0.9030964717493214
+            ],
+            "n_clusters": 6
+          },
+          "repo_equal_weight": {
+            "n_repos": 9,
+            "n_repos_Tg_zero": 3,
+            "n_repos_with_informative_lineage": 6,
+            "mean_Tg": 0.036972460802506726,
+            "median_Tg": 0.0,
+            "wilcoxon_signed_rank_nonzero_Tg": {
+              "statistic": 10.0,
+              "p": 1.0
+            }
+          }
+        }
+      },
+      "Abs_Delta_RDA": {
+        "pooled_paper_statistic": {
+          "r": -0.0038169277343040875,
+          "p_raw": 0.15482852179530315,
+          "p_bonferroni4": 0.6193140871812126,
+          "n_early": 2936,
+          "n_mature": 20339
+        },
+        "T": {
+          "n_lineages": 2936,
+          "n_informative": 143,
+          "n_all_tied": 2793,
+          "T": 0.0021429428730752754,
+          "se_cluster": 0.001889022028916023,
+          "t": 1.1344192075435773,
+          "p_wild_webb": 0.5781,
+          "p_wild_rademacher": 0.6262,
+          "ci95_cluster_boot": [
+            -0.03746789513677811,
+            0.27
+          ],
+          "n_clusters": 9,
+          "effective_clusters": 1.0907877044539833,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": 0.04399776416327978,
+            "ci95_cluster_boot": [
+              -0.3504761904761905,
+              0.5216117216117216
+            ],
+            "n_clusters": 5
+          },
+          "repo_equal_weight": {
+            "n_repos": 9,
+            "n_repos_Tg_zero": 4,
+            "n_repos_with_informative_lineage": 5,
+            "mean_Tg": 0.03834103033595415,
+            "median_Tg": 0.0,
+            "wilcoxon_signed_rank_nonzero_Tg": null
+          }
+        }
+      }
+    },
+    "E5": {
+      "lineages_kept": 4774,
+      "lineages_total": 15729,
+      "repositories_kept": 6,
+      "Abs_Delta_V": {
+        "pooled_paper_statistic": {
+          "r": 0.02805923374010555,
+          "p_raw": 1.9983855693801787e-102,
+          "p_bonferroni4": 7.993542277520715e-102,
+          "n_early": 4774,
+          "n_mature": 42682
+        },
+        "T": {
+          "n_lineages": 4774,
+          "n_informative": 266,
+          "n_all_tied": 4508,
+          "T": 0.027672782165723803,
+          "se_cluster": 0.021736595995841507,
+          "t": 1.2730964025378197,
+          "p_wild_webb": 0.2702,
+          "p_wild_rademacher": 0.3696,
+          "ci95_cluster_boot": [
+            -0.0010839443804105254,
+            0.7596429044027296
+          ],
+          "n_clusters": 6,
+          "effective_clusters": 2.0144107980755908,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": true,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": 0.49665361676377995,
+            "ci95_cluster_boot": [
+              -0.14704184704184706,
+              0.9153893849206348
+            ],
+            "n_clusters": 4
+          },
+          "repo_equal_weight": {
+            "n_repos": 6,
+            "n_repos_Tg_zero": 2,
+            "n_repos_with_informative_lineage": 4,
+            "mean_Tg": 0.10474757123070898,
+            "median_Tg": 0.008111761311174517,
+            "wilcoxon_signed_rank_nonzero_Tg": null
+          }
+        }
+      },
+      "Abs_Delta_Ns": {
+        "pooled_paper_statistic": {
+          "r": 0.0006964532102422538,
+          "p_raw": 0.7774557775449118,
+          "p_bonferroni4": 1.0,
+          "n_early": 4774,
+          "n_mature": 42682
+        },
+        "T": {
+          "n_lineages": 4774,
+          "n_informative": 542,
+          "n_all_tied": 4232,
+          "T": 0.0023892665898156257,
+          "se_cluster": 0.002120807971061281,
+          "t": 1.1265831807582298,
+          "p_wild_webb": 0.6875,
+          "p_wild_rademacher": 0.6866,
+          "ci95_cluster_boot": [
+            -0.03279919005725457,
+            0.0057746065200167266
+          ],
+          "n_clusters": 6,
+          "effective_clusters": 2.0144107980755908,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": 0.02104494225051615,
+            "ci95_cluster_boot": [
+              -0.33947772657450076,
+              0.176046176046176
+            ],
+            "n_clusters": 5
+          },
+          "repo_equal_weight": {
+            "n_repos": 6,
+            "n_repos_Tg_zero": 1,
+            "n_repos_with_informative_lineage": 5,
+            "mean_Tg": 0.1549592028524876,
+            "median_Tg": 0.002612096291950528,
+            "wilcoxon_signed_rank_nonzero_Tg": null
+          }
+        }
+      },
+      "Abs_Delta_M": {
+        "pooled_paper_statistic": {
+          "r": 0.027256490831828906,
+          "p_raw": 1.0935199732487841e-103,
+          "p_bonferroni4": 4.3740798929951365e-103,
+          "n_early": 4774,
+          "n_mature": 42682
+        },
+        "T": {
+          "n_lineages": 4774,
+          "n_informative": 260,
+          "n_all_tied": 4514,
+          "T": 0.026898684647928807,
+          "se_cluster": 0.021659812880945185,
+          "t": 1.2418705921320503,
+          "p_wild_webb": 0.2677,
+          "p_wild_rademacher": 0.3696,
+          "ci95_cluster_boot": [
+            -0.0007713774497274091,
+            0.7586239815497455
+          ],
+          "n_clusters": 6,
+          "effective_clusters": 2.0144107980755908,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": true,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": 0.49390123272773895,
+            "ci95_cluster_boot": [
+              -0.0859307359307359,
+              0.9143477182539681
+            ],
+            "n_clusters": 4
+          },
+          "repo_equal_weight": {
+            "n_repos": 6,
+            "n_repos_Tg_zero": 2,
+            "n_repos_with_informative_lineage": 4,
+            "mean_Tg": 0.12212535787042678,
+            "median_Tg": 0.007442090927297696,
+            "wilcoxon_signed_rank_nonzero_Tg": null
+          }
+        }
+      },
+      "Abs_Delta_RDA": {
+        "pooled_paper_statistic": {
+          "r": 0.0003410074645815442,
+          "p_raw": 0.8146292430202654,
+          "p_bonferroni4": 1.0,
+          "n_early": 4774,
+          "n_mature": 42682
+        },
+        "T": {
+          "n_lineages": 4774,
+          "n_informative": 142,
+          "n_all_tied": 4632,
+          "T": 0.001443586149004819,
+          "se_cluster": 0.0014197478693961539,
+          "t": 1.0167905021183825,
+          "p_wild_webb": 0.5616,
+          "p_wild_rademacher": 0.6255,
+          "ci95_cluster_boot": [
+            -0.020108130588479937,
+            0.025866666666666666
+          ],
+          "n_clusters": 6,
+          "effective_clusters": 2.0144107980755908,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval inside +/-boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": 0.0485329596855564,
+            "ci95_cluster_boot": [
+              -0.31476190476190474,
+              0.6150793650793651
+            ],
+            "n_clusters": 4
+          },
+          "repo_equal_weight": {
+            "n_repos": 6,
+            "n_repos_Tg_zero": 2,
+            "n_repos_with_informative_lineage": 4,
+            "mean_Tg": 0.15751154550393123,
+            "median_Tg": 0.001308085285242411,
+            "wilcoxon_signed_rank_nonzero_Tg": null
+          }
+        }
+      }
+    },
+    "E5b": {
+      "lineages_kept": 2927,
+      "lineages_total": 15729,
+      "repositories_kept": 5,
+      "Abs_Delta_V": {
+        "pooled_paper_statistic": {
+          "r": 0.04348572897390657,
+          "p_raw": 8.257482762016137e-73,
+          "p_bonferroni4": 3.302993104806455e-72,
+          "n_early": 2927,
+          "n_mature": 20288
+        },
+        "T": {
+          "n_lineages": 2927,
+          "n_informative": 266,
+          "n_all_tied": 2661,
+          "T": 0.04513490333418703,
+          "se_cluster": 0.03954361168984965,
+          "t": 1.1413955732772025,
+          "p_wild_webb": 0.2711,
+          "p_wild_rademacher": 0.3801,
+          "ci95_cluster_boot": [
+            -0.17089577089577088,
+            0.7791005291005291
+          ],
+          "n_clusters": 5,
+          "effective_clusters": 1.084114267608145,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": true,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": 0.49665361676377995,
+            "ci95_cluster_boot": [
+              -0.14704184704184706,
+              0.9153893849206348
+            ],
+            "n_clusters": 4
+          },
+          "repo_equal_weight": {
+            "n_repos": 5,
+            "n_repos_Tg_zero": 1,
+            "n_repos_with_informative_lineage": 4,
+            "mean_Tg": 0.12569708547685077,
+            "median_Tg": 0.016223522622349034,
+            "wilcoxon_signed_rank_nonzero_Tg": null
+          }
+        }
+      },
+      "Abs_Delta_Ns": {
+        "pooled_paper_statistic": {
+          "r": -0.01155418684304399,
+          "p_raw": 0.010239865042990723,
+          "p_bonferroni4": 0.04095946017196289,
+          "n_early": 2927,
+          "n_mature": 20288
+        },
+        "T": {
+          "n_lineages": 2927,
+          "n_informative": 542,
+          "n_all_tied": 2385,
+          "T": 0.0038969452339527835,
+          "se_cluster": 0.0020199663394237627,
+          "t": 1.9292129566200928,
+          "p_wild_webb": 0.6908,
+          "p_wild_rademacher": 0.6831,
+          "ci95_cluster_boot": [
+            -0.041195931439833876,
+            0.176046176046176
+          ],
+          "n_clusters": 5,
+          "effective_clusters": 1.084114267608145,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": 0.02104494225051615,
+            "ci95_cluster_boot": [
+              -0.33947772657450076,
+              0.176046176046176
+            ],
+            "n_clusters": 5
+          },
+          "repo_equal_weight": {
+            "n_repos": 5,
+            "n_repos_Tg_zero": 0,
+            "n_repos_with_informative_lineage": 5,
+            "mean_Tg": 0.18595104342298513,
+            "median_Tg": 0.005224192583901056,
+            "wilcoxon_signed_rank_nonzero_Tg": null
+          }
+        }
+      },
+      "Abs_Delta_M": {
+        "pooled_paper_statistic": {
+          "r": 0.042434047091206795,
+          "p_raw": 2.558603616546111e-74,
+          "p_bonferroni4": 1.0234414466184444e-73,
+          "n_early": 2927,
+          "n_mature": 20288
+        },
+        "T": {
+          "n_lineages": 2927,
+          "n_informative": 260,
+          "n_all_tied": 2667,
+          "T": 0.04387233362118624,
+          "se_cluster": 0.03955572564324597,
+          "t": 1.109127260535475,
+          "p_wild_webb": 0.2685,
+          "p_wild_rademacher": 0.3801,
+          "ci95_cluster_boot": [
+            -0.12987012987012986,
+            0.7773227513227511
+          ],
+          "n_clusters": 5,
+          "effective_clusters": 1.084114267608145,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": true,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": 0.49390123272773895,
+            "ci95_cluster_boot": [
+              -0.0859307359307359,
+              0.9143477182539681
+            ],
+            "n_clusters": 4
+          },
+          "repo_equal_weight": {
+            "n_repos": 5,
+            "n_repos_Tg_zero": 1,
+            "n_repos_with_informative_lineage": 4,
+            "mean_Tg": 0.14655042944451213,
+            "median_Tg": 0.014884181854595393,
+            "wilcoxon_signed_rank_nonzero_Tg": null
+          }
+        }
+      },
+      "Abs_Delta_RDA": {
+        "pooled_paper_statistic": {
+          "r": -0.0036696544140866205,
+          "p_raw": 0.17111919680505971,
+          "p_bonferroni4": 0.6844767872202389,
+          "n_early": 2927,
+          "n_mature": 20288
+        },
+        "T": {
+          "n_lineages": 2927,
+          "n_informative": 142,
+          "n_all_tied": 2785,
+          "T": 0.00235452008040622,
+          "se_cluster": 0.001851495083203898,
+          "t": 1.2716858401437763,
+          "p_wild_webb": 0.5506,
+          "p_wild_rademacher": 0.6232,
+          "ci95_cluster_boot": [
+            -0.032922335600907036,
+            0.5146520146520147
+          ],
+          "n_clusters": 5,
+          "effective_clusters": 1.084114267608145,
+          "boundary_verdicts": {
+            "vargha_delaney_0.12": {
+              "boundary": 0.12,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "cohen_style_0.10": {
+              "boundary": 0.1,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            },
+            "paper_0.013": {
+              "boundary": 0.013,
+              "abs_estimate_exceeds_boundary": false,
+              "verdict": "interval reaches boundary"
+            }
+          },
+          "T_informative_only": {
+            "T": 0.0485329596855564,
+            "ci95_cluster_boot": [
+              -0.31476190476190474,
+              0.6150793650793651
+            ],
+            "n_clusters": 4
+          },
+          "repo_equal_weight": {
+            "n_repos": 5,
+            "n_repos_Tg_zero": 1,
+            "n_repos_with_informative_lineage": 4,
+            "mean_Tg": 0.18901385460471748,
+            "median_Tg": 0.002616170570484822,
+            "wilcoxon_signed_rank_nonzero_Tg": null
+          }
+        }
+      }
+    }
+  },
+  "rq3": {
+    "E0": {
+      "eligible_commits": 395,
+      "removed_commits": 0,
+      "repositories_kept": 32,
+      "shared": {
+        "n": 145,
+        "share": 0.3670886075949367,
+        "ci95_cluster_boot": [
+          0.19934556296745504,
+          0.5151515151515151
+        ]
+      },
+      "mass_propagation": {
+        "n": 72,
+        "share": 0.18227848101265823,
+        "ci95_cluster_boot": [
+          0.08437405873493978,
+          0.3089717946979456
+        ]
+      }
+    },
+    "E1": {
+      "eligible_commits": 265,
+      "removed_commits": 130,
+      "repositories_kept": 31,
+      "shared": {
+        "n": 100,
+        "share": 0.37735849056603776,
+        "ci95_cluster_boot": [
+          0.1419517161824945,
+          0.5415416666666666
+        ],
+        "share_removed_complement": 0.34615384615384615,
+        "diff_vs_complement": {
+          "diff": 0.031204644412191618,
+          "p_wild_webb": 0.7795,
+          "ci95_pairs_cluster_boot": [
+            -0.2128205128205128,
+            0.19991063628969902
+          ],
+          "interval_contains_0": true
+        },
+        "diff_test_controls": {
+          "n_rep": 200,
+          "null_reject_rate_0.05": 0.0,
+          "planted_diff_0.5_reject_rate_0.05": 0.995,
+          "removed_clusters": 1
+        }
+      },
+      "mass_propagation": {
+        "n": 55,
+        "share": 0.20754716981132076,
+        "ci95_cluster_boot": [
+          0.06305653479566528,
+          0.33968656994047614
+        ],
+        "share_removed_complement": 0.13076923076923078,
+        "diff_vs_complement": {
+          "diff": 0.07677793904208999,
+          "p_wild_webb": 0.4736,
+          "ci95_pairs_cluster_boot": [
+            -0.06954474097331241,
+            0.20723039741444596
+          ],
+          "interval_contains_0": true
+        },
+        "diff_test_controls": {
+          "n_rep": 200,
+          "null_reject_rate_0.05": 0.0,
+          "planted_diff_0.5_reject_rate_0.05": 0.995,
+          "removed_clusters": 1
+        }
+      }
+    },
+    "E2": {
+      "eligible_commits": 262,
+      "removed_commits": 133,
+      "repositories_kept": 29,
+      "shared": {
+        "n": 99,
+        "share": 0.37786259541984735,
+        "ci95_cluster_boot": [
+          0.13771710964036846,
+          0.5446428571428571
+        ],
+        "share_removed_complement": 0.3458646616541353,
+        "diff_vs_complement": {
+          "diff": 0.03199793376571203,
+          "p_wild_webb": 0.7782,
+          "ci95_pairs_cluster_boot": [
+            -0.6866373595701625,
+            0.43758539355978715
+          ],
+          "interval_contains_0": true
+        },
+        "diff_test_controls": {
+          "n_rep": 200,
+          "null_reject_rate_0.05": 0.005,
+          "planted_diff_0.5_reject_rate_0.05": 0.995,
+          "removed_clusters": 3
+        }
+      },
+      "mass_propagation": {
+        "n": 55,
+        "share": 0.2099236641221374,
+        "ci95_cluster_boot": [
+          0.06470420487586671,
+          0.34555761130575113
+        ],
+        "share_removed_complement": 0.12781954887218044,
+        "diff_vs_complement": {
+          "diff": 0.08210411524995695,
+          "p_wild_webb": 0.4451,
+          "ci95_pairs_cluster_boot": [
+            -0.05642132047676442,
+            0.3102347762289067
+          ],
+          "interval_contains_0": true
+        },
+        "diff_test_controls": {
+          "n_rep": 200,
+          "null_reject_rate_0.05": 0.0,
+          "planted_diff_0.5_reject_rate_0.05": 0.995,
+          "removed_clusters": 3
+        }
+      }
+    },
+    "E3": {
+      "eligible_commits": 158,
+      "removed_commits": 237,
+      "repositories_kept": 26,
+      "shared": {
+        "n": 65,
+        "share": 0.41139240506329117,
+        "ci95_cluster_boot": [
+          0.14703403833443512,
+          0.5271889103803997
+        ],
+        "share_removed_complement": 0.33755274261603374,
+        "diff_vs_complement": {
+          "diff": 0.07383966244725743,
+          "p_wild_webb": 0.5998,
+          "ci95_pairs_cluster_boot": [
+            -0.30166043631861783,
+            0.40335668295603144
+          ],
+          "interval_contains_0": true
+        },
+        "diff_test_controls": {
+          "n_rep": 200,
+          "null_reject_rate_0.05": 0.08,
+          "planted_diff_0.5_reject_rate_0.05": 1.0,
+          "removed_clusters": 6
+        }
+      },
+      "mass_propagation": {
+        "n": 48,
+        "share": 0.3037974683544304,
+        "ci95_cluster_boot": [
+          0.07041635779589825,
+          0.4014605323854232
+        ],
+        "share_removed_complement": 0.10126582278481013,
+        "diff_vs_complement": {
+          "diff": 0.20253164556962028,
+          "p_wild_webb": 0.1096,
+          "ci95_pairs_cluster_boot": [
+            -0.026714460238059838,
+            0.3447443591556666
+          ],
+          "interval_contains_0": true
+        },
+        "diff_test_controls": {
+          "n_rep": 200,
+          "null_reject_rate_0.05": 0.065,
+          "planted_diff_0.5_reject_rate_0.05": 1.0,
+          "removed_clusters": 6
+        }
+      }
+    },
+    "E4": {
+      "eligible_commits": 156,
+      "removed_commits": 239,
+      "repositories_kept": 25,
+      "shared": {
+        "n": 65,
+        "share": 0.4166666666666667,
+        "ci95_cluster_boot": [
+          0.15384615384615385,
+          0.5330033840947546
+        ],
+        "share_removed_complement": 0.33472803347280333,
+        "diff_vs_complement": {
+          "diff": 0.08193863319386335,
+          "p_wild_webb": 0.5579,
+          "ci95_pairs_cluster_boot": [
+            -0.28299689272490525,
+            0.41255143109062725
+          ],
+          "interval_contains_0": true
+        },
+        "diff_test_controls": {
+          "n_rep": 200,
+          "null_reject_rate_0.05": 0.09,
+          "planted_diff_0.5_reject_rate_0.05": 1.0,
+          "removed_clusters": 7
+        }
+      },
+      "mass_propagation": {
+        "n": 48,
+        "share": 0.3076923076923077,
+        "ci95_cluster_boot": [
+          0.07547169811320754,
+          0.4074074074074074
+        ],
+        "share_removed_complement": 0.100418410041841,
+        "diff_vs_complement": {
+          "diff": 0.20727389765046672,
+          "p_wild_webb": 0.1037,
+          "ci95_pairs_cluster_boot": [
+            -0.023421367378217227,
+            0.35013751684135375
+          ],
+          "interval_contains_0": true
+        },
+        "diff_test_controls": {
+          "n_rep": 200,
+          "null_reject_rate_0.05": 0.07,
+          "planted_diff_0.5_reject_rate_0.05": 1.0,
+          "removed_clusters": 7
+        }
+      }
+    },
+    "E5": {
+      "eligible_commits": 122,
+      "removed_commits": 273,
+      "repositories_kept": 10,
+      "shared": {
+        "n": 54,
+        "share": 0.4426229508196721,
+        "ci95_cluster_boot": [
+          0.08,
+          0.5696288935931221
+        ],
+        "share_removed_complement": 0.3333333333333333,
+        "diff_vs_complement": {
+          "diff": 0.10928961748633881,
+          "p_wild_webb": 0.4406,
+          "ci95_pairs_cluster_boot": [
+            -0.30858202350608877,
+            0.37860655230137436
+          ],
+          "interval_contains_0": true
+        },
+        "diff_test_controls": {
+          "n_rep": 200,
+          "null_reject_rate_0.05": 0.095,
+          "planted_diff_0.5_reject_rate_0.05": 1.0,
+          "removed_clusters": 22
+        }
+      },
+      "mass_propagation": {
+        "n": 39,
+        "share": 0.319672131147541,
+        "ci95_cluster_boot": [
+          0.0,
+          0.4102631578947367
+        ],
+        "share_removed_complement": 0.12087912087912088,
+        "diff_vs_complement": {
+          "diff": 0.1987930102684201,
+          "p_wild_webb": 0.2601,
+          "ci95_pairs_cluster_boot": [
+            -0.12656510416666664,
+            0.31914500351728103
+          ],
+          "interval_contains_0": true
+        },
+        "diff_test_controls": {
+          "n_rep": 200,
+          "null_reject_rate_0.05": 0.075,
+          "planted_diff_0.5_reject_rate_0.05": 1.0,
+          "removed_clusters": 22
+        }
+      }
+    },
+    "E5b": {
+      "eligible_commits": 120,
+      "removed_commits": 275,
+      "repositories_kept": 9,
+      "shared": {
+        "n": 54,
+        "share": 0.45,
+        "ci95_cluster_boot": [
+          0.08887254901960799,
+          0.5853713469567127
+        ],
+        "share_removed_complement": 0.33090909090909093,
+        "diff_vs_complement": {
+          "diff": 0.11909090909090908,
+          "p_wild_webb": 0.4009,
+          "ci95_pairs_cluster_boot": [
+            -0.30003267973856196,
+            0.39147320125111257
+          ],
+          "interval_contains_0": true
+        },
+        "diff_test_controls": {
+          "n_rep": 200,
+          "null_reject_rate_0.05": 0.085,
+          "planted_diff_0.5_reject_rate_0.05": 1.0,
+          "removed_clusters": 23
+        }
+      },
+      "mass_propagation": {
+        "n": 39,
+        "share": 0.325,
+        "ci95_cluster_boot": [
+          0.0,
+          0.4189298169136877
+        ],
+        "share_removed_complement": 0.12,
+        "diff_vs_complement": {
+          "diff": 0.20500000000000002,
+          "p_wild_webb": 0.2492,
+          "ci95_pairs_cluster_boot": [
+            -0.12400678818353233,
+            0.32918567740268934
+          ],
+          "interval_contains_0": true
+        },
+        "diff_test_controls": {
+          "n_rep": 200,
+          "null_reject_rate_0.05": 0.07,
+          "planted_diff_0.5_reject_rate_0.05": 1.0,
+          "removed_clusters": 23
+        }
+      }
+    }
+  },
+  "rq3_E7": {
+    "top1": {
+      "excluded": [
+        "chainguard-dev/malcontent"
+      ],
+      "commits_in_excluded": 130,
+      "eligible_commits": 265,
+      "removed_commits": 130,
+      "repositories_kept": 31,
+      "shared": {
+        "n": 100,
+        "share": 0.37735849056603776,
+        "ci95_cluster_boot": [
+          0.1419517161824945,
+          0.5415416666666666
+        ],
+        "share_removed_complement": 0.34615384615384615,
+        "diff_vs_complement": {
+          "diff": 0.031204644412191618,
+          "p_wild_webb": 0.7795,
+          "ci95_pairs_cluster_boot": [
+            -0.2128205128205128,
+            0.19991063628969902
+          ],
+          "interval_contains_0": true
+        },
+        "diff_test_controls": {
+          "n_rep": 200,
+          "null_reject_rate_0.05": 0.0,
+          "planted_diff_0.5_reject_rate_0.05": 0.995,
+          "removed_clusters": 1
+        }
+      },
+      "mass_propagation": {
+        "n": 55,
+        "share": 0.20754716981132076,
+        "ci95_cluster_boot": [
+          0.06305653479566528,
+          0.33968656994047614
+        ],
+        "share_removed_complement": 0.13076923076923078,
+        "diff_vs_complement": {
+          "diff": 0.07677793904208999,
+          "p_wild_webb": 0.4736,
+          "ci95_pairs_cluster_boot": [
+            -0.06954474097331241,
+            0.20723039741444596
+          ],
+          "interval_contains_0": true
+        },
+        "diff_test_controls": {
+          "n_rep": 200,
+          "null_reject_rate_0.05": 0.0,
+          "planted_diff_0.5_reject_rate_0.05": 0.995,
+          "removed_clusters": 1
+        }
+      }
+    },
+    "top3": {
+      "excluded": [
+        "Neo23x0/signature-base",
+        "chainguard-dev/malcontent",
+        "ditekshen/detection"
+      ],
+      "commits_in_excluded": 249,
+      "eligible_commits": 146,
+      "removed_commits": 249,
+      "repositories_kept": 29,
+      "shared": {
+        "n": 63,
+        "share": 0.4315068493150685,
+        "ci95_cluster_boot": [
+          0.15216703357182176,
+          0.580003816793893
+        ],
+        "share_removed_complement": 0.3293172690763052,
+        "diff_vs_complement": {
+          "diff": 0.10218958023876329,
+          "p_wild_webb": 0.5294,
+          "ci95_pairs_cluster_boot": [
+            -0.22942082499384095,
+            0.4639577566897039
+          ],
+          "interval_contains_0": true
+        },
+        "diff_test_controls": {
+          "n_rep": 200,
+          "null_reject_rate_0.05": 0.1,
+          "planted_diff_0.5_reject_rate_0.05": 1.0,
+          "removed_clusters": 3
+        }
+      },
+      "mass_propagation": {
+        "n": 26,
+        "share": 0.1780821917808219,
+        "ci95_cluster_boot": [
+          0.0575482289327774,
+          0.3289494906621392
+        ],
+        "share_removed_complement": 0.18473895582329317,
+        "diff_vs_complement": {
+          "diff": -0.006656764042471258,
+          "p_wild_webb": 0.9567,
+          "ci95_pairs_cluster_boot": [
+            -0.2620689655172414,
+            0.21435586883316204
+          ],
+          "interval_contains_0": true
+        },
+        "diff_test_controls": {
+          "n_rep": 200,
+          "null_reject_rate_0.05": 0.075,
+          "planted_diff_0.5_reject_rate_0.05": 1.0,
+          "removed_clusters": 3
+        }
+      }
+    },
+    "top5": {
+      "excluded": [
+        "Neo23x0/signature-base",
+        "chainguard-dev/malcontent",
+        "ditekshen/detection",
+        "mthcht/ThreatHunting-Keywords-yara-rules",
+        "ruppde/yara_rules"
+      ],
+      "commits_in_excluded": 316,
+      "eligible_commits": 79,
+      "removed_commits": 316,
+      "repositories_kept": 27,
+      "shared": {
+        "n": 17,
+        "share": 0.21518987341772153,
+        "ci95_cluster_boot": [
+          0.09301248923341957,
+          0.39241636528028917
+        ],
+        "share_removed_complement": 0.4050632911392405,
+        "diff_vs_complement": {
+          "diff": -0.18987341772151897,
+          "p_wild_webb": 0.1295,
+          "ci95_pairs_cluster_boot": [
+            -0.47901433010182465,
+            0.07615811086051581
+          ],
+          "interval_contains_0": true
+        },
+        "diff_test_controls": {
+          "n_rep": 200,
+          "null_reject_rate_0.05": 0.07,
+          "planted_diff_0.5_reject_rate_0.05": 1.0,
+          "removed_clusters": 5
+        }
+      },
+      "mass_propagation": {
+        "n": 10,
+        "share": 0.12658227848101267,
+        "ci95_cluster_boot": [
+          0.0196078431372549,
+          0.3
+        ],
+        "share_removed_complement": 0.1962025316455696,
+        "diff_vs_complement": {
+          "diff": -0.06962025316455694,
+          "p_wild_webb": 0.5288,
+          "ci95_pairs_cluster_boot": [
+            -0.30539781354388096,
+            0.14148345024741393
+          ],
+          "interval_contains_0": true
+        },
+        "diff_test_controls": {
+          "n_rep": 200,
+          "null_reject_rate_0.05": 0.07,
+          "planted_diff_0.5_reject_rate_0.05": 1.0,
+          "removed_clusters": 5
+        }
+      }
+    }
+  },
+  "E6_per_repo": {
+    "HydraDragonAntivirus/HydraDragonPlatform": {
+      "T_Abs_Delta_V": 0.010145697725846845,
+      "T_Abs_Delta_Ns": -0.0019198828833392083,
+      "T_Abs_Delta_M": 0.009924856970878828,
+      "T_Abs_Delta_RDA": -0.00025416426460571036,
+      "pooled_r_Abs_Delta_V": 0.012122099539590314,
+      "pooled_r_Abs_Delta_Ns": 0.011580223755867314,
+      "pooled_r_Abs_Delta_M": 0.011488894638937097,
+      "pooled_r_Abs_Delta_RDA": 0.00237663503341512,
+      "shared_share": 0.36895674300254455,
+      "mass_share": 0.183206106870229
+    },
+    "JusticeRage/Manalyze": {
+      "T_Abs_Delta_V": 0.010148278507462322,
+      "T_Abs_Delta_Ns": -0.001864197426944933,
+      "T_Abs_Delta_M": 0.00992738157678557,
+      "T_Abs_Delta_RDA": -0.00020123474624164606,
+      "pooled_r_Abs_Delta_V": 0.012125503478748856,
+      "pooled_r_Abs_Delta_Ns": 0.0115622634779049,
+      "pooled_r_Abs_Delta_M": 0.011492105056921442,
+      "pooled_r_Abs_Delta_RDA": 0.0023910272943019617,
+      "shared_share": 0.3711340206185567,
+      "mass_share": 0.18556701030927836
+    },
+    "Neo23x0/signature-base": {
+      "T_Abs_Delta_V": 0.00882428827272961,
+      "T_Abs_Delta_Ns": -0.0034731110557446143,
+      "T_Abs_Delta_M": 0.008846626042213208,
+      "T_Abs_Delta_RDA": -0.0008782177128850684,
+      "pooled_r_Abs_Delta_V": 0.010507977089320164,
+      "pooled_r_Abs_Delta_Ns": 0.00936267464672258,
+      "pooled_r_Abs_Delta_M": 0.01005180783322368,
+      "pooled_r_Abs_Delta_RDA": 0.0013149576237760918,
+      "shared_share": 0.3353846153846154,
+      "mass_share": 0.13538461538461538
+    },
+    "ProIntegritate/Yara-rules": {
+      "T_Abs_Delta_V": 0.010233454592638408,
+      "T_Abs_Delta_Ns": -0.0018760488505610623,
+      "T_Abs_Delta_M": 0.010001958827833411,
+      "T_Abs_Delta_RDA": -0.00044500793119130167,
+      "pooled_r_Abs_Delta_V": 0.012155290722408063,
+      "pooled_r_Abs_Delta_Ns": 0.011556721023551209,
+      "pooled_r_Abs_Delta_M": 0.011519187406138665,
+      "pooled_r_Abs_Delta_RDA": 0.002194597076735638,
+      "shared_share": 0.3769633507853403,
+      "mass_share": 0.18848167539267016
+    },
+    "advanced-threat-research/Yara-Rules": {
+      "T_Abs_Delta_V": 0.010145697725846845,
+      "T_Abs_Delta_Ns": -0.0019198828833392083,
+      "T_Abs_Delta_M": 0.009924856970878828,
+      "T_Abs_Delta_RDA": -0.00025416426460571036,
+      "pooled_r_Abs_Delta_V": 0.012122099539590314,
+      "pooled_r_Abs_Delta_Ns": 0.011580223755867314,
+      "pooled_r_Abs_Delta_M": 0.011488894638937097,
+      "pooled_r_Abs_Delta_RDA": 0.00237663503341512,
+      "shared_share": 0.36895674300254455,
+      "mass_share": 0.183206106870229
+    },
+    "bartblaze/Yara-rules": {
+      "T_Abs_Delta_V": 0.010118563949682191,
+      "T_Abs_Delta_Ns": -0.00194598752237087,
+      "T_Abs_Delta_M": 0.009884963273420467,
+      "T_Abs_Delta_RDA": -0.0002981194142477052,
+      "pooled_r_Abs_Delta_V": 0.012066597065946594,
+      "pooled_r_Abs_Delta_Ns": 0.011530631075826303,
+      "pooled_r_Abs_Delta_M": 0.011433229042253634,
+      "pooled_r_Abs_Delta_RDA": 0.0023191207957067306,
+      "shared_share": 0.3680203045685279,
+      "mass_share": 0.18274111675126903
+    },
+    "cPanelPeter/infection_scanner": {
+      "T_Abs_Delta_V": 0.011495582735185491,
+      "T_Abs_Delta_Ns": -0.002175323287137474,
+      "T_Abs_Delta_M": 0.011245359119359826,
+      "T_Abs_Delta_RDA": -0.00028798081818060906,
+      "pooled_r_Abs_Delta_V": 0.013861401332823986,
+      "pooled_r_Abs_Delta_Ns": 0.013812246187620447,
+      "pooled_r_Abs_Delta_M": 0.013131264360737083,
+      "pooled_r_Abs_Delta_RDA": 0.002822566902949575,
+      "shared_share": 0.36895674300254455,
+      "mass_share": 0.183206106870229
+    },
+    "chainguard-dev/malcontent": {
+      "T_Abs_Delta_V": 0.022783704377438024,
+      "T_Abs_Delta_Ns": -0.007108834395002085,
+      "T_Abs_Delta_M": 0.022247137915108628,
+      "T_Abs_Delta_RDA": -0.0011530030433886402,
+      "pooled_r_Abs_Delta_V": 0.023245507210493788,
+      "pooled_r_Abs_Delta_Ns": -0.001331564109082417,
+      "pooled_r_Abs_Delta_M": 0.02220235814386906,
+      "pooled_r_Abs_Delta_RDA": -0.0005286292685698912,
+      "shared_share": 0.37735849056603776,
+      "mass_share": 0.20754716981132076
+    },
+    "deepfence/yara-rules": {
+      "T_Abs_Delta_V": 0.010145697725846845,
+      "T_Abs_Delta_Ns": -0.0019198828833392083,
+      "T_Abs_Delta_M": 0.009924856970878828,
+      "T_Abs_Delta_RDA": -0.00025416426460571036,
+      "pooled_r_Abs_Delta_V": 0.012122099539590314,
+      "pooled_r_Abs_Delta_Ns": 0.011580223755867314,
+      "pooled_r_Abs_Delta_M": 0.011488894638937097,
+      "pooled_r_Abs_Delta_RDA": 0.00237663503341512,
+      "shared_share": 0.3670886075949367,
+      "mass_share": 0.18227848101265823
+    },
+    "ditekshen/detection": {
+      "T_Abs_Delta_V": 0.010163955352415918,
+      "T_Abs_Delta_Ns": -0.001920464092072852,
+      "T_Abs_Delta_M": 0.00994303032316629,
+      "T_Abs_Delta_RDA": -0.00014507937742902458,
+      "pooled_r_Abs_Delta_V": 0.012132654289637612,
+      "pooled_r_Abs_Delta_Ns": 0.011438274324115039,
+      "pooled_r_Abs_Delta_M": 0.01149912365262562,
+      "pooled_r_Abs_Delta_RDA": 0.00241846020465597,
+      "shared_share": 0.4161849710982659,
+      "mass_share": 0.20520231213872833
+    },
+    "elastic/protections-artifacts": {
+      "T_Abs_Delta_V": 0.010145697725846845,
+      "T_Abs_Delta_Ns": -0.0019198828833392083,
+      "T_Abs_Delta_M": 0.009924856970878828,
+      "T_Abs_Delta_RDA": -0.00025416426460571036,
+      "pooled_r_Abs_Delta_V": 0.012122099539590314,
+      "pooled_r_Abs_Delta_Ns": 0.011580223755867314,
+      "pooled_r_Abs_Delta_M": 0.011488894638937097,
+      "pooled_r_Abs_Delta_RDA": 0.00237663503341512,
+      "shared_share": 0.3670886075949367,
+      "mass_share": 0.18227848101265823
+    },
+    "evild3ad/yara": {
+      "T_Abs_Delta_V": 0.010145697725846845,
+      "T_Abs_Delta_Ns": -0.0019198828833392083,
+      "T_Abs_Delta_M": 0.009924856970878828,
+      "T_Abs_Delta_RDA": -0.00025416426460571036,
+      "pooled_r_Abs_Delta_V": 0.012122099539590314,
+      "pooled_r_Abs_Delta_Ns": 0.011580223755867314,
+      "pooled_r_Abs_Delta_M": 0.011488894638937097,
+      "pooled_r_Abs_Delta_RDA": 0.00237663503341512,
+      "shared_share": 0.366412213740458,
+      "mass_share": 0.1806615776081425
+    },
+    "malpedia/signator-rules": {
+      "T_Abs_Delta_V": 0.01099274502513226,
+      "T_Abs_Delta_Ns": -0.0012210744059062948,
+      "T_Abs_Delta_M": 0.010753466645653586,
+      "T_Abs_Delta_RDA": -0.00027538401308694775,
+      "pooled_r_Abs_Delta_V": 0.013223113892169458,
+      "pooled_r_Abs_Delta_Ns": 0.010778138942315385,
+      "pooled_r_Abs_Delta_M": 0.012528081166247595,
+      "pooled_r_Abs_Delta_RDA": 0.0026661240480501114,
+      "shared_share": 0.3670886075949367,
+      "mass_share": 0.18227848101265823
+    },
+    "mthcht/ThreatHunting-Keywords-yara-rules": {
+      "T_Abs_Delta_V": 0.010300243950806495,
+      "T_Abs_Delta_Ns": 0.0006036271712270471,
+      "T_Abs_Delta_M": 0.010076039198021887,
+      "T_Abs_Delta_RDA": 0.00045850054755796043,
+      "pooled_r_Abs_Delta_V": 0.012326996430771953,
+      "pooled_r_Abs_Delta_Ns": 0.010302691675400766,
+      "pooled_r_Abs_Delta_M": 0.011682093423428297,
+      "pooled_r_Abs_Delta_RDA": 0.00263125189634672,
+      "shared_share": 0.3256484149855908,
+      "mass_share": 0.19020172910662825
+    },
+    "rakovskij-stanislav/pyc_rules": {
+      "T_Abs_Delta_V": 0.009276095735979801,
+      "T_Abs_Delta_Ns": -0.0019310549860623093,
+      "T_Abs_Delta_M": 0.009073585114198516,
+      "T_Abs_Delta_RDA": -0.00025564328673636144,
+      "pooled_r_Abs_Delta_V": 0.011351543197014147,
+      "pooled_r_Abs_Delta_Ns": 0.011523781347788198,
+      "pooled_r_Abs_Delta_M": 0.010716947156716339,
+      "pooled_r_Abs_Delta_RDA": 0.002367412379429279,
+      "shared_share": 0.3670886075949367,
+      "mass_share": 0.18227848101265823
+    },
+    "reversinglabs/reversinglabs-yara-rules": {
+      "T_Abs_Delta_V": 0.010145697725846845,
+      "T_Abs_Delta_Ns": -0.0019198828833392083,
+      "T_Abs_Delta_M": 0.009924856970878828,
+      "T_Abs_Delta_RDA": -0.00025416426460571036,
+      "pooled_r_Abs_Delta_V": 0.012122099539590314,
+      "pooled_r_Abs_Delta_Ns": 0.011580223755867314,
+      "pooled_r_Abs_Delta_M": 0.011488894638937097,
+      "pooled_r_Abs_Delta_RDA": 0.00237663503341512,
+      "shared_share": 0.3670886075949367,
+      "mass_share": 0.18227848101265823
+    },
+    "roadwy/DefenderYara": {
+      "T_Abs_Delta_V": 0.010215528797182419,
+      "T_Abs_Delta_Ns": -0.001581164978869056,
+      "T_Abs_Delta_M": 0.009957142192559835,
+      "T_Abs_Delta_RDA": -0.00025499105230151944,
+      "pooled_r_Abs_Delta_V": 0.011839218488887804,
+      "pooled_r_Abs_Delta_Ns": 0.011208040451477608,
+      "pooled_r_Abs_Delta_M": 0.011530322570782126,
+      "pooled_r_Abs_Delta_RDA": 0.0023889698651748947,
+      "shared_share": 0.36548223350253806,
+      "mass_share": 0.18274111675126903
+    },
+    "ruppde/yara_rules": {
+      "T_Abs_Delta_V": 0.004620106372661945,
+      "T_Abs_Delta_Ns": -0.0016788301040944955,
+      "T_Abs_Delta_M": 0.004416917677169796,
+      "T_Abs_Delta_RDA": 9.595321700225807e-06,
+      "pooled_r_Abs_Delta_V": 0.0065000300421562685,
+      "pooled_r_Abs_Delta_Ns": 0.011450883377550403,
+      "pooled_r_Abs_Delta_M": 0.005914303661522569,
+      "pooled_r_Abs_Delta_RDA": 0.0022558462141963886,
+      "shared_share": 0.3484042553191489,
+      "mass_share": 0.16489361702127658
+    },
+    "shuakabane/stelftools": {
+      "T_Abs_Delta_V": 0.010145697725846845,
+      "T_Abs_Delta_Ns": -0.0019198828833392083,
+      "T_Abs_Delta_M": 0.009924856970878828,
+      "T_Abs_Delta_RDA": -0.00025416426460571036,
+      "pooled_r_Abs_Delta_V": 0.012122099539590314,
+      "pooled_r_Abs_Delta_Ns": 0.011580223755867314,
+      "pooled_r_Abs_Delta_M": 0.011488894638937097,
+      "pooled_r_Abs_Delta_RDA": 0.00237663503341512,
+      "shared_share": 0.3670886075949367,
+      "mass_share": 0.18227848101265823
+    },
+    "thewhiteninja/yarasploit": {
+      "T_Abs_Delta_V": 0.010145697725846845,
+      "T_Abs_Delta_Ns": -0.0019198828833392083,
+      "T_Abs_Delta_M": 0.009924856970878828,
+      "T_Abs_Delta_RDA": -0.00025416426460571036,
+      "pooled_r_Abs_Delta_V": 0.012122099539590314,
+      "pooled_r_Abs_Delta_Ns": 0.011580223755867314,
+      "pooled_r_Abs_Delta_M": 0.011488894638937097,
+      "pooled_r_Abs_Delta_RDA": 0.00237663503341512,
+      "shared_share": 0.3670886075949367,
+      "mass_share": 0.18227848101265823
+    },
+    "tylabs/quicksand": {
+      "T_Abs_Delta_V": 0.010145697725846845,
+      "T_Abs_Delta_Ns": -0.0019198828833392083,
+      "T_Abs_Delta_M": 0.009924856970878828,
+      "T_Abs_Delta_RDA": -0.00025416426460571036,
+      "pooled_r_Abs_Delta_V": 0.012122099539590314,
+      "pooled_r_Abs_Delta_Ns": 0.011580223755867314,
+      "pooled_r_Abs_Delta_M": 0.011488894638937097,
+      "pooled_r_Abs_Delta_RDA": 0.00237663503341512,
+      "shared_share": 0.3670886075949367,
+      "mass_share": 0.18227848101265823
+    },
+    "uvasoftware/yara-language-nsfw": {
+      "T_Abs_Delta_V": 0.010145697725846845,
+      "T_Abs_Delta_Ns": -0.0019198828833392083,
+      "T_Abs_Delta_M": 0.009924856970878828,
+      "T_Abs_Delta_RDA": -0.00025416426460571036,
+      "pooled_r_Abs_Delta_V": 0.012122099539590314,
+      "pooled_r_Abs_Delta_Ns": 0.011580223755867314,
+      "pooled_r_Abs_Delta_M": 0.011488894638937097,
+      "pooled_r_Abs_Delta_RDA": 0.00237663503341512,
+      "shared_share": 0.3657289002557545,
+      "mass_share": 0.18414322250639387
+    },
+    "x64dbg/yarasigs": {
+      "T_Abs_Delta_V": 0.01014634279818445,
+      "T_Abs_Delta_Ns": -0.001983585826045423,
+      "T_Abs_Delta_M": 0.009925488001968024,
+      "T_Abs_Delta_RDA": -0.0002541804245920154,
+      "pooled_r_Abs_Delta_V": 0.012122962958019956,
+      "pooled_r_Abs_Delta_Ns": 0.011528169771395147,
+      "pooled_r_Abs_Delta_M": 0.01148970838066976,
+      "pooled_r_Abs_Delta_RDA": 0.0023768806427613143,
+      "shared_share": 0.37467700258397935,
+      "mass_share": 0.18604651162790697
+    },
+    "zourick/yrepo": {
+      "T_Abs_Delta_V": 0.010145697725846845,
+      "T_Abs_Delta_Ns": -0.0019198828833392083,
+      "T_Abs_Delta_M": 0.009924856970878828,
+      "T_Abs_Delta_RDA": -0.00025416426460571036,
+      "pooled_r_Abs_Delta_V": 0.012122099539590314,
+      "pooled_r_Abs_Delta_Ns": 0.011580223755867314,
+      "pooled_r_Abs_Delta_M": 0.011488894638937097,
+      "pooled_r_Abs_Delta_RDA": 0.00237663503341512,
+      "shared_share": 0.3680203045685279,
+      "mass_share": 0.18274111675126903
+    }
+  },
+  "E6_summary": {
+    "n_repositories": 24,
+    "rq2": {
+      "T_Abs_Delta_V": {
+        "min": 0.004620106372661945,
+        "max": 0.022783704377438024
+      },
+      "T_Abs_Delta_Ns": {
+        "min": -0.007108834395002085,
+        "max": 0.0006036271712270471
+      },
+      "T_Abs_Delta_M": {
+        "min": 0.004416917677169796,
+        "max": 0.022247137915108628
+      },
+      "T_Abs_Delta_RDA": {
+        "min": -0.0011530030433886402,
+        "max": 0.00045850054755796043
+      },
+      "pooled_r_Abs_Delta_V": {
+        "min": 0.0065000300421562685,
+        "max": 0.023245507210493788
+      },
+      "pooled_r_Abs_Delta_Ns": {
+        "min": -0.001331564109082417,
+        "max": 0.013812246187620447
+      },
+      "pooled_r_Abs_Delta_M": {
+        "min": 0.005914303661522569,
+        "max": 0.02220235814386906
+      },
+      "pooled_r_Abs_Delta_RDA": {
+        "min": -0.0005286292685698912,
+        "max": 0.002822566902949575
+      }
+    },
+    "rq3": {
+      "shared_share": {
+        "min": 0.3256484149855908,
+        "max": 0.4161849710982659
+      },
+      "mass_share": {
+        "min": 0.13538461538461538,
+        "max": 0.20754716981132076
+      }
+    }
+  },
+  "commits_per_repo": {
+    "chainguard-dev/malcontent": 130,
+    "Neo23x0/signature-base": 70,
+    "ditekshen/detection": 49,
+    "mthcht/ThreatHunting-Keywords-yara-rules": 48,
+    "ruppde/yara_rules": 19,
+    "ProIntegritate/Yara-rules": 13,
+    "neonprimetime/MalwareYara": 8,
+    "x64dbg/yarasigs": 8,
+    "JusticeRage/Manalyze": 7,
+    "ditekshen/is-wos": 7,
+    "t4d/PhishingKit-Yara-Rules": 5,
+    "uvasoftware/yara-language-nsfw": 4,
+    "imp0rtp3/js-yara-rules": 3,
+    "advanced-threat-research/Yara-Rules": 2,
+    "cPanelPeter/infection_scanner": 2,
+    "chronicle/GCTI": 2,
+    "HydraDragonAntivirus/HydraDragonPlatform": 2,
+    "evild3ad/yara": 2,
+    "ail-project/ail-yara-rules": 1,
+    "apriegob/GrimAgent": 1,
+    "bartblaze/Yara-rules": 1,
+    "h4rdee/a-re-windows": 1,
+    "huan-cdm/yara_scan": 1,
+    "imp0rtp3/yara-rules": 1,
+    "knightsc/XProtect": 1,
+    "linted/PastebinScraper": 1,
+    "SupportIntelligence/Icewater": 1,
+    "pressidium/pressidium-yara-rules": 1,
+    "rednaga/APKiD": 1,
+    "zhang-xr/RuleLLM": 1,
+    "zourick/yrepo": 1,
+    "roadwy/DefenderYara": 1
+  },
+  "controls": {
+    "rq3_395_145_72": true,
+    "rq2_max_abs_pooled_r_below_0.013": true
+  },
+  "dedup_index": "data/processed/rule_revision_index_dedup.jsonl",
+  "dedup_key_count": 804476,
+  "wall_seconds": 5.6235010623931885
+}

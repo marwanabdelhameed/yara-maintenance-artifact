@@ -1,0 +1,1974 @@
+[
+ {
+  "row": 1,
+  "sha": "06819b5c04a1433c21f84f8a9276225200fff307",
+  "message": "Added a Yara rule to detect domain names and URLs inside PE files.\nAdded the RICH IDs for the latest release of Visual Studio.",
+  "rule_file_lines": [
+   "modified: bin/yara_rules/suspicious_strings.yara (+867 -849)"
+  ]
+ },
+ {
+  "row": 2,
+  "sha": "25c2708b517974dd74477f4bc06fd749d76fdada",
+  "message": "Added x64dbg processes to suspicious_strings.yara.",
+  "rule_file_lines": [
+   "modified: bin/yara_rules/suspicious_strings.yara (+5 -1)"
+  ]
+ },
+ {
+  "row": 3,
+  "sha": "2b3dea381634cafead9682359c0e3aa801c4d02c",
+  "message": "Added BITS service CLSID to the strings plugin.\nAdded documentation related to the manape Yara module and a compilation\nerror on Stretch (fixes #17, fixes #18).\nFixed a problem in the ClamAV convertion script related to\ninvert-alternate expressions (fixes #16).",
+  "rule_file_lines": [
+   "modified: bin/yara_rules/suspicious_strings.yara (+69 -44)"
+  ]
+ },
+ {
+  "row": 4,
+  "sha": "63f612a5f7d7bbc4955e7fa6ad9b5bb9314a5c5d",
+  "message": "Some bad git mojo happenned during the last commit, and the changes related to the VERSION_INFO parsing were deleted. They are now restored.\nThe PEiD Yara rule was updated, which was unexpectedly painful.\nThe Yara wrapper now allows users to scan files.\n\nBUGFIX: Empty strings in VERSION_INFO STRINGTABLEs caused parsing errors.",
+  "rule_file_lines": [
+   "added: external/peid/peid.yara (+34616 -0)",
+   "modified: resources/magic.yara (+17 -0)",
+   "modified: resources/peid.yara (+27547 -7162)"
+  ]
+ },
+ {
+  "row": 5,
+  "sha": "7c9cab4cbc59a3a94367f1ae80c0ebae00bd3f7c",
+  "message": "Added further improvements to the import analysis plugin based on\nsuggestions from @henke37 (#9).\nImport research functions are now case insensitive by default (an option\nwas added to control this behavior, test case added as well).\nA list of WMI namespaces was added to the suspicious strings.",
+  "rule_file_lines": [
+   "modified: bin/yara_rules/suspicious_strings.yara (+13 -2)"
+  ]
+ },
+ {
+  "row": 6,
+  "sha": "8efc1e61b6c1ef4b6d3cc0e9fd39a6b1e7c8f542",
+  "message": "Major update to the authenticode plugin.\n* Manalyze checks for known binaries in the Windows security catalog.\n* Homographs used to detect a few famous companies are now detected.\n* Multiple fixes for alerts raised when binaries should be signed.\n* The linux version of the plugin now used the latter heuristic.",
+  "rule_file_lines": [
+   "modified: bin/yara_rules/company_names.yara (+24 -2)"
+  ]
+ },
+ {
+  "row": 7,
+  "sha": "9391779fdd59261b9bd03529404ac33b49f8c25e",
+  "message": "The Section and Resource classes were not used to use across DLL boundaries. This is now fixed.\nVarious longstanding parsing issues have been resolved:\n    * (Ignored) VarFileInfo structures could be located before StringFileInfo structures\n    * Sections ignoring the FileAlignment attribute are now read properly (and reported)\n    * Various (but not all) corner cases regarding import parsing.",
+  "rule_file_lines": [
+   "modified: bin/yara_rules/magic.yara (+2 -2)",
+   "modified: bin/yara_rules/suspicious_strings.yara (+2 -0)"
+  ]
+ },
+ {
+  "row": 8,
+  "sha": "bb0ed0a75ca4a6d8924f07d90f31a482b841acf6",
+  "message": "Continued the developer documentation.\nA CMake option was added to trigger debug builds more easily.\nAuthor names in yara rule files was updated.\nReplaced tabulations in the formatters with blocks of four spaces, in order to be independant of the terminal's settings (other values messed up the layout).\nLoading malformed plugins now causes a little more information to be displayed.",
+  "rule_file_lines": [
+   "modified: bin/yara_rules/company_names.yara (+1 -1)",
+   "modified: bin/yara_rules/findcrypt.yara (+13 -13)",
+   "modified: bin/yara_rules/magic.yara (+92 -92)",
+   "modified: bin/yara_rules/suspicious_strings.yara (+7 -7)"
+  ]
+ },
+ {
+  "row": 9,
+  "sha": "1bea712d70c9948a4fd6ac6512473b8a734a0009",
+  "message": "False Positive Reduction",
+  "rule_file_lines": [
+   "modified: vendor/yara/airbnb_binaryalert.yar (+4 -1)",
+   "modified: yara/gen_rats_malwareconfig.yar (+2 -0)"
+  ]
+ },
+ {
+  "row": 10,
+  "sha": "38fd7b9a02a2a27fa2c58a441a81bc494f7220d8",
+  "message": "Exclude executables in webshell_jsp_generic_base64\n\ntoo many unrelated positives",
+  "rule_file_lines": [
+   "modified: yara/gen_webshells.yar (+1 -0)"
+  ]
+ },
+ {
+  "row": 11,
+  "sha": "4349f58d37c23e931f8b609336beed40ebbe0e42",
+  "message": "Score adjustments",
+  "rule_file_lines": [
+   "modified: yara/generic_anomalies.yar (+1 -1)"
+  ]
+ },
+ {
+  "row": 12,
+  "sha": "59904ad918c23bc7f081077234a05ee2e9d97b86",
+  "message": "refactor: improved NPM rule",
+  "rule_file_lines": [
+   "modified: yara/mal_npm_supply_chain_sep25.yar (+10 -3)"
+  ]
+ },
+ {
+  "row": 13,
+  "sha": "b1a5fb6b18505c7340f3d69da13e894157cf887a",
+  "message": "Nano core Rule\n\nAdjusted Nanocore Rule",
+  "rule_file_lines": [
+   "modified: yara/apt_nanocore_rat.yar (+2 -3)"
+  ]
+ },
+ {
+  "row": 14,
+  "sha": "bf93fe559be09e8583cbb13c2de28176a722c73c",
+  "message": "Improved Exploits CVE-2017-8759",
+  "rule_file_lines": [
+   "modified: yara/exploit_cve_2017_8759.yar (+4 -3)"
+  ]
+ },
+ {
+  "row": 15,
+  "sha": "d26118570b86e7b0f226028bfdc04fe3753fb258",
+  "message": "Reworked condition of DTRACK rule",
+  "rule_file_lines": [
+   "modified: yara/apt_dtrack.yar (+2 -1)"
+  ]
+ },
+ {
+  "row": 16,
+  "sha": "31409aee408510506e34feeadfa5cd210586a6a2",
+  "message": "Update Behaviour.yara",
+  "rule_file_lines": [
+   "modified: Behaviour.yara (+23 -11)"
+  ]
+ },
+ {
+  "row": 17,
+  "sha": "86b8849ccb646b9eed94252fd7bd91a3ecc32a2c",
+  "message": "Update Behaviour.yara",
+  "rule_file_lines": [
+   "modified: Behaviour.yara (+39 -21)"
+  ]
+ },
+ {
+  "row": 18,
+  "sha": "9131d849537c5c22e5acb04b13b3b07f260ab088",
+  "message": "Update Behaviour.yara",
+  "rule_file_lines": [
+   "modified: Behaviour.yara (+110 -43)"
+  ]
+ },
+ {
+  "row": 19,
+  "sha": "a9b39b0d2551ce3193dec1aa57bd014dc4cd2465",
+  "message": "Update Webshell.yara",
+  "rule_file_lines": [
+   "modified: Webshell.yara (+7 -2)"
+  ]
+ },
+ {
+  "row": 20,
+  "sha": "b2c04d5c7c34ca19128aa346b304f0a6893a2524",
+  "message": "Update Webshell.yara",
+  "rule_file_lines": [
+   "modified: Webshell.yara (+11 -7)"
+  ]
+ },
+ {
+  "row": 21,
+  "sha": "c0ec65479845019d7b2b0ac8b3452f059e5b5ba6",
+  "message": "Update Behaviour.yara",
+  "rule_file_lines": [
+   "modified: Behaviour.yara (+23 -2)"
+  ]
+ },
+ {
+  "row": 22,
+  "sha": "d75828ff3d4514398782db3a83d54e98eddd1502",
+  "message": "Update Behaviour.yara",
+  "rule_file_lines": [
+   "modified: Behaviour.yara (+10 -1)"
+  ]
+ },
+ {
+  "row": 23,
+  "sha": "e8ec475dbccd557a33b4b0e01e39a33016aa603c",
+  "message": "Update Webshell.yara",
+  "rule_file_lines": [
+   "modified: Webshell.yara (+58 -5)"
+  ]
+ },
+ {
+  "row": 24,
+  "sha": "09be8dc413f57192a5ff6135222753a3d3227f83",
+  "message": "Update RANSOM_wannaren.yar",
+  "rule_file_lines": [
+   "modified: ransomware/RANSOM_wannaren.yar (+1 -1)"
+  ]
+ },
+ {
+  "row": 25,
+  "sha": "467e10ca36172299fa241402bda48ef89537da12",
+  "message": "Update MALW_redline.yar",
+  "rule_file_lines": [
+   "modified: malware/MALW_redline.yar (+12 -3)"
+  ]
+ },
+ {
+  "row": 26,
+  "sha": "52dd7fff6aa9f3d87362c8303b2e062bb1a744c0",
+  "message": "Update MALW_downloader_darkmegi.yar",
+  "rule_file_lines": [
+   "modified: malware/MALW_downloader_darkmegi.yar (+11 -6)"
+  ]
+ },
+ {
+  "row": 27,
+  "sha": "8d00904191c2c15304155179e2b977a2f820a33f",
+  "message": "Update MALW_MsWordExploit_DOC.yar",
+  "rule_file_lines": [
+   "modified: malware/MALW_MsWordExploit_DOC.yar (+5 -2)"
+  ]
+ },
+ {
+  "row": 28,
+  "sha": "b497811290d5177921048585d65fc875ed872b31",
+  "message": "Update RANSOM_Suncrypt.yar",
+  "rule_file_lines": [
+   "modified: ransomware/RANSOM_Suncrypt.yar (+2 -2)"
+  ]
+ },
+ {
+  "row": 29,
+  "sha": "fc2fd400a940db00c1b2c4f518919ad7cab5d198",
+  "message": "Update Ransom_Maze.yar",
+  "rule_file_lines": [
+   "modified: ransomware/Ransom_Maze.yar (+1 -1)"
+  ]
+ },
+ {
+  "row": 30,
+  "sha": "fc4885ac4790f5a826c1bb7e50ab5c2da6579bff",
+  "message": "Adapted rules to the new format",
+  "rule_file_lines": [
+   "modified: APT/APT_Derusbi.yar (+31 -5)",
+   "modified: APT/APT_KimSuky_dllbckdr.yar (+13 -11)",
+   "modified: APT/APT_MiniASP_pdb.yar (+6 -2)",
+   "modified: APT/APT_Operation_SoftCell.yar (+49 -9)",
+   "modified: APT/APT_acidbox.yar (+8 -3)",
+   "modified: APT/APT_auriga_biscuit.yar (+1 -1)",
+   "modified: APT/APT_babar_pdb.yar (+6 -1)",
+   "modified: APT/APT_blackenergy_pdb.yar (+7 -2)",
+   "modified: APT/APT_decade_of_RATs.yar (+36 -3)",
+   "modified: APT/APT_elise_pdb.yar (+7 -6)",
+   "modified: APT/APT_gdocupload_pdb.yar (+5 -0)",
+   "modified: APT/APT_hangover.yar (+38 -77)",
+   "modified: APT/APT_hikit_rootkit_pdb.yar (+7 -1)",
+   "modified: APT/APT_karkoff_dnspionaje.yar (+6 -1)",
+   "modified: APT/APT_lagulon_pdb.yar (+6 -1)",
+   "modified: APT/APT_manitsme_trojan_pdb.yar (+6 -1)",
+   "modified: APT/APT_milum_wildpressure.yar (+7 -3)",
+   "modified: APT/APT_mirage_pdb.yar (+6 -2)",
+   "modified: APT/APT_operation_aurora.yar (+6 -2)",
+   "modified: APT/APT_operation_skeleton.yar (+5 -0)",
+   "modified: APT/APT_operation_troy.yar (+6 -2)",
+   "modified: APT/APT_turla_pdb.yar (+6 -1)",
+   "modified: APT/APT_winnti.yar (+7 -5)",
+   "modified: APT/enfal_pdb.yar (+6 -6)",
+   "modified: APT/flamer_pdb.yar (+6 -1)",
+   "modified: APT/gauss_pdb.yar (+6 -1)",
+   "modified: APT/ixeshe_bled_pdb.yar (+6 -1)"
+  ]
+ },
+ {
+  "row": 31,
+  "sha": "33a443e14468862cc0d3d0cee4d15d66269fd298",
+  "message": "Update description for RoyalRoad RTF rule",
+  "rule_file_lines": [
+   "modified: rules/APT/RoyalRoad_RTF.yar (+1 -1)"
+  ]
+ },
+ {
+  "row": 32,
+  "sha": "4ed566a13bef1d1c82edea177c8531bc444c8e70",
+  "message": "Update BazarLoader.yar",
+  "rule_file_lines": [
+   "modified: rules/crimeware/BazarLoader.yar (+5 -5)"
+  ]
+ },
+ {
+  "row": 33,
+  "sha": "72337779144eea066e5fc471a67cbefe89c0bd4e",
+  "message": "Fix date",
+  "rule_file_lines": [
+   "modified: rules/APT/RoyalRoad_RTF.yar (+1 -1)"
+  ]
+ },
+ {
+  "row": 34,
+  "sha": "9cd12fb82020468c8992564f84410e48fa1a60e1",
+  "message": "Update Avaddon.yar",
+  "rule_file_lines": [
+   "modified: rules/ransomware/Avaddon.yar (+1 -1)"
+  ]
+ },
+ {
+  "row": 35,
+  "sha": "dfb0488005f930e3668f72deff682e971fb38b15",
+  "message": "whitespace",
+  "rule_file_lines": [
+   "modified: rules/crimeware/PurpleFox.yar (+1 -1)"
+  ]
+ },
+ {
+  "row": 36,
+  "sha": "299c8e0972e408f48f99dc10d3c24a8d94d538d6",
+  "message": "Add and update signatures",
+  "rule_file_lines": [
+   "modified: yara/indicator_knownbad_certs.yar (+50 -0)",
+   "modified: yara/indicator_knownbad_id.yar (+24 -0)",
+   "modified: yara/indicator_suspicious.yar (+36 -1)",
+   "modified: yara/malware.yar (+151 -0)"
+  ]
+ },
+ {
+  "row": 37,
+  "sha": "4ded0ba657f5224e925ba4248dd0a15d0c10671c",
+  "message": "Update and add rules",
+  "rule_file_lines": [
+   "modified: yara/indicator_suspicious.yar (+34 -4)",
+   "modified: yara/malware.yar (+4 -3)"
+  ]
+ },
+ {
+  "row": 38,
+  "sha": "65693852f6fb4645631559c6f7bafe7d7a0953de",
+  "message": "Updates and fixes",
+  "rule_file_lines": [
+   "modified: yara/indicator_knownbad_certs.yar (+52 -0)",
+   "modified: yara/indicator_office.yar (+1 -1)",
+   "modified: yara/indicator_packed.yar (+4 -4)",
+   "modified: yara/indicator_suspicious.yar (+6 -6)"
+  ]
+ },
+ {
+  "row": 39,
+  "sha": "86c88cb39ae690f63c13b12ab27f721114aa9347",
+  "message": "Add XWorm in malware | DontSleep, NSudo, Ligolo, ExtPassword, Ngrok in tools",
+  "rule_file_lines": [
+   "modified: yara/indicator_suspicious.yar (+2 -0)",
+   "modified: yara/indicator_tools.yar (+82 -0)",
+   "modified: yara/malware.yar (+18 -0)"
+  ]
+ },
+ {
+  "row": 40,
+  "sha": "deb33a377ae32118ab2577ad264b6dd03562936f",
+  "message": "Add and update signatures",
+  "rule_file_lines": [
+   "modified: yara/indicator_knownbad_certs.yar (+57 -0)",
+   "modified: yara/indicator_knownbad_id.yar (+12 -1)",
+   "modified: yara/indicator_tools.yar (+17 -0)",
+   "modified: yara/malware.yar (+108 -3)"
+  ]
+ },
+ {
+  "row": 41,
+  "sha": "3bbef930abab9814b2fdb4704be075ab1daf2ea0",
+  "message": "Updating artifacts",
+  "rule_file_lines": [
+   "added: yara/rules/Windows_Exploit_RpcJunction.yar (+22 -0)",
+   "added: yara/rules/Windows_Hacktool_COFFLoader.yar (+44 -0)",
+   "added: yara/rules/Windows_Hacktool_Certify.yar (+28 -0)",
+   "added: yara/rules/Windows_Hacktool_ChromeKatz.yar (+29 -0)",
+   "added: yara/rules/Windows_Hacktool_SharpGPOAbuse.yar (+27 -0)",
+   "added: yara/rules/Windows_Hacktool_SharpSCCM.yar (+32 -0)",
+   "added: yara/rules/Windows_Infostealer_PhemedroneStealer.yar (+31 -0)",
+   "added: yara/rules/Windows_Infostealer_Strela.yar (+24 -0)",
+   "added: yara/rules/Windows_Ransomware_Akira.yar (+25 -0)",
+   "added: yara/rules/Windows_Trojan_Blackwood.yar (+27 -0)",
+   "modified: yara/rules/Windows_Trojan_BruteRatel.yar (+55 -0)",
+   "added: yara/rules/Windows_Trojan_FalseFont.yar (+27 -0)",
+   "modified: yara/rules/Windows_Trojan_Havoc.yar (+31 -0)",
+   "modified: yara/rules/Windows_Trojan_Latrodectus.yar (+10 -5)",
+   "added: yara/rules/Windows_Trojan_MetaStealer.yar (+35 -0)",
+   "modified: yara/rules/Windows_Trojan_RedLineStealer.yar (+22 -0)",
+   "modified: yara/rules/Windows_Trojan_Rhadamanthys.yar (+23 -0)",
+   "modified: yara/rules/Windows_Trojan_SystemBC.yar (+25 -0)",
+   "added: yara/rules/Windows_Trojan_WarmCookie.yar (+32 -0)",
+   "added: yara/rules/Windows_Trojan_WineLoader.yar (+22 -0)"
+  ]
+ },
+ {
+  "row": 42,
+  "sha": "41c06bd871883cc5f889a3c4f649ca3fe9438d3a",
+  "message": "Updating artifacts",
+  "rule_file_lines": [
+   "modified: yara/rules/Linux_Cryptominer_Generic.yar (+40 -0)",
+   "added: yara/rules/Linux_Exploit_IOUring.yar (+22 -0)",
+   "modified: yara/rules/Linux_Generic_Threat.yar (+600 -0)",
+   "added: yara/rules/Linux_Ransomware_Babuk.yar (+21 -0)",
+   "added: yara/rules/Linux_Trojan_DinodasRAT.yar (+25 -0)",
+   "modified: yara/rules/Linux_Trojan_Gafgyt.yar (+8 -8)",
+   "added: yara/rules/Linux_Trojan_Metasploit.yar (+444 -0)",
+   "added: yara/rules/Linux_Trojan_Mettle.yar (+82 -0)",
+   "modified: yara/rules/Linux_Trojan_Mirai.yar (+3 -3)",
+   "added: yara/rules/Linux_Trojan_Snowlight.yar (+21 -0)",
+   "added: yara/rules/Linux_Trojan_Springtail.yar (+25 -0)",
+   "modified: yara/rules/Linux_Trojan_Tsunami.yar (+0 -20)",
+   "modified: yara/rules/Linux_Trojan_XZBackdoor.yar (+3 -3)",
+   "added: yara/rules/Multi_Generic_Threat.yar (+20 -0)",
+   "added: yara/rules/Multi_Trojan_Merlin.yar (+29 -0)",
+   "added: yara/rules/Multi_Trojan_SparkRat.yar (+22 -0)"
+  ]
+ },
+ {
+  "row": 43,
+  "sha": "8cf4e62fe83da49cf0dc04873daae04a92711058",
+  "message": "Updating artifacts",
+  "rule_file_lines": [
+   "modified: yara/rules/MacOS_Creddump_KeychainAccess.yar (+3 -3)",
+   "added: yara/rules/MacOS_Infostealer_MdQueryPassw.yar (+20 -0)",
+   "added: yara/rules/MacOS_Infostealer_MdQuerySecret.yar (+20 -0)",
+   "added: yara/rules/MacOS_Infostealer_MdQueryTCC.yar (+20 -0)",
+   "added: yara/rules/MacOS_Infostealer_MdQueryToken.yar (+20 -0)",
+   "modified: yara/rules/Multi_Ransomware_BlackCat.yar (+21 -0)",
+   "modified: yara/rules/Multi_Trojan_Mythic.yar (+61 -0)"
+  ]
+ },
+ {
+  "row": 44,
+  "sha": "c938310afabb53cb1fe21770b7fe8349999d2dd0",
+  "message": "Updating artifacts",
+  "rule_file_lines": [
+   "modified: yara/rules/Windows_Generic_Threat.yar (+1583 -0)",
+   "added: yara/rules/Windows_Ransomware_Crytox.yar (+20 -0)",
+   "modified: yara/rules/Windows_Ransomware_Cuba.yar (+2 -0)",
+   "modified: yara/rules/Windows_Ransomware_Sodinokibi.yar (+3 -0)",
+   "modified: yara/rules/Windows_Rootkit_R77.yar (+6 -0)",
+   "modified: yara/rules/Windows_Trojan_AgentTesla.yar (+5 -0)",
+   "modified: yara/rules/Windows_Trojan_Behinder.yar (+1 -0)",
+   "modified: yara/rules/Windows_Trojan_Blister.yar (+4 -0)",
+   "modified: yara/rules/Windows_Trojan_BloodAlchemy.yar (+5 -0)",
+   "modified: yara/rules/Windows_Trojan_Bughatch.yar (+2 -0)",
+   "modified: yara/rules/Windows_Trojan_DarkGate.yar (+21 -0)",
+   "modified: yara/rules/Windows_Trojan_Deimos.yar (+2 -0)",
+   "modified: yara/rules/Windows_Trojan_Donutloader.yar (+20 -0)",
+   "modified: yara/rules/Windows_Trojan_DoorMe.yar (+1 -0)",
+   "modified: yara/rules/Windows_Trojan_DownTown.yar (+2 -0)",
+   "modified: yara/rules/Windows_Trojan_EagerBee.yar (+2 -0)",
+   "modified: yara/rules/Windows_Trojan_Emotet.yar (+7 -0)",
+   "modified: yara/rules/Windows_Trojan_Formbook.yar (+3 -0)",
+   "modified: yara/rules/Windows_Trojan_Generic.yar (+30 -0)",
+   "modified: yara/rules/Windows_Trojan_GhostPulse.yar (+3 -0)",
+   "modified: yara/rules/Windows_Trojan_Guloader.yar (+3 -0)",
+   "modified: yara/rules/Windows_Trojan_IcedID.yar (+15 -0)",
+   "modified: yara/rules/Windows_Trojan_Lobshot.yar (+1 -0)",
+   "modified: yara/rules/Windows_Trojan_Netwire.yar (+4 -0)",
+   "modified: yara/rules/Windows_Trojan_P8Loader.yar (+1 -0)",
+   "modified: yara/rules/Windows_Trojan_Parallax.yar (+2 -0)",
+   "modified: yara/rules/Windows_Trojan_Phoreal.yar (+1 -0)",
+   "modified: yara/rules/Windows_Trojan_PikaBot.yar (+26 -0)",
+   "modified: yara/rules/Windows_Trojan_PipeDance.yar (+1 -0)",
+   "modified: yara/rules/Windows_Trojan_PowerSeal.yar (+2 -0)",
+   "modified: yara/rules/Windows_Trojan_Qbot.yar (+7 -1)",
+   "modified: yara/rules/Windows_Trojan_Remcos.yar (+2 -0)",
+   "modified: yara/rules/Windows_Trojan_RudeBird.yar (+1 -0)",
+   "modified: yara/rules/Windows_Trojan_ShadowPad.yar (+2 -0)",
+   "modified: yara/rules/Windows_Trojan_SiestaGraph.yar (+3 -0)",
+   "modified: yara/rules/Windows_Trojan_SomniRecord.yar (+1 -0)",
+   "modified: yara/rules/Windows_Trojan_SpectralViper.yar (+2 -0)",
+   "modified: yara/rules/Windows_Trojan_SuddenIcon.yar (+3 -0)",
+   "modified: yara/rules/Windows_Trojan_WhisperGate.yar (+1 -0)",
+   "added: yara/rules/Windows_Trojan_WikiLoader.yar (+40 -0)",
+   "added: yara/rules/Windows_Virus_Neshta.yar (+21 -0)",
+   "modified: yara/rules/Windows_Wiper_HermeticWiper.yar (+1 -0)"
+  ]
+ },
+ {
+  "row": 45,
+  "sha": "ed91a18f6e6b2c95e1ffca8a5313b3ef3a4447b0",
+  "message": "Updating artifacts",
+  "rule_file_lines": [
+   "added: yara/rules/Multi_Trojan_EmpirGo.yar (+23 -0)",
+   "added: yara/rules/Multi_Trojan_Goffloader.yar (+20 -0)",
+   "modified: yara/rules/Windows_Generic_Threat.yar (+61 -0)",
+   "added: yara/rules/Windows_Hacktool_Nimhawk.yar (+23 -0)",
+   "added: yara/rules/Windows_Ransomware_Vgod.yar (+27 -0)",
+   "added: yara/rules/Windows_Trojan_ACRStealer.yar (+24 -0)",
+   "modified: yara/rules/Windows_Trojan_Cryptbot.yar (+29 -0)",
+   "modified: yara/rules/Windows_Trojan_Gh0st.yar (+32 -0)",
+   "added: yara/rules/Windows_Trojan_KoiLoader.yar (+25 -0)",
+   "added: yara/rules/Windows_Trojan_Latrodectus.yar (+29 -0)",
+   "added: yara/rules/Windows_Trojan_LegionLoader.yar (+20 -0)",
+   "modified: yara/rules/Windows_Trojan_Metasploit.yar (+38 -0)",
+   "modified: yara/rules/Windows_Trojan_WarmCookie.yar (+25 -0)",
+   "added: yara/rules/Windows_Trojan_Winos.yar (+29 -0)"
+  ]
+ },
+ {
+  "row": 46,
+  "sha": "efd00abcfc634000adf2f245f5bebfb9ea7e067a",
+  "message": "Updating artifacts",
+  "rule_file_lines": [
+   "modified: yara/rules/Windows_Cryptominer_Generic.yar (+20 -0)",
+   "added: yara/rules/Windows_Exploit_CVE_2022_38028.yar (+20 -0)",
+   "added: yara/rules/Windows_Exploit_Generic.yar (+88 -0)",
+   "modified: yara/rules/Windows_Generic_Threat.yar (+1048 -0)",
+   "added: yara/rules/Windows_Trojan_DragonBreath.yar (+22 -0)",
+   "modified: yara/rules/Windows_Trojan_DustyWarehouse.yar (+20 -0)",
+   "modified: yara/rules/Windows_Trojan_GhostPulse.yar (+21 -0)",
+   "added: yara/rules/Windows_Trojan_LegionLoader.yar (+20 -0)",
+   "added: yara/rules/Windows_Trojan_Lumma.yar (+21 -0)",
+   "added: yara/rules/Windows_Trojan_MyloBot.yar (+26 -0)",
+   "modified: yara/rules/Windows_Trojan_PlugX.yar (+22 -0)",
+   "modified: yara/rules/Windows_Trojan_Rhadamanthys.yar (+20 -0)",
+   "modified: yara/rules/Windows_Trojan_SolarMarker.yar (+22 -0)",
+   "added: yara/rules/Windows_Trojan_SourShark.yar (+42 -0)",
+   "modified: yara/rules/Windows_Trojan_WarmCookie.yar (+1 -0)"
+  ]
+ },
+ {
+  "row": 47,
+  "sha": "38d942e2d8aae5d350823897445b4af80805494c",
+  "message": "2025-06-22",
+  "rule_file_lines": [
+   "added: elastic/rules/Multi_Cryptominer_Xmrig.yar (+26 -0)",
+   "added: elastic/rules/Multi_Hacktool_Gsocket.yar (+33 -0)",
+   "added: elastic/rules/Multi_Ransomware_Akira.yar (+20 -0)",
+   "added: elastic/rules/Multi_Trojan_EmpirGo.yar (+23 -0)",
+   "added: elastic/rules/Multi_Trojan_FinalDraft.yar (+48 -0)",
+   "added: elastic/rules/Multi_Trojan_Goffloader.yar (+20 -0)",
+   "added: elastic/rules/Multi_Trojan_Gosar.yar (+26 -0)",
+   "added: elastic/rules/Windows_Generic_MalCert.yar (+2321 -0)",
+   "modified: elastic/rules/Windows_Generic_Threat.yar (+261 -20)",
+   "added: elastic/rules/Windows_Hacktool_Nimhawk.yar (+23 -0)",
+   "added: elastic/rules/Windows_Infostealer_EddieStealer.yar (+25 -0)",
+   "added: elastic/rules/Windows_Ransomware_Medusa.yar (+25 -0)",
+   "modified: elastic/rules/Windows_Ransomware_Snake.yar (+0 -21)",
+   "added: elastic/rules/Windows_Ransomware_Vgod.yar (+27 -0)",
+   "added: elastic/rules/Windows_Ransomware_Vhd.yar (+23 -0)",
+   "added: elastic/rules/Windows_Rootkit_AbyssWorker.yar (+24 -0)",
+   "modified: elastic/rules/Windows_Shellcode_Rdi.yar (+21 -0)",
+   "added: elastic/rules/Windows_Trojan_ACRStealer.yar (+24 -0)",
+   "added: elastic/rules/Windows_Trojan_Arechclient2.yar (+21 -0)",
+   "added: elastic/rules/Windows_Trojan_Babble.yar (+21 -0)",
+   "modified: elastic/rules/Windows_Trojan_Cryptbot.yar (+29 -0)",
+   "added: elastic/rules/Windows_Trojan_DTrack.yar (+28 -0)",
+   "added: elastic/rules/Windows_Trojan_DoubleLoader.yar (+28 -0)",
+   "added: elastic/rules/Windows_Trojan_DreamJob.yar (+26 -0)",
+   "added: elastic/rules/Windows_Trojan_FinalDraft.yar (+29 -0)",
+   "modified: elastic/rules/Windows_Trojan_Gh0st.yar (+32 -0)",
+   "added: elastic/rules/Windows_Trojan_GuidLoader.yar (+24 -0)",
+   "added: elastic/rules/Windows_Trojan_KoiLoader.yar (+25 -0)",
+   "modified: elastic/rules/Windows_Trojan_Latrodectus.yar (+6 -4)",
+   "modified: elastic/rules/Windows_Trojan_LegionLoader.yar (+6 -6)",
+   "modified: elastic/rules/Windows_Trojan_Lumma.yar (+20 -0)",
+   "added: elastic/rules/Windows_Trojan_MagicRat.yar (+27 -0)",
+   "added: elastic/rules/Windows_Trojan_Mata.yar (+20 -0)",
+   "modified: elastic/rules/Windows_Trojan_Matanbuchus.yar (+0 -20)",
+   "modified: elastic/rules/Windows_Trojan_MetaStealer.yar (+22 -0)",
+   "modified: elastic/rules/Windows_Trojan_Metasploit.yar (+38 -0)",
+   "added: elastic/rules/Windows_Trojan_NukeSped.yar (+25 -0)",
+   "added: elastic/rules/Windows_Trojan_PathLoader.yar (+23 -0)",
+   "modified: elastic/rules/Windows_Trojan_PlugX.yar (+28 -0)",
+   "modified: elastic/rules/Windows_Trojan_Rhadamanthys.yar (+20 -0)",
+   "added: elastic/rules/Windows_Trojan_SadBridge.yar (+20 -0)",
+   "added: elastic/rules/Windows_Trojan_ShelbyC2.yar (+24 -0)",
+   "added: elastic/rules/Windows_Trojan_ShelbyLoader.yar (+26 -0)",
+   "added: elastic/rules/Windows_Trojan_StumpZarus.yar (+25 -0)",
+   "modified: elastic/rules/Windows_Trojan_SuddenIcon.yar (+21 -0)",
+   "modified: elastic/rules/Windows_Trojan_WarmCookie.yar (+25 -0)",
+   "added: elastic/rules/Windows_Trojan_Winos.yar (+29 -0)",
+   "modified: elastic/rules/Windows_Trojan_Xeno.yar (+26 -0)",
+   "modified: elastic/rules/Windows_VulnDriver_RtCore.yar (+3 -3)",
+   "modified: index.yar (+33 -1)"
+  ]
+ },
+ {
+  "row": 48,
+  "sha": "6d63cfc47e34a993736b3d0ab2873140c3b85e0a",
+  "message": "2025-10-22",
+  "rule_file_lines": [
+   "modified: elastic/rules/Windows_Generic_MalCert.yar (+0 -20)",
+   "added: elastic/rules/Windows_Infostealer_NovaBlight.yar (+22 -0)",
+   "modified: elastic/rules/Windows_Ransomware_Stop.yar (+3 -3)",
+   "modified: elastic/rules/Windows_Trojan_AveMaria.yar (+29 -0)",
+   "added: elastic/rules/Windows_Trojan_CastleLoader.yar (+24 -0)",
+   "modified: elastic/rules/Windows_Trojan_CobaltStrike.yar (+3 -3)",
+   "added: elastic/rules/Windows_Trojan_HiddenCli.yar (+21 -0)",
+   "added: elastic/rules/Windows_Trojan_HiddenDriver.yar (+25 -0)",
+   "added: elastic/rules/Windows_Trojan_Shellter.yar (+26 -0)",
+   "modified: elastic/rules/Windows_Trojan_Stealc.yar (+25 -0)",
+   "added: elastic/rules/Windows_Trojan_Tollbooth.yar (+32 -0)",
+   "modified: index.yar (+7 -1)"
+  ]
+ },
+ {
+  "row": 49,
+  "sha": "b6a92575fcb29fead631a5a60d0f8f14c6c9181d",
+  "message": "2024-08-25",
+  "rule_file_lines": [
+   "removed: Misc/APTSnake.yar (+0 -32)",
+   "added: elastic/rules/Multi_Generic_Threat.yar (+20 -0)",
+   "added: elastic/rules/Multi_Hacktool_Stowaway.yar (+28 -0)",
+   "modified: elastic/rules/Multi_Ransomware_BlackCat.yar (+21 -0)",
+   "added: elastic/rules/Multi_Trojan_Merlin.yar (+29 -0)",
+   "modified: elastic/rules/Multi_Trojan_Mythic.yar (+61 -0)",
+   "added: elastic/rules/Multi_Trojan_SparkRat.yar (+22 -0)",
+   "modified: elastic/rules/Windows_Cryptominer_Generic.yar (+20 -0)",
+   "added: elastic/rules/Windows_Exploit_CVE_2022_38028.yar (+20 -0)",
+   "added: elastic/rules/Windows_Exploit_Generic.yar (+88 -0)",
+   "added: elastic/rules/Windows_Exploit_RpcJunction.yar (+22 -0)",
+   "modified: elastic/rules/Windows_Generic_Threat.yar (+1028 -20)",
+   "added: elastic/rules/Windows_Hacktool_COFFLoader.yar (+44 -0)",
+   "added: elastic/rules/Windows_Hacktool_Certify.yar (+28 -0)",
+   "added: elastic/rules/Windows_Hacktool_ChromeKatz.yar (+29 -0)",
+   "added: elastic/rules/Windows_Hacktool_EDRWFP.yar (+23 -0)",
+   "added: elastic/rules/Windows_Hacktool_EDRrecon.yar (+116 -0)",
+   "added: elastic/rules/Windows_Hacktool_GodPotato.yar (+29 -0)",
+   "added: elastic/rules/Windows_Hacktool_RingQ.yar (+26 -0)",
+   "added: elastic/rules/Windows_Hacktool_SharpGPOAbuse.yar (+27 -0)",
+   "added: elastic/rules/Windows_Hacktool_SharpSCCM.yar (+32 -0)",
+   "added: elastic/rules/Windows_Infostealer_PhemedroneStealer.yar (+31 -0)",
+   "added: elastic/rules/Windows_Ransomware_Akira.yar (+25 -0)",
+   "added: elastic/rules/Windows_Trojan_BITSloth.yar (+28 -0)",
+   "added: elastic/rules/Windows_Trojan_Blackwood.yar (+27 -0)",
+   "modified: elastic/rules/Windows_Trojan_BruteRatel.yar (+55 -0)",
+   "added: elastic/rules/Windows_Trojan_DodgeBox.yar (+24 -0)",
+   "added: elastic/rules/Windows_Trojan_DragonBreath.yar (+22 -0)",
+   "modified: elastic/rules/Windows_Trojan_DustyWarehouse.yar (+20 -0)",
+   "added: elastic/rules/Windows_Trojan_FalseFont.yar (+27 -0)",
+   "added: elastic/rules/Windows_Trojan_GhostEngine.yar (+27 -0)",
+   "modified: elastic/rules/Windows_Trojan_GhostPulse.yar (+43 -0)",
+   "modified: elastic/rules/Windows_Trojan_Havoc.yar (+31 -0)",
+   "added: elastic/rules/Windows_Trojan_HotPage.yar (+26 -0)",
+   "modified: elastic/rules/Windows_Trojan_Latrodectus.yar (+10 -5)",
+   "added: elastic/rules/Windows_Trojan_LegionLoader.yar (+20 -0)",
+   "added: elastic/rules/Windows_Trojan_Lumma.yar (+21 -0)",
+   "added: elastic/rules/Windows_Trojan_MetaStealer.yar (+35 -0)",
+   "added: elastic/rules/Windows_Trojan_MyloBot.yar (+26 -0)",
+   "modified: elastic/rules/Windows_Trojan_PlugX.yar (+22 -0)",
+   "modified: elastic/rules/Windows_Trojan_RedLineStealer.yar (+22 -0)",
+   "modified: elastic/rules/Windows_Trojan_Rhadamanthys.yar (+43 -0)",
+   "modified: elastic/rules/Windows_Trojan_SolarMarker.yar (+22 -0)",
+   "added: elastic/rules/Windows_Trojan_SourShark.yar (+42 -0)",
+   "modified: elastic/rules/Windows_Trojan_Stealc.yar (+20 -0)",
+   "modified: elastic/rules/Windows_Trojan_SystemBC.yar (+25 -0)",
+   "added: elastic/rules/Windows_Trojan_WarmCookie.yar (+33 -0)",
+   "added: elastic/rules/Windows_Trojan_WineLoader.yar (+22 -0)",
+   "added: elastic/rules/Windows_VulnDriver_WinDivert.yar (+20 -0)",
+   "modified: index.yar (+34 -1)"
+  ]
+ },
+ {
+  "row": 50,
+  "sha": "d3dc175eae856cfb1ccb87f404a7ceef46bfe8a8",
+  "message": "2024-04-03",
+  "rule_file_lines": [
+   "added: elastic/rules/Multi_Hacktool_Nps.yar (+51 -0)",
+   "added: elastic/rules/Multi_Hacktool_Rakshasa.yar (+25 -0)",
+   "modified: elastic/rules/Multi_Ransomware_Luna.yar (+1 -0)",
+   "added: elastic/rules/Windows_Exploit_FakePipe.yar (+23 -0)",
+   "added: elastic/rules/Windows_Exploit_IoRing.yar (+23 -0)",
+   "added: elastic/rules/Windows_Exploit_Perfusion.yar (+23 -0)",
+   "added: elastic/rules/Windows_Generic_Threat.yar (+2516 -0)",
+   "added: elastic/rules/Windows_Hacktool_ClrOxide.yar (+26 -0)",
+   "added: elastic/rules/Windows_Hacktool_DinvokeRust.yar (+25 -0)",
+   "added: elastic/rules/Windows_Hacktool_Iox.yar (+24 -0)",
+   "added: elastic/rules/Windows_Hacktool_Phant0m.yar (+25 -0)",
+   "added: elastic/rules/Windows_Hacktool_SleepObfLoader.yar (+23 -0)",
+   "added: elastic/rules/Windows_Ransomware_BlackHunt.yar (+26 -0)",
+   "added: elastic/rules/Windows_Ransomware_Crytox.yar (+20 -0)",
+   "modified: elastic/rules/Windows_Ransomware_Cuba.yar (+2 -0)",
+   "modified: elastic/rules/Windows_Ransomware_Snake.yar (+0 -22)",
+   "modified: elastic/rules/Windows_Ransomware_Sodinokibi.yar (+3 -0)",
+   "modified: elastic/rules/Windows_Rootkit_R77.yar (+6 -0)",
+   "added: elastic/rules/Windows_Trojan_Afdk.yar (+42 -0)",
+   "modified: elastic/rules/Windows_Trojan_AgentTesla.yar (+30 -0)",
+   "modified: elastic/rules/Windows_Trojan_Behinder.yar (+1 -0)",
+   "modified: elastic/rules/Windows_Trojan_Blister.yar (+4 -0)",
+   "modified: elastic/rules/Windows_Trojan_BloodAlchemy.yar (+5 -0)",
+   "modified: elastic/rules/Windows_Trojan_BruteRatel.yar (+20 -0)",
+   "modified: elastic/rules/Windows_Trojan_Bughatch.yar (+2 -0)",
+   "added: elastic/rules/Windows_Trojan_DarkGate.yar (+43 -0)",
+   "modified: elastic/rules/Windows_Trojan_Deimos.yar (+2 -0)",
+   "modified: elastic/rules/Windows_Trojan_Donutloader.yar (+23 -3)",
+   "modified: elastic/rules/Windows_Trojan_DoorMe.yar (+1 -0)",
+   "modified: elastic/rules/Windows_Trojan_DownTown.yar (+2 -0)",
+   "modified: elastic/rules/Windows_Trojan_EagerBee.yar (+2 -0)",
+   "modified: elastic/rules/Windows_Trojan_Emotet.yar (+7 -0)",
+   "modified: elastic/rules/Windows_Trojan_Formbook.yar (+3 -0)",
+   "modified: elastic/rules/Windows_Trojan_Generic.yar (+92 -20)",
+   "modified: elastic/rules/Windows_Trojan_GhostPulse.yar (+24 -0)",
+   "modified: elastic/rules/Windows_Trojan_Guloader.yar (+3 -0)",
+   "modified: elastic/rules/Windows_Trojan_Havoc.yar (+20 -0)",
+   "added: elastic/rules/Windows_Trojan_HijackLoader.yar (+25 -0)",
+   "modified: elastic/rules/Windows_Trojan_IcedID.yar (+15 -0)",
+   "added: elastic/rules/Windows_Trojan_Latrodectus.yar (+22 -0)",
+   "modified: elastic/rules/Windows_Trojan_Lobshot.yar (+1 -0)",
+   "removed: elastic/rules/Windows_Trojan_Lucifer.yar (+0 -20)",
+   "modified: elastic/rules/Windows_Trojan_Metasploit.yar (+21 -0)",
+   "modified: elastic/rules/Windows_Trojan_Netwire.yar (+4 -0)",
+   "modified: elastic/rules/Windows_Trojan_P8Loader.yar (+1 -0)",
+   "modified: elastic/rules/Windows_Trojan_Parallax.yar (+2 -0)",
+   "modified: elastic/rules/Windows_Trojan_Phoreal.yar (+1 -0)",
+   "modified: elastic/rules/Windows_Trojan_PikaBot.yar (+79 -0)",
+   "modified: elastic/rules/Windows_Trojan_PipeDance.yar (+1 -0)",
+   "modified: elastic/rules/Windows_Trojan_PowerSeal.yar (+2 -0)",
+   "modified: elastic/rules/Windows_Trojan_Qbot.yar (+6 -21)",
+   "added: elastic/rules/Windows_Trojan_RaspberryRobin.yar (+20 -0)",
+   "modified: elastic/rules/Windows_Trojan_RedLineStealer.yar (+20 -40)",
+   "modified: elastic/rules/Windows_Trojan_Remcos.yar (+2 -0)",
+   "modified: elastic/rules/Windows_Trojan_RudeBird.yar (+1 -0)",
+   "added: elastic/rules/Windows_Trojan_STRRAT.yar (+21 -0)",
+   "modified: elastic/rules/Windows_Trojan_ShadowPad.yar (+2 -0)",
+   "modified: elastic/rules/Windows_Trojan_SiestaGraph.yar (+3 -0)",
+   "modified: elastic/rules/Windows_Trojan_Smokeloader.yar (+0 -20)",
+   "added: elastic/rules/Windows_Trojan_SolarMarker.yar (+21 -0)",
+   "modified: elastic/rules/Windows_Trojan_SomniRecord.yar (+1 -0)",
+   "modified: elastic/rules/Windows_Trojan_SpectralViper.yar (+2 -0)",
+   "added: elastic/rules/Windows_Trojan_Stealc.yar (+51 -0)",
+   "modified: elastic/rules/Windows_Trojan_SuddenIcon.yar (+3 -0)",
+   "added: elastic/rules/Windows_Trojan_TwistedTinsel.yar (+21 -0)",
+   "modified: elastic/rules/Windows_Trojan_WhisperGate.yar (+1 -0)",
+   "added: elastic/rules/Windows_Trojan_WikiLoader.yar (+40 -0)",
+   "added: elastic/rules/Windows_Virus_Neshta.yar (+21 -0)",
+   "added: elastic/rules/Windows_VulnDriver_Agent64.yar (+26 -0)",
+   "modified: elastic/rules/Windows_VulnDriver_Asrock.yar (+23 -0)",
+   "added: elastic/rules/Windows_VulnDriver_IoBitUnlocker.yar (+26 -0)",
+   "added: elastic/rules/Windows_Vulndriver_FidDrv.yar (+24 -0)",
+   "added: elastic/rules/Windows_Vulndriver_Fileseclab.yar (+25 -0)",
+   "modified: elastic/rules/Windows_Wiper_HermeticWiper.yar (+1 -0)",
+   "modified: index.yar (+29 -2)"
+  ]
+ },
+ {
+  "row": 51,
+  "sha": "23033cc7e2269cc0da1b2ae7beebca9ac2cde5fb",
+  "message": "update",
+  "rule_file_lines": [
+   "modified: yara_rules/all.yara (+64 -73)",
+   "modified: yara_rules/offensive_tool_keyword/I-K/impersonate.yara (+11 -14)",
+   "modified: yara_rules/offensive_tool_keyword/I-K/kali.yara (+1 -1)",
+   "modified: yara_rules/offensive_tool_keyword/L-N/mimikatz.yara (+52 -58)",
+   "modified: yara_rules/offensive_tools.yara (+64 -73)"
+  ]
+ },
+ {
+  "row": 52,
+  "sha": "6f0f1461b77d700495cd694ffabde60835fe834d",
+  "message": "decemeber & january update",
+  "rule_file_lines": [
+   "modified: yara_rules/all.yara (+22904 -13560)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/AADInternals.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/AD-common-queries.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/AD_Miner.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/APT.yara (+2 -2)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/AVDump.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/Acunetix Web Vulnerability Scanner.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/AdGuard VPN.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/Adblock Office VPN Proxy Server.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/AdvancedRun.yara (+2 -2)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/Ahk2Exe.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/AlanFramework.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/Alpemix.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/Ammyy Admin.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/AmperageKit.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/Anonymous Proxy Vpn Browser.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/AnyplaceControl.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/Astar VPN.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/Atera.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/AutoHotkey.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/AutoIt.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/AutoSUID.yara (+36 -36)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/Azino VPN.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/Azure Storage Explorer.yara (+2 -2)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/BarracudaRMM.yara (+2 -2)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/BelkaVPN.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/Best VPN USA.yara (+1 -1)",
+   "added: yara_rules/greyware_tool_keyword/A-C/BitLockerToGo.yara (+86 -0)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/Bomgar.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/Browsec VPN.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/Browser VPN.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/Browser-C2.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/BullVPN.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/Burntcigar KillAV.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/CIMplant.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/ChromeCookiesView.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/Cloud VPN.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/Cmdkey.yara (+5 -2)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/ComodoRMM (Itarian RMM).yara (+5 -5)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/Compress-Archive.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/CursedChrome.yara (+3 -3)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/CyberGhost VPN.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/action1.yara (+1 -1)",
+   "added: yara_rules/greyware_tool_keyword/A-C/adaudit.yara (+53 -0)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/adexplorer.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/adfind.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/adget.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/adiskreader.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/adrecon.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/advanced port scanner.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/advanced-ip-scanner.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/aeroadmin.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/anonfiles.com.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/anydesk.yara (+55 -46)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/anymailfinder.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/anyviewer.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/apaste.info.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/apkfold free vpn.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/arp.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/assoc.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/atnow.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/attrib.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/auvik.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/aweray.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/base64.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/bash keylogger.yara (+2 -2)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/bash port scan.yara (+2 -2)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/bash.yara (+32 -32)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/bashupload.com.yara (+1 -1)",
+   "added: yara_rules/greyware_tool_keyword/A-C/bayfiles.yara (+17 -0)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/bcdedit.yara (+6 -3)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/bcedit.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/beeceptor.com.yara (+1 -1)",
+   "added: yara_rules/greyware_tool_keyword/A-C/bitbucket.org.yara (+35 -0)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/bitsadmin.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/bittorent.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/bloodhound.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/bore.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/boringproxy.yara (+6 -6)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/browser.lol.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/btunnel.in.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/btunnel.yara (+3 -3)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/burrow.yara (+2 -2)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/canarytokens.com.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/cat.yara (+10 -10)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/catbox.moe.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/certoc.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/certutil.yara (+9 -6)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/chattr.yara (+5 -5)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/chcp.yara (+1 -1)",
+   "added: yara_rules/greyware_tool_keyword/A-C/chgpass.yara (+20 -0)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/chromium.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/cloudflared.yara (+9 -9)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/cobaltstrike.yara (+1 -1)",
+   "added: yara_rules/greyware_tool_keyword/A-C/comsvcs.dll.yara (+23 -0)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/conhost.exe.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/copy.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/cp.yara (+3 -3)",
+   "added: yara_rules/greyware_tool_keyword/A-C/croc.yara (+470 -0)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/crond.yara (+2 -2)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/crontab.yara (+2 -2)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/crowbar.yara (+9 -9)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/crowdstrike falcon.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/csvde.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/curl.yara (+3 -3)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/cut.yara (+2 -2)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/cytool.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/DBC2.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/DEEPRISM VPN.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/Daily VPN.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/Dameware.yara (+3 -3)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/Dataplicity.yara (+7 -7)",
+   "added: yara_rules/greyware_tool_keyword/D-F/Disk2vhd.yara (+29 -0)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/Dispossessor.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/DotVPN.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/EHORUS RMM.yara (+11 -11)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/Earth VPN.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/Excel.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/ExpressVPN.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/FREE VPN DEWELOPMENT.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/FastStunnel VPN.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/FastestVPN Proxy.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/FileZilla.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/Fornex VPN.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/FoxyProxy Standard.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/Free Avira Phantom VPN.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/Free Fast VPN.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/Free One Touch VPN.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/Free Proxy VPN.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/Free Residential VPN.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/Free VPN for Chrome.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/Free VPN.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/dd.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/debugdfs.yara (+2 -2)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/del.yara (+7 -4)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/dev-tunnels.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/dig.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/dir.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/discord.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/diskshadow.yara (+26 -2)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/dns.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/dnscmd.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/dnslog.cn.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/dpapi.py.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/dropbear.yara (+12 -12)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/dropbox.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/dropmefiles.com.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/dsquery.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/duckdns.org.yara (+4 -4)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/ducktail.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/dwagent.yara (+4 -4)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/easyupload.io.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/echo.yara (+34 -7)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/elastic-agent.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/email-format.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/eraser.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/esentutl.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/esxcli.yara (+20 -11)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/evilrdp.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/exegol.yara (+2 -2)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/export.yara (+4 -4)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/expose.yara (+3 -3)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/fex.net.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/fiddler.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/file.io.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/filetransfer.io.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/find.yara (+37 -40)",
+   "removed: yara_rules/greyware_tool_keyword/D-F/findstr .yara (+0 -20)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/findstr.yara (+13 -4)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/fleetdeck.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/fleetdm.yara (+5 -5)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/freefilesync.yara (+2 -2)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/frp.yara (+450 -453)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/ftype.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/G-H/GeoProxy.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/G-H/Get-WmiObject.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/G-H/GoToMyPC.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/G-H/Gom VPN.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/G-H/Goodsync.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/G-H/Google Remote Desktop.yara (+2 -2)",
+   "modified: yara_rules/greyware_tool_keyword/G-H/Guru VPN & Proxy.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/G-H/HMA VPN Proxy Unblocker.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/G-H/Hide My IP VPN.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/G-H/HideAll VPN.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/G-H/Hideman VPN.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/G-H/Hola Free VPN.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/G-H/Hola VPN.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/G-H/Hotspot Shield Elite VPN Proxy.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/G-H/Hotspot Shield Free VPN.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/G-H/Hoxx VPN Proxy.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/G-H/Hub VPN.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/G-H/Hunter.io.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/G-H/getcap.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/G-H/getent.yara (+2 -2)",
+   "modified: yara_rules/greyware_tool_keyword/G-H/github.yara (+151 -85)",
+   "modified: yara_rules/greyware_tool_keyword/G-H/go-http-tunnel.yara (+2 -2)",
+   "modified: yara_rules/greyware_tool_keyword/G-H/goMatrixC2.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/G-H/gofile.io.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/G-H/golang_c2.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/G-H/googleweblight.com.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/G-H/gost.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/G-H/gpg.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/G-H/grep.yara (+12 -12)",
+   "modified: yara_rules/greyware_tool_keyword/G-H/gsocket.yara (+22 -22)",
+   "modified: yara_rules/greyware_tool_keyword/G-H/gt.yara (+7 -7)",
+   "renamed: yara_rules/greyware_tool_keyword/G-H/gtfobins.yara (+3 -3)",
+   "modified: yara_rules/greyware_tool_keyword/G-H/guerrillamail.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/G-H/hackforums.net.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/G-H/history.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/G-H/homeway.io.yara (+2 -2)",
+   "modified: yara_rules/greyware_tool_keyword/G-H/http.server.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/G-H/hypertunnel.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/I-K/IObitUnlocker.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/I-K/IP Unblock.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/I-K/IPBurger Proxy & VPN.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/I-K/Invoke-Maldaptive.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/I-K/iNinja VPN.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/I-K/icacls.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/I-K/icalcs.yara (+5 -2)",
+   "modified: yara_rules/greyware_tool_keyword/I-K/ifconfig.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/I-K/impacket.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/I-K/interactsh.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/I-K/ip-api.com.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/I-K/ip.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/I-K/ipscan.yara (+3 -3)",
+   "modified: yara_rules/greyware_tool_keyword/I-K/iptables.yara (+15 -3)",
+   "modified: yara_rules/greyware_tool_keyword/I-K/ipv4.myip.wtf.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/I-K/ired.team.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/I-K/jprq.yara (+12 -12)",
+   "modified: yara_rules/greyware_tool_keyword/I-K/kaseya VSA.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/I-K/killProcessPOC.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/LTProxy.yara (+12 -12)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/Lansweeper.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/Lethean Proxy VPN.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/LogMeIn.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/MEGAcmd.yara (+66 -66)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/MEGAsync.yara (+2 -2)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/Malus VPN.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/Microsoft Recall.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/MozillaCookiesView.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/MpCmdRun.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/Muscle VPN.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/My Browser Vpn.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/Neo-reGeorg.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/Neo4j.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/NetSupport.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/NetshRun.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/NimScan.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/NordVPN.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/Nsight RMM.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/Nucleus VPN.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/ldap queries.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/ldapsearch.yara (+4 -4)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/ldifde.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/level.io.yara (+11 -11)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/linux.yara (+2 -2)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/ln.yara (+2 -2)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/localhost.run.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/localtunnel.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/localtunnels.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/localxpose.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/locate.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/ls.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/lsa-whisperer.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/lyncsmash.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/macchanger.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/maildrop.yara (+1 -1)",
+   "added: yara_rules/greyware_tool_keyword/L-N/mediafire.yara (+32 -0)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/mega.co.nz.yara (+1 -1)",
+   "added: yara_rules/greyware_tool_keyword/L-N/mega.nz.yara (+20 -0)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/megatools.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/meshcentral.yara (+10 -10)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/mkdir.yara (+2 -2)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/modproble.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/movefile64.exe.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/mshta.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/msiexec.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/my-ip.io.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/myexternalip.com.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/myftp.biz.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/myftp.org.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/nbtscan.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/nbtstat.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/nc.yara (+7 -7)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/ncat.yara (+3 -3)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/net.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/netcat.yara (+5 -5)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/netscan.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/netsh.yara (+37 -22)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/netstat.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/ngrok.yara (+3 -3)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/nircmd.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/nirsoft tools.yara (+1 -1)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/nltest.yara (+15 -15)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/nmap.yara (+7 -7)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/ntdsutil.yara (+17 -14)"
+  ]
+ },
+ {
+  "row": 53,
+  "sha": "ce7018b0b8ab5f303012af62fcb8011e82b01e71",
+  "message": "add tools",
+  "rule_file_lines": [
+   "modified: yara_rules/all.yara (+399 -65)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/anydesk.yara (+30 -15)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/chattr.yara (+9 -0)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/netsh.yara (+8 -5)",
+   "modified: yara_rules/greyware_tool_keyword/U-W/vssadmin.yara (+3 -0)",
+   "modified: yara_rules/greyware_tool_keyword/X-Z/xmrig.yara (+149 -38)",
+   "modified: yara_rules/greyware_tools.yara (+199 -58)",
+   "modified: yara_rules/offensive_tool_keyword/A-C/commando-vm.yara (+10 -7)",
+   "added: yara_rules/offensive_tool_keyword/E-H/gsocket.yara (+188 -0)",
+   "modified: yara_rules/offensive_tools.yara (+200 -7)"
+  ]
+ },
+ {
+  "row": 54,
+  "sha": "e07e15d58f868a7812726921c7f01f2a26059c99",
+  "message": "add tools + updates",
+  "rule_file_lines": [
+   "modified: yara_rules/all.yara (+4373 -974)",
+   "added: yara_rules/greyware_tool_keyword/I-K/killProcessPOC.yara (+56 -0)",
+   "added: yara_rules/greyware_tool_keyword/L-N/Microsoft Recall.yara (+17 -0)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/ngrok.yara (+6 -0)",
+   "added: yara_rules/greyware_tool_keyword/R-T/TotalRecall.yara (+17 -0)",
+   "modified: yara_rules/greyware_tool_keyword/R-T/softperfect networkscanner.yara (+24 -15)",
+   "modified: yara_rules/greyware_tools.yara (+346 -135)",
+   "modified: yara_rules/offensive_tool_keyword/A-C/ChromeKatz.yara (+62 -26)",
+   "added: yara_rules/offensive_tool_keyword/A-C/clickjack.yara (+53 -0)",
+   "added: yara_rules/offensive_tool_keyword/D-F/DriverDump.yara (+71 -0)",
+   "added: yara_rules/offensive_tool_keyword/I-K/impacketremoteshell.yara (+65 -0)",
+   "added: yara_rules/offensive_tool_keyword/L-N/Lockless.yara (+53 -0)",
+   "modified: yara_rules/offensive_tool_keyword/L-N/LsassSilentProcessExit.yara (+15 -9)",
+   "added: yara_rules/offensive_tool_keyword/L-N/MetasploitCoop.yara (+95 -0)",
+   "modified: yara_rules/offensive_tool_keyword/L-N/nanodump.yara (+128 -53)",
+   "modified: yara_rules/offensive_tool_keyword/O-Q/Pezor.yara (+69 -63)",
+   "modified: yara_rules/offensive_tool_keyword/O-Q/poshc2.yara (+94 -85)",
+   "modified: yara_rules/offensive_tool_keyword/O-Q/powershell.yara (+35 -11)",
+   "modified: yara_rules/offensive_tool_keyword/O-Q/ppldump.yara (+12 -6)",
+   "modified: yara_rules/offensive_tool_keyword/R-T/RunasCs.yara (+6 -9)",
+   "added: yara_rules/offensive_tool_keyword/R-T/SafetyDump.yara (+41 -0)",
+   "modified: yara_rules/offensive_tool_keyword/R-T/SafetyKatz.yara (+14 -5)",
+   "added: yara_rules/offensive_tool_keyword/R-T/SchTask_0x727.yara (+65 -0)",
+   "added: yara_rules/offensive_tool_keyword/R-T/SharpAppLocker.yara (+44 -0)",
+   "modified: yara_rules/offensive_tool_keyword/R-T/SharpDPAPI.yara (+88 -19)",
+   "modified: yara_rules/offensive_tool_keyword/R-T/SharpSecDump.yara (+14 -8)",
+   "added: yara_rules/offensive_tool_keyword/R-T/TotalRecall.yara (+68 -0)",
+   "added: yara_rules/offensive_tool_keyword/R-T/Tsunami.yara (+272 -0)",
+   "added: yara_rules/offensive_tool_keyword/R-T/rotateproxy.yara (+458 -0)",
+   "added: yara_rules/offensive_tool_keyword/R-T/spinningteacup.yara (+62 -0)",
+   "added: yara_rules/offensive_tool_keyword/U-W/VenomousSway.yara (+308 -0)",
+   "modified: yara_rules/offensive_tools.yara (+4027 -839)"
+  ]
+ },
+ {
+  "row": 55,
+  "sha": "e68054cf8862c8759bcd00d3d5c4cdc5250e184e",
+  "message": "add tools",
+  "rule_file_lines": [
+   "modified: yara_rules/greyware_tool_keyword/D-F/dev-tunnels.yara (+35 -14)",
+   "added: yara_rules/greyware_tool_keyword/D-F/fiddler.yara (+26 -0)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/net.yara (+36 -33)",
+   "modified: yara_rules/greyware_tool_keyword/U-W/vscode.yara (+9 -3)",
+   "modified: yara_rules/greyware_tool_keyword/U-W/wmic.yara (+10 -4)",
+   "modified: yara_rules/offensive_tool_keyword/L-N/NetExec.yara (+227 -203)",
+   "added: yara_rules/offensive_tool_keyword/L-N/legba.yara (+122 -0)",
+   "added: yara_rules/offensive_tool_keyword/O-Q/OffensiveLua.yara (+107 -0)",
+   "added: yara_rules/offensive_tool_keyword/O-Q/PyExfil.yara (+185 -0)",
+   "added: yara_rules/offensive_tool_keyword/R-T/SMBCrunch.yara (+71 -0)",
+   "added: yara_rules/offensive_tool_keyword/R-T/SharpKiller.yara (+44 -0)",
+   "added: yara_rules/offensive_tool_keyword/R-T/TokenStealer.yara (+59 -0)",
+   "modified: yara_rules/offensive_tool_keyword/U-W/UACME.yara (+2 -512)"
+  ]
+ },
+ {
+  "row": 56,
+  "sha": "f1a0b29e8dfbd5f219b7167ac7be70edc6b37a90",
+  "message": "add tools",
+  "rule_file_lines": [
+   "added: yara_rules/greyware_tool_keyword/E-H/guerrillamail.yara (+23 -0)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/MpCmdRun.yara (+4 -4)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/ldap queries.yara (+25 -22)",
+   "added: yara_rules/greyware_tool_keyword/L-N/maildrop.yara (+17 -0)",
+   "modified: yara_rules/greyware_tool_keyword/O-Q/pyinstaller.yara (+6 -3)",
+   "modified: yara_rules/greyware_tool_keyword/O-Q/python.yara (+6 -3)",
+   "modified: yara_rules/greyware_tool_keyword/R-T/SimpleHelp.yara (+94 -88)",
+   "added: yara_rules/greyware_tool_keyword/R-T/temp-mail.yara (+20 -0)",
+   "added: yara_rules/greyware_tool_keyword/_Others/1secmail.com.yara (+17 -0)",
+   "modified: yara_rules/offensive_tool_keyword/A-C/AutoRDPwn.yara (+122 -77)",
+   "added: yara_rules/offensive_tool_keyword/A-C/CLR-Injection.yara (+68 -0)",
+   "modified: yara_rules/offensive_tool_keyword/D-F/DomainPasswordSpray.yara (+20 -8)",
+   "added: yara_rules/offensive_tool_keyword/D-F/DoubleDrive.yara (+164 -0)",
+   "modified: yara_rules/offensive_tool_keyword/I-K/KRBUACBypass.yara (+54 -9)",
+   "modified: yara_rules/offensive_tool_keyword/I-K/KrakenMask.yara (+0 -3)",
+   "added: yara_rules/offensive_tool_keyword/O-Q/PSAsyncShell.yara (+56 -0)",
+   "modified: yara_rules/offensive_tool_keyword/O-Q/PowerUpSQL.yara (+280 -1)",
+   "modified: yara_rules/offensive_tool_keyword/O-Q/powerview.yara (+23 -2)",
+   "modified: yara_rules/offensive_tool_keyword/O-Q/pupy.yara (+511 -370)",
+   "added: yara_rules/offensive_tool_keyword/R-T/RITM.yara (+86 -0)",
+   "modified: yara_rules/offensive_tool_keyword/R-T/Rubeus.yara (+41 -38)",
+   "modified: yara_rules/offensive_tool_keyword/R-T/S4UTomato.yara (+93 -12)",
+   "added: yara_rules/offensive_tool_keyword/R-T/SharpRODC.yara (+65 -0)",
+   "added: yara_rules/offensive_tool_keyword/R-T/ShellSync.yara (+113 -0)",
+   "added: yara_rules/offensive_tool_keyword/R-T/spraycharles.yara (+74 -0)",
+   "modified: yara_rules/offensive_tool_keyword/U-W/veeam-creds.yara (+22 -7)",
+   "modified: yara_rules/offensive_tool_keyword/U-W/venom.yara (+3 -18)"
+  ]
+ },
+ {
+  "row": 57,
+  "sha": "fcc62d81f904a99110e615c0f0b549925bc38fda",
+  "message": "new tools + correction rules path",
+  "rule_file_lines": [
+   "modified: yara_rules/all.yara (+58364 -19878)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/Atera.yara (+94 -25)",
+   "added: yara_rules/greyware_tool_keyword/A-C/Burntcigar KillAV.yara (+17 -0)",
+   "added: yara_rules/greyware_tool_keyword/A-C/ComodoRMM (Itarian RMM).yara (+119 -0)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/adfind.yara (+55 -16)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/adrecon.yara (+66 -3)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/advanced port scanner.yara (+25 -10)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/advanced-ip-scanner.yara (+22 -10)",
+   "added: yara_rules/greyware_tool_keyword/A-C/arp.yara (+17 -0)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/attrib.yara (+8 -5)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/bash.yara (+3 -3)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/bcdedit.yara (+8 -2)",
+   "added: yara_rules/greyware_tool_keyword/A-C/bcedit.yara (+17 -0)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/bloodhound.yara (+3 -3)",
+   "modified: yara_rules/greyware_tool_keyword/A-C/cobaltstrike.yara (+3 -0)",
+   "added: yara_rules/greyware_tool_keyword/D-F/EHORUS RMM.yara (+140 -0)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/FileZilla.yara (+18 -3)",
+   "added: yara_rules/greyware_tool_keyword/D-F/del.yara (+17 -0)",
+   "added: yara_rules/greyware_tool_keyword/D-F/dropmefiles.com.yara (+20 -0)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/echo.yara (+8 -5)",
+   "added: yara_rules/greyware_tool_keyword/D-F/eraser.yara (+122 -0)",
+   "added: yara_rules/greyware_tool_keyword/D-F/fex.net.yara (+23 -0)",
+   "added: yara_rules/greyware_tool_keyword/D-F/fleetdeck.yara (+17 -0)",
+   "added: yara_rules/greyware_tool_keyword/D-F/fleetdm.yara (+929 -0)",
+   "modified: yara_rules/greyware_tool_keyword/D-F/freefilesync.yara (+72 -12)",
+   "modified: yara_rules/greyware_tool_keyword/E-H/Goodsync.yara (+27 -18)",
+   "modified: yara_rules/greyware_tool_keyword/E-H/Google Remote Desktop.yara (+30 -30)",
+   "modified: yara_rules/greyware_tool_keyword/E-H/gost.yara (+592 -76)",
+   "modified: yara_rules/greyware_tool_keyword/E-H/http.server.yara (+4 -1)",
+   "added: yara_rules/greyware_tool_keyword/G-H/GeoProxy.yara (+17 -0)",
+   "added: yara_rules/greyware_tool_keyword/G-H/Get-WmiObject.yara (+23 -0)",
+   "added: yara_rules/greyware_tool_keyword/G-H/GoToMyPC.yara (+191 -0)",
+   "added: yara_rules/greyware_tool_keyword/G-H/Gom VPN.yara (+17 -0)",
+   "added: yara_rules/greyware_tool_keyword/G-H/Goodsync.yara (+80 -0)",
+   "added: yara_rules/greyware_tool_keyword/G-H/Google Remote Desktop.yara (+104 -0)",
+   "added: yara_rules/greyware_tool_keyword/G-H/Guru VPN & Proxy.yara (+17 -0)",
+   "added: yara_rules/greyware_tool_keyword/G-H/HMA VPN Proxy Unblocker.yara (+17 -0)",
+   "added: yara_rules/greyware_tool_keyword/G-H/Hide My IP VPN.yara (+17 -0)",
+   "added: yara_rules/greyware_tool_keyword/G-H/HideAll VPN.yara (+17 -0)",
+   "added: yara_rules/greyware_tool_keyword/G-H/Hideman VPN.yara (+17 -0)",
+   "added: yara_rules/greyware_tool_keyword/G-H/Hola Free VPN.yara (+17 -0)",
+   "added: yara_rules/greyware_tool_keyword/G-H/Hola VPN.yara (+17 -0)",
+   "added: yara_rules/greyware_tool_keyword/G-H/Hotspot Shield Elite VPN Proxy.yara (+17 -0)",
+   "added: yara_rules/greyware_tool_keyword/G-H/Hotspot Shield Free VPN.yara (+17 -0)",
+   "added: yara_rules/greyware_tool_keyword/G-H/Hoxx VPN Proxy.yara (+17 -0)",
+   "added: yara_rules/greyware_tool_keyword/G-H/Hub VPN.yara (+17 -0)",
+   "added: yara_rules/greyware_tool_keyword/G-H/Hunter.io.yara (+29 -0)",
+   "added: yara_rules/greyware_tool_keyword/G-H/getcap.yara (+17 -0)",
+   "added: yara_rules/greyware_tool_keyword/G-H/getent.yara (+17 -0)",
+   "added: yara_rules/greyware_tool_keyword/G-H/github.yara (+512 -0)",
+   "added: yara_rules/greyware_tool_keyword/G-H/go-http-tunnel.yara (+149 -0)",
+   "added: yara_rules/greyware_tool_keyword/G-H/goMatrixC2.yara (+17 -0)",
+   "added: yara_rules/greyware_tool_keyword/G-H/gofile.io.yara (+20 -0)",
+   "added: yara_rules/greyware_tool_keyword/G-H/golang_c2.yara (+17 -0)",
+   "added: yara_rules/greyware_tool_keyword/G-H/googleweblight.com.yara (+17 -0)",
+   "added: yara_rules/greyware_tool_keyword/G-H/gost.yara (+776 -0)",
+   "added: yara_rules/greyware_tool_keyword/G-H/gpg.yara (+17 -0)",
+   "added: yara_rules/greyware_tool_keyword/G-H/grep.yara (+47 -0)",
+   "added: yara_rules/greyware_tool_keyword/G-H/gsocket.yara (+689 -0)",
+   "added: yara_rules/greyware_tool_keyword/G-H/gt.yara (+92 -0)",
+   "added: yara_rules/greyware_tool_keyword/G-H/guerrillamail.yara (+23 -0)",
+   "added: yara_rules/greyware_tool_keyword/G-H/hackforums.net.yara (+17 -0)",
+   "added: yara_rules/greyware_tool_keyword/G-H/history.yara (+17 -0)",
+   "added: yara_rules/greyware_tool_keyword/G-H/homeway.io.yara (+20 -0)",
+   "added: yara_rules/greyware_tool_keyword/G-H/http.server.yara (+20 -0)",
+   "added: yara_rules/greyware_tool_keyword/G-H/hypertunnel.yara (+56 -0)",
+   "added: yara_rules/greyware_tool_keyword/I-K/Invoke-Maldaptive.yara (+71 -0)",
+   "modified: yara_rules/greyware_tool_keyword/I-K/ipscan.yara (+1064 -14)",
+   "added: yara_rules/greyware_tool_keyword/L-N/Lansweeper.yara (+41 -0)",
+   "added: yara_rules/greyware_tool_keyword/L-N/MEGAcmd.yara (+932 -0)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/megatools.yara (+8 -5)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/meshcentral.yara (+85 -97)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/net.yara (+322 -169)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/netsh.yara (+13 -7)",
+   "modified: yara_rules/greyware_tool_keyword/L-N/ngrok.yara (+12 -9)",
+   "added: yara_rules/greyware_tool_keyword/O-Q/PCHunter.yara (+62 -0)",
+   "added: yara_rules/greyware_tool_keyword/O-Q/oset.yara (+161 -0)",
+   "added: yara_rules/greyware_tool_keyword/O-Q/pingcastle.yara (+383 -0)",
+   "modified: yara_rules/greyware_tool_keyword/O-Q/powershell.yara (+190 -178)",
+   "added: yara_rules/greyware_tool_keyword/O-Q/premiumize.me.yara (+17 -0)",
+   "added: yara_rules/greyware_tool_keyword/O-Q/privnote.com.yara (+17 -0)",
+   "modified: yara_rules/greyware_tool_keyword/O-Q/procdump.yara (+6 -15)",
+   "modified: yara_rules/greyware_tool_keyword/O-Q/psexec.yara (+10 -7)",
+   "added: yara_rules/greyware_tool_keyword/O-Q/put.io.yara (+26 -0)",
+   "added: yara_rules/greyware_tool_keyword/O-Q/qaz.im.yara (+23 -0)",
+   "added: yara_rules/greyware_tool_keyword/O-Q/qaz.is.yara (+23 -0)",
+   "added: yara_rules/greyware_tool_keyword/O-Q/qaz.su.yara (+23 -0)",
+   "modified: yara_rules/greyware_tool_keyword/R-T/ScreenConnect.yara (+5 -2)",
+   "added: yara_rules/greyware_tool_keyword/R-T/TDSKiller.yara (+38 -0)",
+   "added: yara_rules/greyware_tool_keyword/R-T/Taskmgr.yara (+17 -0)",
+   "modified: yara_rules/greyware_tool_keyword/R-T/rclone.yara (+4167 -18)",
+   "modified: yara_rules/greyware_tool_keyword/R-T/reg.yara (+328 -52)",
+   "modified: yara_rules/greyware_tool_keyword/R-T/requestbin.net.yara (+0 -3)",
+   "modified: yara_rules/greyware_tool_keyword/R-T/restic.yara (+0 -0)",
+   "added: yara_rules/greyware_tool_keyword/R-T/rmdir .yara (+17 -0)",
+   "added: yara_rules/greyware_tool_keyword/R-T/rsocks.yara (+98 -0)",
+   "modified: yara_rules/greyware_tool_keyword/R-T/sc.yara (+250 -13)",
+   "modified: yara_rules/greyware_tool_keyword/R-T/schtasks.yara (+18 -3)",
+   "modified: yara_rules/greyware_tool_keyword/R-T/sdelete.yara (+3 -3)",
+   "added: yara_rules/greyware_tool_keyword/R-T/share.riseup.net.yara (+20 -0)",
+   "modified: yara_rules/greyware_tool_keyword/R-T/shell.yara (+9 -9)",
+   "modified: yara_rules/greyware_tool_keyword/R-T/sish.yara (+7 -37)",
+   "modified: yara_rules/greyware_tool_keyword/R-T/socat.yara (+12 -6)",
+   "modified: yara_rules/greyware_tool_keyword/R-T/softperfect networkscanner.yara (+37 -10)",
+   "modified: yara_rules/greyware_tool_keyword/R-T/ssh.yara (+8 -2)",
+   "added: yara_rules/greyware_tool_keyword/R-T/systeminfo.yara (+20 -0)",
+   "modified: yara_rules/greyware_tool_keyword/R-T/taskkill.yara (+98 -47)",
+   "modified: yara_rules/greyware_tool_keyword/R-T/tasklist.yara (+4 -1)",
+   "added: yara_rules/greyware_tool_keyword/U-W/Universal Virus Sniffer.yara (+47 -0)",
+   "modified: yara_rules/greyware_tool_keyword/U-W/WinSCP.yara (+13 -1)",
+   "added: yara_rules/greyware_tool_keyword/U-W/ufile.io.yara (+23 -0)",
+   "modified: yara_rules/greyware_tool_keyword/U-W/vscode.yara (+3 -3)",
+   "modified: yara_rules/greyware_tool_keyword/U-W/wevtutil.yara (+8 -5)",
+   "modified: yara_rules/greyware_tool_keyword/U-W/winrs.yara (+7 -1)",
+   "modified: yara_rules/greyware_tool_keyword/U-W/wmic.yara (+35 -29)",
+   "added: yara_rules/greyware_tool_keyword/_Others/1ty.me.yara (+20 -0)",
+   "modified: yara_rules/greyware_tool_keyword/_Others/_.yara (+7 -4)",
+   "modified: yara_rules/greyware_tools.yara (+17799 -2229)",
+   "modified: yara_rules/offensive_tool_keyword/A-C/Amnesiac.yara (+158 -155)",
+   "modified: yara_rules/offensive_tool_keyword/A-C/AmsiBypass.yara (+9 -6)",
+   "added: yara_rules/offensive_tool_keyword/A-C/Arduino Pro Micro.yara (+17 -0)",
+   "modified: yara_rules/offensive_tool_keyword/A-C/AsyncRAT-C-Sharp.yara (+6 -0)",
+   "added: yara_rules/offensive_tool_keyword/A-C/BITSInject.yara (+50 -0)",
+   "modified: yara_rules/offensive_tool_keyword/A-C/BabyShark.yara (+35 -5)",
+   "modified: yara_rules/offensive_tool_keyword/A-C/Backstab.yara (+29 -8)",
+   "added: yara_rules/offensive_tool_keyword/A-C/BadRentdrv2.yara (+47 -0)",
+   "added: yara_rules/offensive_tool_keyword/A-C/Burntcigar KillAV.yara (+29 -0)",
+   "modified: yara_rules/offensive_tool_keyword/A-C/BypassCredGuard.yara (+1 -4)",
+   "added: yara_rules/offensive_tool_keyword/A-C/C3.yara (+143 -0)",
+   "added: yara_rules/offensive_tool_keyword/A-C/Cactus WHID.yara (+20 -0)",
+   "added: yara_rules/offensive_tool_keyword/A-C/ChaiLdr.yara (+62 -0)",
+   "modified: yara_rules/offensive_tool_keyword/A-C/Coercer.yara (+0 -3)",
+   "modified: yara_rules/offensive_tool_keyword/A-C/adhunt.yara (+18 -18)",
+   "added: yara_rules/offensive_tool_keyword/A-C/aircrack.yara (+65 -0)",
+   "added: yara_rules/offensive_tool_keyword/A-C/asleap.yara (+32 -0)",
+   "added: yara_rules/offensive_tool_keyword/A-C/autoNTDS.yara (+47 -0)",
+   "modified: yara_rules/offensive_tool_keyword/A-C/bloodhound.yara (+912 -12)",
+   "modified: yara_rules/offensive_tool_keyword/A-C/bulletpassview.yara (+10 -4)",
+   "added: yara_rules/offensive_tool_keyword/A-C/canisrufus.yara (+62 -0)",
+   "added: yara_rules/offensive_tool_keyword/A-C/chashell.yara (+26 -0)",
+   "modified: yara_rules/offensive_tool_keyword/A-C/chromepass.yara (+23 -2)",
+   "modified: yara_rules/offensive_tool_keyword/A-C/crackmapexec.yara (+8 -8)",
+   "modified: yara_rules/offensive_tool_keyword/D-F/Defeat-Defender.yara (+29 -26)",
+   "added: yara_rules/offensive_tool_keyword/D-F/Digispark Attiny85.yara (+17 -0)",
+   "added: yara_rules/offensive_tool_keyword/D-F/DirtyCLR.yara (+47 -0)",
+   "modified: yara_rules/offensive_tool_keyword/D-F/DomainPasswordSpray.yara (+9 -12)",
+   "modified: yara_rules/offensive_tool_keyword/D-F/EvilLsassTwin.yara (+8 -8)",
+   "added: yara_rules/offensive_tool_keyword/D-F/ExtPassword.exe.yara (+44 -0)",
+   "added: yara_rules/offensive_tool_keyword/D-F/Fynloski Backdoor.yara (+65 -0)",
+   "modified: yara_rules/offensive_tool_keyword/D-F/dcomhijack.yara (+4 -4)",
+   "added: yara_rules/offensive_tool_keyword/D-F/defender-control.yara (+212 -0)",
+   "modified: yara_rules/offensive_tool_keyword/D-F/dialupass.yara (+17 -2)",
+   "added: yara_rules/offensive_tool_keyword/D-F/dnskire.yara (+110 -0)",
+   "added: yara_rules/offensive_tool_keyword/D-F/dnspot.yara (+218 -0)",
+   "added: yara_rules/offensive_tool_keyword/D-F/dsregcmd.yara (+17 -0)",
+   "modified: yara_rules/offensive_tool_keyword/D-F/empire.yara (+1233 -660)",
+   "modified: yara_rules/offensive_tool_keyword/D-F/fscan.yara (+76 -70)",
+   "modified: yara_rules/offensive_tool_keyword/E-H/GPOddity.yara (+19 -19)",
+   "added: yara_rules/offensive_tool_keyword/E-H/Gato-X.yara (+113 -0)",
+   "modified: yara_rules/offensive_tool_keyword/E-H/Github Username.yara (+90 -93)",
+   "added: yara_rules/offensive_tool_keyword/E-H/GoAWSConsoleSpray.yara (+50 -0)",
+   "added: yara_rules/offensive_tool_keyword/E-H/Hak5 BashBunny.yara (+17 -0)",
+   "added: yara_rules/offensive_tool_keyword/E-H/Hak5 Lan turtle.yara (+20 -0)",
+   "added: yara_rules/offensive_tool_keyword/E-H/Hak5 O.MG Cable.yara (+17 -0)",
+   "added: yara_rules/offensive_tool_keyword/E-H/Hak5 Rubber Ducky.yara (+23 -0)",
+   "added: yara_rules/offensive_tool_keyword/E-H/Hak5 Screen Crab.yara (+17 -0)",
+   "added: yara_rules/offensive_tool_keyword/E-H/Hak5 Wifi Pineapple.yara (+17 -0)",
+   "modified: yara_rules/offensive_tool_keyword/E-H/Hijacker.yara (+1 -1)",
+   "modified: yara_rules/offensive_tool_keyword/E-H/gmer.yara (+25 -7)",
+   "modified: yara_rules/offensive_tool_keyword/E-H/godpotato.yara (+2 -2)",
+   "added: yara_rules/offensive_tool_keyword/E-H/gsecdump.yara (+50 -0)",
+   "added: yara_rules/offensive_tool_keyword/E-H/hackshell.yara (+83 -0)",
+   "added: yara_rules/offensive_tool_keyword/E-H/hookchain.yara (+77 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/GC2-sheet.yara (+35 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/GCPBucketBrute.yara (+17 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/GCR-Google-Calendar-RAT.yara (+29 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/GIUDA.yara (+32 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/GMSAPasswordReader.yara (+26 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/GONET-Scanner.yara (+26 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/GPOddity.yara (+119 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/GPSCoordinates.yara (+23 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/GTFOBLookup.yara (+17 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/GTFONow.yara (+116 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/GadgetToJScript.yara (+35 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/GatherContacts.yara (+17 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/Gato-X.yara (+113 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/Gecko.yara (+71 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/Generate-Macro.yara (+17 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/Get-RBCD-Threaded.yara (+20 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/GetLoggedOnUsersRegistry.yara (+26 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/GhostDriver.yara (+53 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/GhostInTheNet.yara (+38 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/GhostMapper.yara (+32 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/GhostPack.yara (+17 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/GhostTask.yara (+74 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/Ghostpack-CompiledBinaries.yara (+23 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/Git-Scanner.yara (+17 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/Github  Username.yara (+26 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/Github Username.yara (+293 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/GithubC2.yara (+41 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/Gitleaks.yara (+17 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/GlllPowerloader.yara (+92 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/GoAWSConsoleSpray.yara (+50 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/GoFetch.yara (+41 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/Godzilla.yara (+170 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/GoldenGMSA.yara (+35 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/Gorsair.yara (+26 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/Gotato.yara (+59 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/GraphRunner.yara (+254 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/GraphSpy.yara (+53 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/GraphStrike.yara (+77 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/GreatSCT.yara (+68 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/Greenwolf.yara (+17 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/Group3r.yara (+38 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/HEKATOMB.yara (+68 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/HRShell.yara (+68 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/HTMLSmuggler.yara (+29 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/HTTP-Shell.yara (+71 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/HVNC.yara (+86 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/HackBrowserData.yara (+536 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/HackTheWorld.yara (+20 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/HadesLdr.yara (+56 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/Hak5 BashBunny.yara (+17 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/Hak5 Cloud C2.yara (+17 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/Hak5 Lan turtle.yara (+20 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/Hak5 O.MG Cable.yara (+17 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/Hak5 Rubber Ducky.yara (+23 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/Hak5 Screen Crab.yara (+17 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/Hak5 Wifi Pineapple.yara (+17 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/HardHatC2.yara (+113 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/Harvester_OF_SORROW.yara (+23 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/Hash-Buster.yara (+17 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/HeapCrypt.yara (+38 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/HeartBleed.yara (+17 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/HellsGate.yara (+35 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/HellsHall.yara (+56 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/Heroinn.yara (+80 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/Hibr2Dmp.yara (+17 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/HideProcess.yara (+17 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/HijackHunter.yara (+32 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/Hijacker.yara (+17 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/Hive.yara (+17 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/HoneypotBuster.yara (+44 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/HookDetector.yara (+29 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/HostRecon.yara (+20 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/Huan.yara (+35 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/Hypnos.yara (+38 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/gMSADumper.yara (+23 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/gateway-finder-imp.yara (+17 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/gato.yara (+35 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/gcat.yara (+41 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/genHTA.yara (+17 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/getExploit.yara (+23 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/getsploit.yara (+17 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/ghauri.yara (+131 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/ghidra.yara (+17 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/gimmeSH.yara (+23 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/gimmecredz.yara (+44 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/glit.yara (+71 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/gmer.yara (+56 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/go-secdump.yara (+35 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/goMatrixC2.yara (+32 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/goPassGen.yara (+23 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/goWMIExec.yara (+68 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/goZulipC2.yara (+35 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/gobfuscate.yara (+17 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/gobuster.yara (+80 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/gocrack.yara (+59 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/godoh.yara (+233 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/godpotato.yara (+116 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/golang_c2.yara (+38 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/gophish.yara (+65 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/gosecretsdump.yara (+158 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/gost.yara (+44 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/gpp-decrypt.yara (+26 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/gsecdump.yara (+50 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/gsocket.yara (+188 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/gtfobins.yara (+17 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/h8mail.yara (+32 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/hXOR-Packer.yara (+59 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/hack-tools.yara (+35 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/hackingtool.yara (+44 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/hackshell.yara (+83 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/hacktricks.xyz.yara (+17 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/hades.yara (+56 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/hakrawler.yara (+44 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/hashcat-rule.yara (+38 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/hashcat.yara (+32 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/hashview.yara (+56 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/havoc.yara (+317 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/hcxdumptool.yara (+17 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/hidden-tear.yara (+188 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/hiphp.yara (+104 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/hoaxshell.yara (+104 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/holehe.yara (+44 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/hookchain.yara (+77 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/hping.yara (+32 -0)",
+   "added: yara_rules/offensive_tool_keyword/G-H/hping3.yara (+17 -0)"
+  ]
+ },
+ {
+  "row": 58,
+  "sha": "fdbe20aa1e837e9500a68fa86fe3264166478098",
+  "message": "removing false positives keywords",
+  "rule_file_lines": [
+   "modified: yara_rules/all.yara (+328 -319)",
+   "modified: yara_rules/greyware_tool_keyword/_Others/_.yara (+20 -5)",
+   "modified: yara_rules/greyware_tools.yara (+20 -5)",
+   "modified: yara_rules/offensive_tool_keyword/L-N/metasploit.yara (+271 -268)",
+   "modified: yara_rules/offensive_tool_keyword/O-Q/PPLmedic.yara (+10 -16)",
+   "modified: yara_rules/offensive_tool_keyword/R-T/redpill.yara (+27 -30)",
+   "modified: yara_rules/offensive_tools.yara (+308 -314)"
+  ]
+ },
+ {
+  "row": 59,
+  "sha": "103aae9d4b1d7774073376c1e405c2d39b209fec",
+  "message": "Push new version of rules",
+  "rule_file_lines": [
+   "modified: pyc_rules.yar (+81 -81)"
+  ]
+ },
+ {
+  "row": 60,
+  "sha": "26f7a582a0ec954ff8de9c4d22bf6ef6d8093469",
+  "message": "Push new version of rules",
+  "rule_file_lines": [
+   "modified: pyc_rules.yar (+83 -83)"
+  ]
+ },
+ {
+  "row": 61,
+  "sha": "6de6bc4da4c598f96836096d214be87be9c52441",
+  "message": "Push new version of rules",
+  "rule_file_lines": [
+   "modified: pyc_rules.yar (+2 -1)"
+  ]
+ },
+ {
+  "row": 62,
+  "sha": "77660b053313fbcfb9ef6b1dc6b9030dcfdfc0f9",
+  "message": "Push new version of rules",
+  "rule_file_lines": [
+   "modified: pyc_rules.yar (+79 -79)"
+  ]
+ },
+ {
+  "row": 63,
+  "sha": "8a027aace81ff3534a583b15e443338cd9868999",
+  "message": "Push new version of rules",
+  "rule_file_lines": [
+   "modified: pyc_rules.yar (+93 -93)"
+  ]
+ },
+ {
+  "row": 64,
+  "sha": "fa04ecba249053ed20a90c300f953a7c53bd9f97",
+  "message": "Push new version of rules",
+  "rule_file_lines": [
+   "modified: pyc_rules.yar (+88 -88)"
+  ]
+ },
+ {
+  "row": 65,
+  "sha": "fb0673a9d941ecdce0eee47041de313648d608a6",
+  "message": "Push new version of rules",
+  "rule_file_lines": [
+   "modified: pyc_rules.yar (+90 -89)"
+  ]
+ },
+ {
+  "row": 66,
+  "sha": "21dab57aada09f69791d1b311b3fdfca10961041",
+  "message": "Added new YARA rules.",
+  "rule_file_lines": [
+   "modified: yara/trojan/Win32.Trojan.Emotet.yara (+20 -0)"
+  ]
+ },
+ {
+  "row": 67,
+  "sha": "4a8dc19225724a302b49b192f9af039a2a3a26ec",
+  "message": "Added new YARA rules.",
+  "rule_file_lines": [
+   "modified: yara/ransomware/Win32.Ransomware.BlackBasta.yara (+493 -27)",
+   "added: yara/ransomware/Win64.Ransomware.BlackBasta.yara (+293 -0)"
+  ]
+ },
+ {
+  "row": 68,
+  "sha": "909293e33bb218d963905a9d0db54da4cc593af3",
+  "message": "Added new YARA rules.",
+  "rule_file_lines": [
+   "modified: yara/exploit/Win32.Exploit.CVE20200601.yara (+1 -0)",
+   "modified: yara/infostealer/Win32.Infostealer.MultigrainPOS.yara (+1 -0)",
+   "modified: yara/infostealer/Win32.Infostealer.ProjectHookPOS.yara (+1 -0)",
+   "modified: yara/ransomware/Linux.Ransomware.KillDisk.yara (+1 -0)",
+   "added: yara/ransomware/Linux.Ransomware.LuckyJoe.yara (+146 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.5ss5c.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.ASN1Encoder.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Afrodita.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Ako.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Archiveus.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Armage.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Atlas.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.BKRansomware.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.BadBlock.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.BandarChor.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.BitCrypt.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Blitzkrieg.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.BrainCrypt.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Buran.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Clop.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Cryakl.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Crypmic.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Crypren.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.CryptoBit.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.CryptoFortress.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.CryptoJoker.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.CryptoLocker.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.CryptoWall.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Crysis.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Cuba.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.DMALocker.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.DMR.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Defray.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Delphimorix.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.DenizKizi.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.DesuCrypt.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Dharma.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.DirtyDecrypt.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.District.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Erica.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.FCT.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.FLKR.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Fantom.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.FenixLocker.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Ferrlock.yara (+1 -0)",
+   "added: yara/ransomware/Win32.Ransomware.GPGQwerty.yara (+83 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.GandCrab.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.GarrantyDecrypt.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Gibon.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.GlobeImposter.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Good.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Gpcode.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.HDDCryptor.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.HDMR.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Hermes.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.HydraCrypt.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.IFN643.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.JSWorm.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Jamper.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Jemd.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Kangaroo.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.KillDisk.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Kovter.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Kraken.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Ladon.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.LeChiffre.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.LockBit.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.LooCipher.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.MZP.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Mafia.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Magniber.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Maktub.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.MarsJoke.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Matsnu.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.MedusaLocker.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Montserrat.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.NanoLocker.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Nefilim.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Nemty.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.NotPetya.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.OphionLocker.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Ouroboros.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.PXJ.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Pacman.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Paradise.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Petya.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.PrincessLocker.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.RagnarLocker.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Ragnarok.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Ransoc.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.RansomPlus.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.RetMyData.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Retis.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Reveton.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Revil.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Rokku.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Ryuk.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Sage.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Satan.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Satana.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Sepsis.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Serpent.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.SevenSevenSeven.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Sherminator.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Sifrelendi.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Sigrun.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Spora.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.TBLocker.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.TeleCrypt.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Teslacrypt.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.TorrentLocker.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.VHDLocker.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.VegaLocker.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Velso.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.WannaCry.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.WildFire.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Xorist.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Zeppelin.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.ZeroCrypt.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.ZeroLocker.yara (+1 -0)",
+   "modified: yara/ransomware/Win32.Ransomware.Zoldon.yara (+1 -0)",
+   "modified: yara/ransomware/Win64.Ransomware.Ako.yara (+1 -0)",
+   "modified: yara/ransomware/Win64.Ransomware.SeedLocker.yara (+1 -0)",
+   "modified: yara/trojan/Win32.Trojan.Dridex.yara (+1 -0)",
+   "modified: yara/trojan/Win32.Trojan.Emotet.yara (+1 -0)",
+   "modified: yara/trojan/Win32.Trojan.TrickBot.yara (+1 -0)",
+   "modified: yara/virus/Linux.Virus.Vit.yara (+1 -0)",
+   "modified: yara/virus/Win32.Virus.Awfull.yara (+1 -0)",
+   "modified: yara/virus/Win32.Virus.Cmay.yara (+1 -0)",
+   "modified: yara/virus/Win32.Virus.DeadCode.yara (+1 -0)",
+   "modified: yara/virus/Win32.Virus.Elerad.yara (+1 -0)",
+   "modified: yara/virus/Win32.Virus.Greenp.yara (+1 -0)",
+   "modified: yara/virus/Win32.Virus.Mocket.yara (+1 -0)",
+   "modified: yara/virus/Win32.Virus.Negt.yara (+1 -0)"
+  ]
+ },
+ {
+  "row": 69,
+  "sha": "a7f6e10dcd94240ba433cc56fa982e79e546ff50",
+  "message": "Added new YARA rules.",
+  "rule_file_lines": [
+   "added: yara/ransomware/Win32.Ransomware.Termite.yara (+151 -0)",
+   "modified: yara/trojan/Win32.Trojan.Emotet.yara (+19 -0)"
+  ]
+ },
+ {
+  "row": 70,
+  "sha": "d4a6f358135bd52f69aa9fa6ec92fd14a1b95516",
+  "message": "Added new YARA rules.",
+  "rule_file_lines": [
+   "modified: yara/trojan/Win32.Trojan.Emotet.yara (+76 -0)"
+  ]
+ },
+ {
+  "row": 71,
+  "sha": "25fbd3a82e4a4bc5a07019cae7dc0e0107e31e04",
+  "message": "Update gen_webshells.yar",
+  "rule_file_lines": [
+   "modified: gen_webshells.yar (+7 -6)"
+  ]
+ },
+ {
+  "row": 72,
+  "sha": "507a836c42502149b506837518b79b4c6f286886",
+  "message": "test",
+  "rule_file_lines": [
+   "modified: capa.yar (+9955 -1399)",
+   "removed: poc.yar (+0 -10911)",
+   "removed: poc_non_priv.yar (+0 -10911)"
+  ]
+ },
+ {
+  "row": 73,
+  "sha": "5aebb09fd058e83e97d0cf9a7ed5c7edca09c728",
+  "message": "Update gen_webshells_2021_v4.yar",
+  "rule_file_lines": [
+   "modified: gen_webshells_2021_v4.yar (+22 -26)"
+  ]
+ },
+ {
+  "row": 74,
+  "sha": "d9a87bcc5fa87b8554c4052805cf0ca6f7441235",
+  "message": "Create gen_webshells.yar",
+  "rule_file_lines": [
+   "added: gen_webshells.yar (+1519 -0)"
+  ]
+ },
+ {
+  "row": 75,
+  "sha": "dad53b6f8debf813fb52cac57ab5f6d490410706",
+  "message": "Update capa.yar",
+  "rule_file_lines": [
+   "modified: capa.yar (+2031 -2007)"
+  ]
+ },
+ {
+  "row": 76,
+  "sha": "e64ebaf2da80951156a7d31b16c8d7ff098a3fec",
+  "message": "add gen_webshells.yar",
+  "rule_file_lines": [
+   "renamed: webshell/gen_webshells.yar (+1238 -360)"
+  ]
+ },
+ {
+  "row": 77,
+  "sha": "f9974ac9a1b75768898e96ad77ed81c212caf34c",
+  "message": "Update gen_webshells_no_private_rules.yar",
+  "rule_file_lines": [
+   "modified: webshell/gen_webshells_no_private_rules.yar (+1348 -308)"
+  ]
+ },
+ {
+  "row": 78,
+  "sha": "28ed81a8ca1bb7fa5e90addaa3f0251fc6d006d5",
+  "message": "lower rule to info",
+  "rule_file_lines": [
+   "modified: src/quicksand/quicksand_pdf.yara (+7 -7)"
+  ]
+ },
+ {
+  "row": 79,
+  "sha": "808417159a173d99420bef9c17edeaa5da8016b4",
+  "message": "Release 2.1.0 update",
+  "rule_file_lines": [
+   "modified: src/quicksand/quicksand_exploits.yara (+6 -6)",
+   "modified: src/quicksand/quicksand_pdf.yara (+8 -8)"
+  ]
+ },
+ {
+  "row": 80,
+  "sha": "8a2a1e4f9f2c539e34535ed15e433d67e92bc007",
+  "message": "rtf unicode template",
+  "rule_file_lines": [
+   "modified: src/quicksand/quicksand_exploits.yara (+27 -3)"
+  ]
+ },
+ {
+  "row": 81,
+  "sha": "8dd0ed1370110caed30311e742237155e12f3a0c",
+  "message": "Update quicksand_exploits.yara",
+  "rule_file_lines": [
+   "modified: src/quicksand/quicksand_exploits.yara (+1 -1)"
+  ]
+ },
+ {
+  "row": 82,
+  "sha": "90dab8680bee3d6e7b964fe48356c836700aa769",
+  "message": "ole template, openoffice remote template rules",
+  "rule_file_lines": [
+   "modified: src/quicksand/quicksand_exploits.yara (+28 -5)"
+  ]
+ },
+ {
+  "row": 83,
+  "sha": "90fabf8b91bf3be6e14ad30fd961c44d7e757546",
+  "message": "2.0.13",
+  "rule_file_lines": [
+   "modified: setup.py (+2 -2)",
+   "modified: src/quicksand/quicksand_exe.yara (+9 -20)",
+   "modified: src/quicksand/quicksand_exploits.yara (+47 -164)",
+   "modified: src/quicksand/quicksand_pdf.yara (+0 -214)"
+  ]
+ },
+ {
+  "row": 84,
+  "sha": "9e7e4d1daca79f364c272fc0e80087177996a208",
+  "message": "Update quicksand_exploits.yara",
+  "rule_file_lines": [
+   "modified: src/quicksand/quicksand_exploits.yara (+2 -0)"
+  ]
+ },
+ {
+  "row": 85,
+  "sha": "f05c7a59bc636a519de0784f57e05398fddc37dc",
+  "message": "added some excel sigs from a twitter sample",
+  "rule_file_lines": [
+   "modified: src/quicksand/quicksand_exploits.yara (+103 -2)"
+  ]
+ },
+ {
+  "row": 86,
+  "sha": "1ed4b2ee43d320ce7b8ed15a77460956bcbfea50",
+  "message": "Update packer.yara",
+  "rule_file_lines": [
+   "modified: packer.yara (+62 -8)"
+  ]
+ },
+ {
+  "row": 87,
+  "sha": "2008f786abfafc10a3eaec6a466835823a9c92ae",
+  "message": "Few changes :)",
+  "rule_file_lines": [
+   "modified: packer.yara (+120 -20)"
+  ]
+ },
+ {
+  "row": 88,
+  "sha": "3762cc8b2619b32e6bc1b1a65c75a7a71d23f13e",
+  "message": "Update packer.yara",
+  "rule_file_lines": [
+   "modified: packer.yara (+29 -20)"
+  ]
+ },
+ {
+  "row": 89,
+  "sha": "38b1a8694282fff0740b9ab274b12776b0ae53a2",
+  "message": "Update packer.yara",
+  "rule_file_lines": [
+   "modified: packer.yara (+93 -43)"
+  ]
+ },
+ {
+  "row": 90,
+  "sha": "a0a72f99bd2f7eb8b52cb647366de18946145670",
+  "message": "Update packer_compiler_signatures.yara",
+  "rule_file_lines": [
+   "modified: packer_compiler_signatures.yara (+68 -32)"
+  ]
+ },
+ {
+  "row": 91,
+  "sha": "a73cc74cdaa01e3f9fec89095484714bdd6ad86b",
+  "message": "Update packer_compiler_signatures.yara",
+  "rule_file_lines": [
+   "modified: packer_compiler_signatures.yara (+18 -10)"
+  ]
+ },
+ {
+  "row": 92,
+  "sha": "ecd166268c8f38a7d0e48a19e8b16a60a80a8bd0",
+  "message": "Update packer.yara",
+  "rule_file_lines": [
+   "modified: packer.yara (+19 -4)"
+  ]
+ },
+ {
+  "row": 93,
+  "sha": "ee8154f75c184126bfadae81576fcee9d2758dd0",
+  "message": "update\n\nadded more elfhash sigs and more",
+  "rule_file_lines": [
+   "modified: crypto_signatures.yara (+297 -280)"
+  ]
+ },
+ {
+  "row": 94,
+  "sha": "f146b8242392bc7e2b51a6e756687f659aed3633",
+  "message": "Update packer_compiler_signatures.yara",
+  "rule_file_lines": [
+   "modified: packer_compiler_signatures.yara (+11 -2)"
+  ]
+ },
+ {
+  "row": 95,
+  "sha": "0d301454347df2143978a1b040fe6b84e9d92e20",
+  "message": "add advisory for issue #176",
+  "rule_file_lines": [
+   "modified: malware/MALW_AdGholas.yar (+3 -0)"
+  ]
+ },
+ {
+  "row": 96,
+  "sha": "5c6545aeb84001e861f2377eb372f038cccc5967",
+  "message": "Fix suspicious_packer_section rule\n\n1. The check of first two bytes was wrong for PE files.\n2. Limit the search to the first 1024 bytes of the files, which\n   should be sufficient to match on section names.",
+  "rule_file_lines": [
+   "modified: malware/MALW_PE_sections.yar (+4 -1)"
+  ]
+ },
+ {
+  "row": 97,
+  "sha": "c65babe682ee0d345e9c9b810ddadd15eefec21e",
+  "message": "Update APT_APT10.yar\n\nAdding Rule https://www.cylance.com/en_us/blog/the-deception-project-a-new-japanese-centric-threat.html",
+  "rule_file_lines": [
+   "modified: malware/APT_APT10.yar (+77 -46)"
+  ]
+ },
+ {
+  "row": 98,
+  "sha": "d910faf20ec1438567d92eadd2dfc49ac9e5a8e5",
+  "message": "Update APT_NGO.yar",
+  "rule_file_lines": [
+   "modified: malware/APT_NGO.yar (+1 -1)"
+  ]
+ },
+ {
+  "row": 99,
+  "sha": "d9c8783f1826350c5454dfdfb6a0118e434bbc09",
+  "message": "Adding malware/APT_Grasshopper.yar",
+  "rule_file_lines": [
+   "modified: Antidebug_AntiVM/antidebug_antivm.yar (+168 -168)",
+   "modified: Antidebug_AntiVM_index.yar (+1 -1)",
+   "modified: CVE_Rules/CVE-2010-0805.yar (+1 -1)",
+   "modified: CVE_Rules_index.yar (+1 -1)",
+   "modified: Crypto_index.yar (+1 -1)",
+   "modified: Exploit-Kits_index.yar (+1 -1)",
+   "modified: Malicious_Documents_index.yar (+1 -1)",
+   "modified: Mobile_Malware_index.yar (+1 -1)",
+   "modified: Packers_index.yar (+1 -1)",
+   "modified: Webshells_index.yar (+1 -1)",
+   "modified: email_index.yar (+1 -1)",
+   "modified: index.yar (+6 -1)",
+   "modified: index_w_mobile.yar (+6 -1)",
+   "added: malware/APT_Grasshopper.yar (+142 -0)",
+   "modified: malware/MALW_Corkow.yar (+4 -4)",
+   "modified: malware_index.yar (+6 -1)"
+  ]
+ },
+ {
+  "row": 100,
+  "sha": "db73ef22fb0a5d5861de50faee67333c9d80ea03",
+  "message": "Update APT_KeyBoy.yar",
+  "rule_file_lines": [
+   "modified: malware/APT_KeyBoy.yar (+27 -96)"
+  ]
+ }
+]

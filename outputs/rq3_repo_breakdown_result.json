@@ -1,0 +1,39 @@
+{
+  "total_records": 384,
+  "distinct_repositories": 11,
+  "per_repo_counts": {
+    "roadwy/DefenderYara": 246,
+    "HydraDragonAntivirus/HydraDragonPlatform": 98,
+    "uvasoftware/yara-language-nsfw": 11,
+    "chainguard-dev/malcontent": 9,
+    "mthcht/ThreatHunting-Keywords-yara-rules": 6,
+    "malpedia/signator-rules": 4,
+    "Neo23x0/signature-base": 4,
+    "rakovskij-stanislav/pyc_rules": 2,
+    "ditekshen/detection": 2,
+    "MalGamy/YARA_Rules": 1,
+    "embee-research/Yara-detection-rules": 1
+  },
+  "bulk_producer_repos": [
+    "roadwy/DefenderYara",
+    "HydraDragonAntivirus/HydraDragonPlatform"
+  ],
+  "bulk_producer_records": 344,
+  "bulk_producer_pct": 89.6,
+  "comparison_against_paper": {
+    "total_records_match": true,
+    "bulk_producer_records_paper": 344,
+    "bulk_producer_records_computed": 344,
+    "bulk_producer_records_match": true,
+    "bulk_producer_pct_paper": 89.6,
+    "bulk_producer_pct_computed": 89.6,
+    "per_repo_paper": {
+      "roadwy/DefenderYara": 246,
+      "HydraDragonAntivirus/HydraDragonPlatform": 98
+    },
+    "per_repo_computed": {
+      "roadwy/DefenderYara": 246,
+      "HydraDragonAntivirus/HydraDragonPlatform": 98
+    }
+  }
+}

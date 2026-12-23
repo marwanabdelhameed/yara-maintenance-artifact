@@ -1,0 +1,6 @@
+v1,metadata_only,strings_only,condition_only,strings_and_condition,cosmetic_only,total
+condition_only,0,651,119508,100,1,120260
+metadata_only,531253,82185,734,388,52347,666907
+not_in_metrics,73137,372,9898,704,626,84737
+strings_and_condition,0,556,76,8614,0,9246
+strings_only,0,6634,2,1427,0,8063

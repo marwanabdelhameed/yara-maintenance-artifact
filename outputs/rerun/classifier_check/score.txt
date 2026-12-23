@@ -1,0 +1,12 @@
+claude: agrees with program on 223 of 224 (missing 0)
+gemini: agrees with program on 223 of 224 (missing 0)
+non-logic items 149; either AI says logic changed: 0; 95% upper bound 0.0199
+logic items 75; either AI says no logic change: 1
+per class, exact-label agreement (claude, gemini):
+  condition_only: n=25 claude=24 gemini=24
+  cosmetic_only: n=16 claude=16 gemini=16
+  metadata_only: n=133 claude=133 gemini=133
+  strings_and_condition: n=25 claude=25 gemini=25
+  strings_only: n=25 claude=25 gemini=25
+disagreeing items:
+   i127d52 condition_only cosmetic_only cosmetic_only

@@ -1,0 +1,864 @@
+# 051  mthcht/ThreatHunting-Keywords-yara-rules  commit 23033cc7e2269cc0da1b2ae7beebca9ac2cde5fb
+# URL: https://github.com/mthcht/ThreatHunting-Keywords-yara-rules/commit/23033cc7e2269cc0da1b2ae7beebca9ac2cde5fb
+# Date: 2024-11-10T22:59:58Z
+# Message:
+#   update
+# Files touched: 6. Rule files: 5 (patches below). Other files: 1 (listed only).
+#   modified: yara_rules/all.yara (+64 -73)
+#   modified: yara_rules/offensive_tool_keyword/I-K/impersonate.yara (+11 -14)
+#   modified: yara_rules/offensive_tool_keyword/I-K/kali.yara (+1 -1)
+#   modified: yara_rules/offensive_tool_keyword/L-N/mimikatz.yara (+52 -58)
+#   modified: yara_rules/offensive_tools.yara (+64 -73)
+# Other files (no patch shown):
+#   modified: _utils/threathunting-keywords.csv (+47 -50)
+
+--- a/yara_rules/all.yara
++++ b/yara_rules/all.yara
+@@ -102185,40 +102185,37 @@ rule impersonate_offensive_tool_keyword
+         $string5_impersonate_offensive_tool_keyword = /\/impersonate\.py/ nocase ascii wide
+         // Description: A windows token impersonation tool
+         // Reference: https://github.com/sensepost/impersonate
+-        $string6_impersonate_offensive_tool_keyword = /\/Impersonate\/Impersonate\.cpp/ nocase ascii wide
++        $string6_impersonate_offensive_tool_keyword = /\\Impersonate\.exe/ nocase ascii wide
+         // Description: A windows token impersonation tool
+         // Reference: https://github.com/sensepost/impersonate
+-        $string7_impersonate_offensive_tool_keyword = /\\Impersonate\.exe/ nocase ascii wide
++        $string7_impersonate_offensive_tool_keyword = /\\impersonate\.py/ nocase ascii wide
+         // Description: A windows token impersonation tool
+         // Reference: https://github.com/sensepost/impersonate
+-        $string8_impersonate_offensive_tool_keyword = /\\impersonate\.py/ nocase ascii wide
++        $string8_impersonate_offensive_tool_keyword = /\\Impersonate\\Impersonate\.cpp/ nocase ascii wide
+         // Description: A windows token impersonation tool
+         // Reference: https://github.com/sensepost/impersonate
+-        $string9_impersonate_offensive_tool_keyword = /\\Impersonate\\Impersonate\.cpp/ nocase ascii wide
++        $string9_impersonate_offensive_tool_keyword = /\\Temp\\Impersonate\.exe/ nocase ascii wide
+         // Description: A windows token impersonation tool
+         // Reference: https://github.com/sensepost/impersonate
+-        $string10_impersonate_offensive_tool_keyword = /\\Temp\\Impersonate\.exe/ nocase ascii wide
++        $string10_impersonate_offensive_tool_keyword = /00630066\-0B43\-474E\-A93B\-417CF1A65195/ nocase ascii wide
+         // Description: A windows token impersonation tool
+         // Reference: https://github.com/sensepost/impersonate
+-        $string11_impersonate_offensive_tool_keyword = /00630066\-0B43\-474E\-A93B\-417CF1A65195/ nocase ascii wide
++        $string11_impersonate_offensive_tool_keyword = /Impersonate\.exe\sadduser\s/ nocase ascii wide
+         // Description: A windows token impersonation tool
+         // Reference: https://github.com/sensepost/impersonate
+-        $string12_impersonate_offensive_tool_keyword = /Impersonate\.exe\sadduser\s/ nocase ascii wide
++        $string12_impersonate_offensive_tool_keyword = /Impersonate\.exe\sexec\s/ nocase ascii wide
+         // Description: A windows token impersonation tool
+         // Reference: https://github.com/sensepost/impersonate
+-        $string13_impersonate_offensive_tool_keyword = /Impersonate\.exe\sexec\s/ nocase ascii wide
++        $string13_impersonate_offensive_tool_keyword = /Impersonate\.exe\slist\s/ nocase ascii wide
+         // Description: A windows token impersonation tool
+         // Reference: https://github.com/sensepost/impersonate
+-        $string14_impersonate_offensive_tool_keyword = /Impersonate\.exe\slist\s/ nocase ascii wide
++        $string14_impersonate_offensive_tool_keyword = /Impersonate\.exe\slist/ nocase ascii wide
+         // Description: A windows token impersonation tool
+         // Reference: https://github.com/sensepost/impersonate
+-        $string15_impersonate_offensive_tool_keyword = /Impersonate\.exe\slist/ nocase ascii wide
++        $string15_impersonate_offensive_tool_keyword = /impersonate\-main\.zip/ nocase ascii wide
+         // Description: A windows token impersonation tool
+         // Reference: https://github.com/sensepost/impersonate
+-        $string16_impersonate_offensive_tool_keyword = /impersonate\-main\.zip/ nocase ascii wide
+-        // Description: A windows token impersonation tool
+-        // Reference: https://github.com/sensepost/impersonate
+-        $string17_impersonate_offensive_tool_keyword = /sensepost\/impersonate/ nocase ascii wide
++        $string16_impersonate_offensive_tool_keyword = /sensepost\/impersonate/ nocase ascii wide
+ 
+     condition:
+         any of them
+@@ -106538,7 +106535,7 @@ rule kali_offensive_tool_keyword
+         $string14_kali_offensive_tool_keyword = /https\:\/\/gitlab\.com\/kalilinux\// nocase ascii wide
+         // Description: Kali Linux is an open-source. Debian-based Linux distribution geared towards various information security tasks. such as Penetration Testing. Security Research. Computer Forensics and Reverse Engineering
+         // Reference: https://www.kali.org/
+-        $string15_kali_offensive_tool_keyword = /https\:\/\/kali\.download\// nocase ascii wide
++        $string15_kali_offensive_tool_keyword = /https\:\/\/kali\.download/ nocase ascii wide
+         // Description: Kali Linux is an open-source. Debian-based Linux distribution geared towards various information security tasks. such as Penetration Testing. Security Research. Computer Forensics and Reverse Engineering
+         // Reference: https://www.kali.org/
+         $string16_kali_offensive_tool_keyword = /hub\.docker\.com\/u\/kalilinux\// nocase ascii wide
+@@ -125134,166 +125131,160 @@ rule mimikatz_offensive_tool_keyword
+         $string503_mimikatz_offensive_tool_keyword = /reg\sadd\s\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\sNT\\Printers\\PointAndPrint\"\s\/f\s\/v\sRestrictDriverInstallationToAdministrators\s\/t\sREG_DWORD\s\/d\s0/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string504_mimikatz_offensive_tool_keyword = /rpc\:\:close/ nocase ascii wide
+-        // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+-        // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string505_mimikatz_offensive_tool_keyword = /rpc\:\:connect/ nocase ascii wide
+-        // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+-        // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string506_mimikatz_offensive_tool_keyword = /rpc\:\:enum/ nocase ascii wide
++        $string504_mimikatz_offensive_tool_keyword = /rpc\:\:enum/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string507_mimikatz_offensive_tool_keyword = /rpc\:\:server/ nocase ascii wide
++        $string505_mimikatz_offensive_tool_keyword = /rpc\:\:server/ nocase ascii wide
+         // Description: mimikatz exploitation command
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string508_mimikatz_offensive_tool_keyword = /sekurlsa\s/ nocase ascii wide
++        $string506_mimikatz_offensive_tool_keyword = /sekurlsa\s/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string509_mimikatz_offensive_tool_keyword = /sekurlsa\:\:backupkeys/ nocase ascii wide
++        $string507_mimikatz_offensive_tool_keyword = /sekurlsa\:\:backupkeys/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string510_mimikatz_offensive_tool_keyword = /sekurlsa\:\:bootkey/ nocase ascii wide
++        $string508_mimikatz_offensive_tool_keyword = /sekurlsa\:\:bootkey/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string511_mimikatz_offensive_tool_keyword = /sekurlsa\:\:cloudap/ nocase ascii wide
++        $string509_mimikatz_offensive_tool_keyword = /sekurlsa\:\:cloudap/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string512_mimikatz_offensive_tool_keyword = /sekurlsa\:\:credman/ nocase ascii wide
++        $string510_mimikatz_offensive_tool_keyword = /sekurlsa\:\:credman/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string513_mimikatz_offensive_tool_keyword = /sekurlsa\:\:dpapi/ nocase ascii wide
++        $string511_mimikatz_offensive_tool_keyword = /sekurlsa\:\:dpapi/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string514_mimikatz_offensive_tool_keyword = /sekurlsa\:\:dpapisystem/ nocase ascii wide
++        $string512_mimikatz_offensive_tool_keyword = /sekurlsa\:\:dpapisystem/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. This function dumps DPAPI backup keys for users who have logged on to the system
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string515_mimikatz_offensive_tool_keyword = /sekurlsa\:\:ekeys/ nocase ascii wide
++        $string513_mimikatz_offensive_tool_keyword = /sekurlsa\:\:ekeys/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string516_mimikatz_offensive_tool_keyword = /sekurlsa\:\:kerberos/ nocase ascii wide
++        $string514_mimikatz_offensive_tool_keyword = /sekurlsa\:\:kerberos/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string517_mimikatz_offensive_tool_keyword = /sekurlsa\:\:krbtgt/ nocase ascii wide
++        $string515_mimikatz_offensive_tool_keyword = /sekurlsa\:\:krbtgt/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string518_mimikatz_offensive_tool_keyword = /sekurlsa\:\:livessp/ nocase ascii wide
++        $string516_mimikatz_offensive_tool_keyword = /sekurlsa\:\:livessp/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. This function retrieves plaintext credentials from the LSA secrets in memory.
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string519_mimikatz_offensive_tool_keyword = /sekurlsa\:\:logonpasswords/ nocase ascii wide
++        $string517_mimikatz_offensive_tool_keyword = /sekurlsa\:\:logonpasswords/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string520_mimikatz_offensive_tool_keyword = /sekurlsa\:\:minidump/ nocase ascii wide
++        $string518_mimikatz_offensive_tool_keyword = /sekurlsa\:\:minidump/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string521_mimikatz_offensive_tool_keyword = /sekurlsa\:\:msv/ nocase ascii wide
++        $string519_mimikatz_offensive_tool_keyword = /sekurlsa\:\:msv/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string522_mimikatz_offensive_tool_keyword = /sekurlsa\:\:process/ nocase ascii wide
++        $string520_mimikatz_offensive_tool_keyword = /sekurlsa\:\:process/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash.This function performs pass-the-hash attacks allowing an attacker to authenticate to a remote system with a stolen hash.
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string523_mimikatz_offensive_tool_keyword = /sekurlsa\:\:pth/ nocase ascii wide
++        $string521_mimikatz_offensive_tool_keyword = /sekurlsa\:\:pth/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string524_mimikatz_offensive_tool_keyword = /sekurlsa\:\:ssp/ nocase ascii wide
++        $string522_mimikatz_offensive_tool_keyword = /sekurlsa\:\:ssp/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string525_mimikatz_offensive_tool_keyword = /sekurlsa\:\:tickets/ nocase ascii wide
++        $string523_mimikatz_offensive_tool_keyword = /sekurlsa\:\:tickets/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string526_mimikatz_offensive_tool_keyword = /sekurlsa\:\:trust/ nocase ascii wide
++        $string524_mimikatz_offensive_tool_keyword = /sekurlsa\:\:trust/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string527_mimikatz_offensive_tool_keyword = /sekurlsa\:\:tspkg/ nocase ascii wide
++        $string525_mimikatz_offensive_tool_keyword = /sekurlsa\:\:tspkg/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string528_mimikatz_offensive_tool_keyword = /sekurlsa\:\:wdigest/ nocase ascii wide
++        $string526_mimikatz_offensive_tool_keyword = /sekurlsa\:\:wdigest/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string529_mimikatz_offensive_tool_keyword = /service\:\:preshutdown/ nocase ascii wide
++        $string527_mimikatz_offensive_tool_keyword = /service\:\:preshutdown/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string530_mimikatz_offensive_tool_keyword = /sid\:\:clear/ nocase ascii wide
++        $string528_mimikatz_offensive_tool_keyword = /sid\:\:clear/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string531_mimikatz_offensive_tool_keyword = /sid\:\:lookup/ nocase ascii wide
++        $string529_mimikatz_offensive_tool_keyword = /sid\:\:lookup/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string532_mimikatz_offensive_tool_keyword = /sid\:\:modify/ nocase ascii wide
++        $string530_mimikatz_offensive_tool_keyword = /sid\:\:modify/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string533_mimikatz_offensive_tool_keyword = /sid\:\:patch/ nocase ascii wide
++        $string531_mimikatz_offensive_tool_keyword = /sid\:\:patch/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string534_mimikatz_offensive_tool_keyword = /standard\:\:answer/ nocase ascii wide
++        $string532_mimikatz_offensive_tool_keyword = /standard\:\:answer/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string535_mimikatz_offensive_tool_keyword = /standard\:\:base64/ nocase ascii wide
++        $string533_mimikatz_offensive_tool_keyword = /standard\:\:base64/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string536_mimikatz_offensive_tool_keyword = /standard\:\:cd/ nocase ascii wide
++        $string534_mimikatz_offensive_tool_keyword = /standard\:\:cd/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string537_mimikatz_offensive_tool_keyword = /standard\:\:cls/ nocase ascii wide
++        $string535_mimikatz_offensive_tool_keyword = /standard\:\:cls/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string538_mimikatz_offensive_tool_keyword = /standard\:\:coffee/ nocase ascii wide
++        $string536_mimikatz_offensive_tool_keyword = /standard\:\:coffee/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string539_mimikatz_offensive_tool_keyword = /standard\:\:exit/ nocase ascii wide
++        $string537_mimikatz_offensive_tool_keyword = /standard\:\:exit/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string540_mimikatz_offensive_tool_keyword = /standard\:\:hostname/ nocase ascii wide
++        $string538_mimikatz_offensive_tool_keyword = /standard\:\:hostname/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string541_mimikatz_offensive_tool_keyword = /standard\:\:localtime/ nocase ascii wide
++        $string539_mimikatz_offensive_tool_keyword = /standard\:\:localtime/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string542_mimikatz_offensive_tool_keyword = /standard\:\:log/ nocase ascii wide
++        $string540_mimikatz_offensive_tool_keyword = /standard\:\:log/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string543_mimikatz_offensive_tool_keyword = /standard\:\:sleep/ nocase ascii wide
++        $string541_mimikatz_offensive_tool_keyword = /standard\:\:sleep/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string544_mimikatz_offensive_tool_keyword = /standard\:\:version/ nocase ascii wide
++        $string542_mimikatz_offensive_tool_keyword = /standard\:\:version/ nocase ascii wide
+         // Description: Mimikatz Unconstrained delegation. With administrative privileges on a server with Unconstrained Delegation set we can dump the TGTs for other users that have a connection. If we do this successfully. we can impersonate the victim user towards any service in the domain.
+         // Reference: https://casvancooten.com/posts/2020/11/windows-active-directory-exploitation-cheat-sheet-and-command-reference
+-        $string545_mimikatz_offensive_tool_keyword = /ticket\.kirbi/ nocase ascii wide
++        $string543_mimikatz_offensive_tool_keyword = /ticket\.kirbi/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string546_mimikatz_offensive_tool_keyword = /token\:\:elevate/ nocase ascii wide
++        $string544_mimikatz_offensive_tool_keyword = /token\:\:elevate/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string547_mimikatz_offensive_tool_keyword = /token\:\:whoami/ nocase ascii wide
++        $string545_mimikatz_offensive_tool_keyword = /token\:\:whoami/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string548_mimikatz_offensive_tool_keyword = /ts\:\:logonpasswords/ nocase ascii wide
++        $string546_mimikatz_offensive_tool_keyword = /ts\:\:logonpasswords/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string549_mimikatz_offensive_tool_keyword = /ts\:\:mstsc/ nocase ascii wide
++        $string547_mimikatz_offensive_tool_keyword = /ts\:\:mstsc/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string550_mimikatz_offensive_tool_keyword = /ts\:\:multirdp/ nocase ascii wide
++        $string548_mimikatz_offensive_tool_keyword = /ts\:\:multirdp/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string551_mimikatz_offensive_tool_keyword = /ts\:\:remote/ nocase ascii wide
++        $string549_mimikatz_offensive_tool_keyword = /ts\:\:remote/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string552_mimikatz_offensive_tool_keyword = /ts\:\:sessions/ nocase ascii wide
++        $string550_mimikatz_offensive_tool_keyword = /ts\:\:sessions/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string553_mimikatz_offensive_tool_keyword = /vault\:\:cred/ nocase ascii wide
++        $string551_mimikatz_offensive_tool_keyword = /vault\:\:cred/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string554_mimikatz_offensive_tool_keyword = /vincent\.letoux\@gmail\.com/ nocase ascii wide
++        $string552_mimikatz_offensive_tool_keyword = /vincent\.letoux\@gmail\.com/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets
+         // Reference: https://github.com/vyrus001/go-mimikatz
+-        $string555_mimikatz_offensive_tool_keyword = /vyrus001\/go\-mimikatz/ nocase ascii wide
++        $string553_mimikatz_offensive_tool_keyword = /vyrus001\/go\-mimikatz/ nocase ascii wide
+         // Description: mimikatz exploitation default password
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string556_mimikatz_offensive_tool_keyword = /waza1234/ nocase ascii wide
++        $string554_mimikatz_offensive_tool_keyword = /waza1234/ nocase ascii wide
+         // Description: mimikatz strings
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string557_mimikatz_offensive_tool_keyword = /Waza1234\/Waza1234\/Waza1234\// nocase ascii wide
++        $string555_mimikatz_offensive_tool_keyword = /Waza1234\/Waza1234\/Waza1234\// nocase ascii wide
+ 
+     condition:
+         any of them
+--- a/yara_rules/offensive_tool_keyword/I-K/impersonate.yara
++++ b/yara_rules/offensive_tool_keyword/I-K/impersonate.yara
+@@ -25,40 +25,37 @@ rule impersonate
+         $string5 = /\/impersonate\.py/ nocase ascii wide
+         // Description: A windows token impersonation tool
+         // Reference: https://github.com/sensepost/impersonate
+-        $string6 = /\/Impersonate\/Impersonate\.cpp/ nocase ascii wide
++        $string6 = /\\Impersonate\.exe/ nocase ascii wide
+         // Description: A windows token impersonation tool
+         // Reference: https://github.com/sensepost/impersonate
+-        $string7 = /\\Impersonate\.exe/ nocase ascii wide
++        $string7 = /\\impersonate\.py/ nocase ascii wide
+         // Description: A windows token impersonation tool
+         // Reference: https://github.com/sensepost/impersonate
+-        $string8 = /\\impersonate\.py/ nocase ascii wide
++        $string8 = /\\Impersonate\\Impersonate\.cpp/ nocase ascii wide
+         // Description: A windows token impersonation tool
+         // Reference: https://github.com/sensepost/impersonate
+-        $string9 = /\\Impersonate\\Impersonate\.cpp/ nocase ascii wide
++        $string9 = /\\Temp\\Impersonate\.exe/ nocase ascii wide
+         // Description: A windows token impersonation tool
+         // Reference: https://github.com/sensepost/impersonate
+-        $string10 = /\\Temp\\Impersonate\.exe/ nocase ascii wide
++        $string10 = /00630066\-0B43\-474E\-A93B\-417CF1A65195/ nocase ascii wide
+         // Description: A windows token impersonation tool
+         // Reference: https://github.com/sensepost/impersonate
+-        $string11 = /00630066\-0B43\-474E\-A93B\-417CF1A65195/ nocase ascii wide
++        $string11 = /Impersonate\.exe\sadduser\s/ nocase ascii wide
+         // Description: A windows token impersonation tool
+         // Reference: https://github.com/sensepost/impersonate
+-        $string12 = /Impersonate\.exe\sadduser\s/ nocase ascii wide
++        $string12 = /Impersonate\.exe\sexec\s/ nocase ascii wide
+         // Description: A windows token impersonation tool
+         // Reference: https://github.com/sensepost/impersonate
+-        $string13 = /Impersonate\.exe\sexec\s/ nocase ascii wide
++        $string13 = /Impersonate\.exe\slist\s/ nocase ascii wide
+         // Description: A windows token impersonation tool
+         // Reference: https://github.com/sensepost/impersonate
+-        $string14 = /Impersonate\.exe\slist\s/ nocase ascii wide
++        $string14 = /Impersonate\.exe\slist/ nocase ascii wide
+         // Description: A windows token impersonation tool
+         // Reference: https://github.com/sensepost/impersonate
+-        $string15 = /Impersonate\.exe\slist/ nocase ascii wide
++        $string15 = /impersonate\-main\.zip/ nocase ascii wide
+         // Description: A windows token impersonation tool
+         // Reference: https://github.com/sensepost/impersonate
+-        $string16 = /impersonate\-main\.zip/ nocase ascii wide
+-        // Description: A windows token impersonation tool
+-        // Reference: https://github.com/sensepost/impersonate
+-        $string17 = /sensepost\/impersonate/ nocase ascii wide
++        $string16 = /sensepost\/impersonate/ nocase ascii wide
+ 
+     condition:
+         any of them
+--- a/yara_rules/offensive_tool_keyword/I-K/kali.yara
++++ b/yara_rules/offensive_tool_keyword/I-K/kali.yara
+@@ -52,7 +52,7 @@ rule kali
+         $string14 = /https\:\/\/gitlab\.com\/kalilinux\// nocase ascii wide
+         // Description: Kali Linux is an open-source. Debian-based Linux distribution geared towards various information security tasks. such as Penetration Testing. Security Research. Computer Forensics and Reverse Engineering
+         // Reference: https://www.kali.org/
+-        $string15 = /https\:\/\/kali\.download\// nocase ascii wide
++        $string15 = /https\:\/\/kali\.download/ nocase ascii wide
+         // Description: Kali Linux is an open-source. Debian-based Linux distribution geared towards various information security tasks. such as Penetration Testing. Security Research. Computer Forensics and Reverse Engineering
+         // Reference: https://www.kali.org/
+         $string16 = /hub\.docker\.com\/u\/kalilinux\// nocase ascii wide
+--- a/yara_rules/offensive_tool_keyword/L-N/mimikatz.yara
++++ b/yara_rules/offensive_tool_keyword/L-N/mimikatz.yara
+@@ -1519,166 +1519,160 @@ rule mimikatz
+         $string503 = /reg\sadd\s\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\sNT\\Printers\\PointAndPrint\"\s\/f\s\/v\sRestrictDriverInstallationToAdministrators\s\/t\sREG_DWORD\s\/d\s0/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string504 = /rpc\:\:close/ nocase ascii wide
++        $string504 = /rpc\:\:enum/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string505 = /rpc\:\:connect/ nocase ascii wide
+-        // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+-        // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string506 = /rpc\:\:enum/ nocase ascii wide
+-        // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+-        // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string507 = /rpc\:\:server/ nocase ascii wide
++        $string505 = /rpc\:\:server/ nocase ascii wide
+         // Description: mimikatz exploitation command
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string508 = /sekurlsa\s/ nocase ascii wide
++        $string506 = /sekurlsa\s/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string509 = /sekurlsa\:\:backupkeys/ nocase ascii wide
++        $string507 = /sekurlsa\:\:backupkeys/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string510 = /sekurlsa\:\:bootkey/ nocase ascii wide
++        $string508 = /sekurlsa\:\:bootkey/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string511 = /sekurlsa\:\:cloudap/ nocase ascii wide
++        $string509 = /sekurlsa\:\:cloudap/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string512 = /sekurlsa\:\:credman/ nocase ascii wide
++        $string510 = /sekurlsa\:\:credman/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string513 = /sekurlsa\:\:dpapi/ nocase ascii wide
++        $string511 = /sekurlsa\:\:dpapi/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string514 = /sekurlsa\:\:dpapisystem/ nocase ascii wide
++        $string512 = /sekurlsa\:\:dpapisystem/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. This function dumps DPAPI backup keys for users who have logged on to the system
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string515 = /sekurlsa\:\:ekeys/ nocase ascii wide
++        $string513 = /sekurlsa\:\:ekeys/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string516 = /sekurlsa\:\:kerberos/ nocase ascii wide
++        $string514 = /sekurlsa\:\:kerberos/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string517 = /sekurlsa\:\:krbtgt/ nocase ascii wide
++        $string515 = /sekurlsa\:\:krbtgt/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string518 = /sekurlsa\:\:livessp/ nocase ascii wide
++        $string516 = /sekurlsa\:\:livessp/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. This function retrieves plaintext credentials from the LSA secrets in memory.
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string519 = /sekurlsa\:\:logonpasswords/ nocase ascii wide
++        $string517 = /sekurlsa\:\:logonpasswords/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string520 = /sekurlsa\:\:minidump/ nocase ascii wide
++        $string518 = /sekurlsa\:\:minidump/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string521 = /sekurlsa\:\:msv/ nocase ascii wide
++        $string519 = /sekurlsa\:\:msv/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string522 = /sekurlsa\:\:process/ nocase ascii wide
++        $string520 = /sekurlsa\:\:process/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash.This function performs pass-the-hash attacks allowing an attacker to authenticate to a remote system with a stolen hash.
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string523 = /sekurlsa\:\:pth/ nocase ascii wide
++        $string521 = /sekurlsa\:\:pth/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string524 = /sekurlsa\:\:ssp/ nocase ascii wide
++        $string522 = /sekurlsa\:\:ssp/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string525 = /sekurlsa\:\:tickets/ nocase ascii wide
++        $string523 = /sekurlsa\:\:tickets/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string526 = /sekurlsa\:\:trust/ nocase ascii wide
++        $string524 = /sekurlsa\:\:trust/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string527 = /sekurlsa\:\:tspkg/ nocase ascii wide
++        $string525 = /sekurlsa\:\:tspkg/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string528 = /sekurlsa\:\:wdigest/ nocase ascii wide
++        $string526 = /sekurlsa\:\:wdigest/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string529 = /service\:\:preshutdown/ nocase ascii wide
++        $string527 = /service\:\:preshutdown/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string530 = /sid\:\:clear/ nocase ascii wide
++        $string528 = /sid\:\:clear/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string531 = /sid\:\:lookup/ nocase ascii wide
++        $string529 = /sid\:\:lookup/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string532 = /sid\:\:modify/ nocase ascii wide
++        $string530 = /sid\:\:modify/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string533 = /sid\:\:patch/ nocase ascii wide
++        $string531 = /sid\:\:patch/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string534 = /standard\:\:answer/ nocase ascii wide
++        $string532 = /standard\:\:answer/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string535 = /standard\:\:base64/ nocase ascii wide
++        $string533 = /standard\:\:base64/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string536 = /standard\:\:cd/ nocase ascii wide
++        $string534 = /standard\:\:cd/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string537 = /standard\:\:cls/ nocase ascii wide
++        $string535 = /standard\:\:cls/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string538 = /standard\:\:coffee/ nocase ascii wide
++        $string536 = /standard\:\:coffee/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string539 = /standard\:\:exit/ nocase ascii wide
++        $string537 = /standard\:\:exit/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string540 = /standard\:\:hostname/ nocase ascii wide
++        $string538 = /standard\:\:hostname/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string541 = /standard\:\:localtime/ nocase ascii wide
++        $string539 = /standard\:\:localtime/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string542 = /standard\:\:log/ nocase ascii wide
++        $string540 = /standard\:\:log/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string543 = /standard\:\:sleep/ nocase ascii wide
++        $string541 = /standard\:\:sleep/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string544 = /standard\:\:version/ nocase ascii wide
++        $string542 = /standard\:\:version/ nocase ascii wide
+         // Description: Mimikatz Unconstrained delegation. With administrative privileges on a server with Unconstrained Delegation set we can dump the TGTs for other users that have a connection. If we do this successfully. we can impersonate the victim user towards any service in the domain.
+         // Reference: https://casvancooten.com/posts/2020/11/windows-active-directory-exploitation-cheat-sheet-and-command-reference
+-        $string545 = /ticket\.kirbi/ nocase ascii wide
++        $string543 = /ticket\.kirbi/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string546 = /token\:\:elevate/ nocase ascii wide
++        $string544 = /token\:\:elevate/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string547 = /token\:\:whoami/ nocase ascii wide
++        $string545 = /token\:\:whoami/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string548 = /ts\:\:logonpasswords/ nocase ascii wide
++        $string546 = /ts\:\:logonpasswords/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string549 = /ts\:\:mstsc/ nocase ascii wide
++        $string547 = /ts\:\:mstsc/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string550 = /ts\:\:multirdp/ nocase ascii wide
++        $string548 = /ts\:\:multirdp/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string551 = /ts\:\:remote/ nocase ascii wide
++        $string549 = /ts\:\:remote/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string552 = /ts\:\:sessions/ nocase ascii wide
++        $string550 = /ts\:\:sessions/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string553 = /vault\:\:cred/ nocase ascii wide
++        $string551 = /vault\:\:cred/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string554 = /vincent\.letoux\@gmail\.com/ nocase ascii wide
++        $string552 = /vincent\.letoux\@gmail\.com/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets
+         // Reference: https://github.com/vyrus001/go-mimikatz
+-        $string555 = /vyrus001\/go\-mimikatz/ nocase ascii wide
++        $string553 = /vyrus001\/go\-mimikatz/ nocase ascii wide
+         // Description: mimikatz exploitation default password
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string556 = /waza1234/ nocase ascii wide
++        $string554 = /waza1234/ nocase ascii wide
+         // Description: mimikatz strings
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string557 = /Waza1234\/Waza1234\/Waza1234\// nocase ascii wide
++        $string555 = /Waza1234\/Waza1234\/Waza1234\// nocase ascii wide
+ 
+     condition:
+         any of them
+--- a/yara_rules/offensive_tools.yara
++++ b/yara_rules/offensive_tools.yara
+@@ -55050,40 +55050,37 @@ rule impersonate_offensive_tool_keyword
+         $string5_impersonate_offensive_tool_keyword = /\/impersonate\.py/ nocase ascii wide
+         // Description: A windows token impersonation tool
+         // Reference: https://github.com/sensepost/impersonate
+-        $string6_impersonate_offensive_tool_keyword = /\/Impersonate\/Impersonate\.cpp/ nocase ascii wide
++        $string6_impersonate_offensive_tool_keyword = /\\Impersonate\.exe/ nocase ascii wide
+         // Description: A windows token impersonation tool
+         // Reference: https://github.com/sensepost/impersonate
+-        $string7_impersonate_offensive_tool_keyword = /\\Impersonate\.exe/ nocase ascii wide
++        $string7_impersonate_offensive_tool_keyword = /\\impersonate\.py/ nocase ascii wide
+         // Description: A windows token impersonation tool
+         // Reference: https://github.com/sensepost/impersonate
+-        $string8_impersonate_offensive_tool_keyword = /\\impersonate\.py/ nocase ascii wide
++        $string8_impersonate_offensive_tool_keyword = /\\Impersonate\\Impersonate\.cpp/ nocase ascii wide
+         // Description: A windows token impersonation tool
+         // Reference: https://github.com/sensepost/impersonate
+-        $string9_impersonate_offensive_tool_keyword = /\\Impersonate\\Impersonate\.cpp/ nocase ascii wide
++        $string9_impersonate_offensive_tool_keyword = /\\Temp\\Impersonate\.exe/ nocase ascii wide
+         // Description: A windows token impersonation tool
+         // Reference: https://github.com/sensepost/impersonate
+-        $string10_impersonate_offensive_tool_keyword = /\\Temp\\Impersonate\.exe/ nocase ascii wide
++        $string10_impersonate_offensive_tool_keyword = /00630066\-0B43\-474E\-A93B\-417CF1A65195/ nocase ascii wide
+         // Description: A windows token impersonation tool
+         // Reference: https://github.com/sensepost/impersonate
+-        $string11_impersonate_offensive_tool_keyword = /00630066\-0B43\-474E\-A93B\-417CF1A65195/ nocase ascii wide
++        $string11_impersonate_offensive_tool_keyword = /Impersonate\.exe\sadduser\s/ nocase ascii wide
+         // Description: A windows token impersonation tool
+         // Reference: https://github.com/sensepost/impersonate
+-        $string12_impersonate_offensive_tool_keyword = /Impersonate\.exe\sadduser\s/ nocase ascii wide
++        $string12_impersonate_offensive_tool_keyword = /Impersonate\.exe\sexec\s/ nocase ascii wide
+         // Description: A windows token impersonation tool
+         // Reference: https://github.com/sensepost/impersonate
+-        $string13_impersonate_offensive_tool_keyword = /Impersonate\.exe\sexec\s/ nocase ascii wide
++        $string13_impersonate_offensive_tool_keyword = /Impersonate\.exe\slist\s/ nocase ascii wide
+         // Description: A windows token impersonation tool
+         // Reference: https://github.com/sensepost/impersonate
+-        $string14_impersonate_offensive_tool_keyword = /Impersonate\.exe\slist\s/ nocase ascii wide
++        $string14_impersonate_offensive_tool_keyword = /Impersonate\.exe\slist/ nocase ascii wide
+         // Description: A windows token impersonation tool
+         // Reference: https://github.com/sensepost/impersonate
+-        $string15_impersonate_offensive_tool_keyword = /Impersonate\.exe\slist/ nocase ascii wide
++        $string15_impersonate_offensive_tool_keyword = /impersonate\-main\.zip/ nocase ascii wide
+         // Description: A windows token impersonation tool
+         // Reference: https://github.com/sensepost/impersonate
+-        $string16_impersonate_offensive_tool_keyword = /impersonate\-main\.zip/ nocase ascii wide
+-        // Description: A windows token impersonation tool
+-        // Reference: https://github.com/sensepost/impersonate
+-        $string17_impersonate_offensive_tool_keyword = /sensepost\/impersonate/ nocase ascii wide
++        $string16_impersonate_offensive_tool_keyword = /sensepost\/impersonate/ nocase ascii wide
+ 
+     condition:
+         any of them
+@@ -59403,7 +59400,7 @@ rule kali_offensive_tool_keyword
+         $string14_kali_offensive_tool_keyword = /https\:\/\/gitlab\.com\/kalilinux\// nocase ascii wide
+         // Description: Kali Linux is an open-source. Debian-based Linux distribution geared towards various information security tasks. such as Penetration Testing. Security Research. Computer Forensics and Reverse Engineering
+         // Reference: https://www.kali.org/
+-        $string15_kali_offensive_tool_keyword = /https\:\/\/kali\.download\// nocase ascii wide
++        $string15_kali_offensive_tool_keyword = /https\:\/\/kali\.download/ nocase ascii wide
+         // Description: Kali Linux is an open-source. Debian-based Linux distribution geared towards various information security tasks. such as Penetration Testing. Security Research. Computer Forensics and Reverse Engineering
+         // Reference: https://www.kali.org/
+         $string16_kali_offensive_tool_keyword = /hub\.docker\.com\/u\/kalilinux\// nocase ascii wide
+@@ -77999,166 +77996,160 @@ rule mimikatz_offensive_tool_keyword
+         $string503_mimikatz_offensive_tool_keyword = /reg\sadd\s\"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\sNT\\Printers\\PointAndPrint\"\s\/f\s\/v\sRestrictDriverInstallationToAdministrators\s\/t\sREG_DWORD\s\/d\s0/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string504_mimikatz_offensive_tool_keyword = /rpc\:\:close/ nocase ascii wide
+-        // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+-        // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string505_mimikatz_offensive_tool_keyword = /rpc\:\:connect/ nocase ascii wide
+-        // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+-        // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string506_mimikatz_offensive_tool_keyword = /rpc\:\:enum/ nocase ascii wide
++        $string504_mimikatz_offensive_tool_keyword = /rpc\:\:enum/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string507_mimikatz_offensive_tool_keyword = /rpc\:\:server/ nocase ascii wide
++        $string505_mimikatz_offensive_tool_keyword = /rpc\:\:server/ nocase ascii wide
+         // Description: mimikatz exploitation command
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string508_mimikatz_offensive_tool_keyword = /sekurlsa\s/ nocase ascii wide
++        $string506_mimikatz_offensive_tool_keyword = /sekurlsa\s/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string509_mimikatz_offensive_tool_keyword = /sekurlsa\:\:backupkeys/ nocase ascii wide
++        $string507_mimikatz_offensive_tool_keyword = /sekurlsa\:\:backupkeys/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string510_mimikatz_offensive_tool_keyword = /sekurlsa\:\:bootkey/ nocase ascii wide
++        $string508_mimikatz_offensive_tool_keyword = /sekurlsa\:\:bootkey/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string511_mimikatz_offensive_tool_keyword = /sekurlsa\:\:cloudap/ nocase ascii wide
++        $string509_mimikatz_offensive_tool_keyword = /sekurlsa\:\:cloudap/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string512_mimikatz_offensive_tool_keyword = /sekurlsa\:\:credman/ nocase ascii wide
++        $string510_mimikatz_offensive_tool_keyword = /sekurlsa\:\:credman/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string513_mimikatz_offensive_tool_keyword = /sekurlsa\:\:dpapi/ nocase ascii wide
++        $string511_mimikatz_offensive_tool_keyword = /sekurlsa\:\:dpapi/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string514_mimikatz_offensive_tool_keyword = /sekurlsa\:\:dpapisystem/ nocase ascii wide
++        $string512_mimikatz_offensive_tool_keyword = /sekurlsa\:\:dpapisystem/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. This function dumps DPAPI backup keys for users who have logged on to the system
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string515_mimikatz_offensive_tool_keyword = /sekurlsa\:\:ekeys/ nocase ascii wide
++        $string513_mimikatz_offensive_tool_keyword = /sekurlsa\:\:ekeys/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string516_mimikatz_offensive_tool_keyword = /sekurlsa\:\:kerberos/ nocase ascii wide
++        $string514_mimikatz_offensive_tool_keyword = /sekurlsa\:\:kerberos/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string517_mimikatz_offensive_tool_keyword = /sekurlsa\:\:krbtgt/ nocase ascii wide
++        $string515_mimikatz_offensive_tool_keyword = /sekurlsa\:\:krbtgt/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string518_mimikatz_offensive_tool_keyword = /sekurlsa\:\:livessp/ nocase ascii wide
++        $string516_mimikatz_offensive_tool_keyword = /sekurlsa\:\:livessp/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. This function retrieves plaintext credentials from the LSA secrets in memory.
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string519_mimikatz_offensive_tool_keyword = /sekurlsa\:\:logonpasswords/ nocase ascii wide
++        $string517_mimikatz_offensive_tool_keyword = /sekurlsa\:\:logonpasswords/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string520_mimikatz_offensive_tool_keyword = /sekurlsa\:\:minidump/ nocase ascii wide
++        $string518_mimikatz_offensive_tool_keyword = /sekurlsa\:\:minidump/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string521_mimikatz_offensive_tool_keyword = /sekurlsa\:\:msv/ nocase ascii wide
++        $string519_mimikatz_offensive_tool_keyword = /sekurlsa\:\:msv/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string522_mimikatz_offensive_tool_keyword = /sekurlsa\:\:process/ nocase ascii wide
++        $string520_mimikatz_offensive_tool_keyword = /sekurlsa\:\:process/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash.This function performs pass-the-hash attacks allowing an attacker to authenticate to a remote system with a stolen hash.
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string523_mimikatz_offensive_tool_keyword = /sekurlsa\:\:pth/ nocase ascii wide
++        $string521_mimikatz_offensive_tool_keyword = /sekurlsa\:\:pth/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string524_mimikatz_offensive_tool_keyword = /sekurlsa\:\:ssp/ nocase ascii wide
++        $string522_mimikatz_offensive_tool_keyword = /sekurlsa\:\:ssp/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string525_mimikatz_offensive_tool_keyword = /sekurlsa\:\:tickets/ nocase ascii wide
++        $string523_mimikatz_offensive_tool_keyword = /sekurlsa\:\:tickets/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string526_mimikatz_offensive_tool_keyword = /sekurlsa\:\:trust/ nocase ascii wide
++        $string524_mimikatz_offensive_tool_keyword = /sekurlsa\:\:trust/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string527_mimikatz_offensive_tool_keyword = /sekurlsa\:\:tspkg/ nocase ascii wide
++        $string525_mimikatz_offensive_tool_keyword = /sekurlsa\:\:tspkg/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string528_mimikatz_offensive_tool_keyword = /sekurlsa\:\:wdigest/ nocase ascii wide
++        $string526_mimikatz_offensive_tool_keyword = /sekurlsa\:\:wdigest/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string529_mimikatz_offensive_tool_keyword = /service\:\:preshutdown/ nocase ascii wide
++        $string527_mimikatz_offensive_tool_keyword = /service\:\:preshutdown/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string530_mimikatz_offensive_tool_keyword = /sid\:\:clear/ nocase ascii wide
++        $string528_mimikatz_offensive_tool_keyword = /sid\:\:clear/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string531_mimikatz_offensive_tool_keyword = /sid\:\:lookup/ nocase ascii wide
++        $string529_mimikatz_offensive_tool_keyword = /sid\:\:lookup/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string532_mimikatz_offensive_tool_keyword = /sid\:\:modify/ nocase ascii wide
++        $string530_mimikatz_offensive_tool_keyword = /sid\:\:modify/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string533_mimikatz_offensive_tool_keyword = /sid\:\:patch/ nocase ascii wide
++        $string531_mimikatz_offensive_tool_keyword = /sid\:\:patch/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string534_mimikatz_offensive_tool_keyword = /standard\:\:answer/ nocase ascii wide
++        $string532_mimikatz_offensive_tool_keyword = /standard\:\:answer/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string535_mimikatz_offensive_tool_keyword = /standard\:\:base64/ nocase ascii wide
++        $string533_mimikatz_offensive_tool_keyword = /standard\:\:base64/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string536_mimikatz_offensive_tool_keyword = /standard\:\:cd/ nocase ascii wide
++        $string534_mimikatz_offensive_tool_keyword = /standard\:\:cd/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string537_mimikatz_offensive_tool_keyword = /standard\:\:cls/ nocase ascii wide
++        $string535_mimikatz_offensive_tool_keyword = /standard\:\:cls/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string538_mimikatz_offensive_tool_keyword = /standard\:\:coffee/ nocase ascii wide
++        $string536_mimikatz_offensive_tool_keyword = /standard\:\:coffee/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string539_mimikatz_offensive_tool_keyword = /standard\:\:exit/ nocase ascii wide
++        $string537_mimikatz_offensive_tool_keyword = /standard\:\:exit/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string540_mimikatz_offensive_tool_keyword = /standard\:\:hostname/ nocase ascii wide
++        $string538_mimikatz_offensive_tool_keyword = /standard\:\:hostname/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string541_mimikatz_offensive_tool_keyword = /standard\:\:localtime/ nocase ascii wide
++        $string539_mimikatz_offensive_tool_keyword = /standard\:\:localtime/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string542_mimikatz_offensive_tool_keyword = /standard\:\:log/ nocase ascii wide
++        $string540_mimikatz_offensive_tool_keyword = /standard\:\:log/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string543_mimikatz_offensive_tool_keyword = /standard\:\:sleep/ nocase ascii wide
++        $string541_mimikatz_offensive_tool_keyword = /standard\:\:sleep/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string544_mimikatz_offensive_tool_keyword = /standard\:\:version/ nocase ascii wide
++        $string542_mimikatz_offensive_tool_keyword = /standard\:\:version/ nocase ascii wide
+         // Description: Mimikatz Unconstrained delegation. With administrative privileges on a server with Unconstrained Delegation set we can dump the TGTs for other users that have a connection. If we do this successfully. we can impersonate the victim user towards any service in the domain.
+         // Reference: https://casvancooten.com/posts/2020/11/windows-active-directory-exploitation-cheat-sheet-and-command-reference
+-        $string545_mimikatz_offensive_tool_keyword = /ticket\.kirbi/ nocase ascii wide
++        $string543_mimikatz_offensive_tool_keyword = /ticket\.kirbi/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string546_mimikatz_offensive_tool_keyword = /token\:\:elevate/ nocase ascii wide
++        $string544_mimikatz_offensive_tool_keyword = /token\:\:elevate/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string547_mimikatz_offensive_tool_keyword = /token\:\:whoami/ nocase ascii wide
++        $string545_mimikatz_offensive_tool_keyword = /token\:\:whoami/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string548_mimikatz_offensive_tool_keyword = /ts\:\:logonpasswords/ nocase ascii wide
++        $string546_mimikatz_offensive_tool_keyword = /ts\:\:logonpasswords/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string549_mimikatz_offensive_tool_keyword = /ts\:\:mstsc/ nocase ascii wide
++        $string547_mimikatz_offensive_tool_keyword = /ts\:\:mstsc/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string550_mimikatz_offensive_tool_keyword = /ts\:\:multirdp/ nocase ascii wide
++        $string548_mimikatz_offensive_tool_keyword = /ts\:\:multirdp/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string551_mimikatz_offensive_tool_keyword = /ts\:\:remote/ nocase ascii wide
++        $string549_mimikatz_offensive_tool_keyword = /ts\:\:remote/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string552_mimikatz_offensive_tool_keyword = /ts\:\:sessions/ nocase ascii wide
++        $string550_mimikatz_offensive_tool_keyword = /ts\:\:sessions/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets. keyword taken from hayabusa-rules win_alert_mimikatz_keywords.yml
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string553_mimikatz_offensive_tool_keyword = /vault\:\:cred/ nocase ascii wide
++        $string551_mimikatz_offensive_tool_keyword = /vault\:\:cred/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string554_mimikatz_offensive_tool_keyword = /vincent\.letoux\@gmail\.com/ nocase ascii wide
++        $string552_mimikatz_offensive_tool_keyword = /vincent\.letoux\@gmail\.com/ nocase ascii wide
+         // Description: Mimikatz keywords and commands Well known to extract plaintexts passwords. hash. PIN code and kerberos tickets from memory. mimikatz can also perform pass-the-hash. pass-the-ticket or build Golden tickets
+         // Reference: https://github.com/vyrus001/go-mimikatz
+-        $string555_mimikatz_offensive_tool_keyword = /vyrus001\/go\-mimikatz/ nocase ascii wide
++        $string553_mimikatz_offensive_tool_keyword = /vyrus001\/go\-mimikatz/ nocase ascii wide
+         // Description: mimikatz exploitation default password
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string556_mimikatz_offensive_tool_keyword = /waza1234/ nocase ascii wide
++        $string554_mimikatz_offensive_tool_keyword = /waza1234/ nocase ascii wide
+         // Description: mimikatz strings
+         // Reference: https://github.com/gentilkiwi/mimikatz
+-        $string557_mimikatz_offensive_tool_keyword = /Waza1234\/Waza1234\/Waza1234\// nocase ascii wide
++        $string555_mimikatz_offensive_tool_keyword = /Waza1234\/Waza1234\/Waza1234\// nocase ascii wide
+ 
+     condition:
+         any of them

@@ -1,0 +1,310 @@
+# 036  ditekshen/detection  commit 299c8e0972e408f48f99dc10d3c24a8d94d538d6
+# URL: https://github.com/ditekshen/detection/commit/299c8e0972e408f48f99dc10d3c24a8d94d538d6
+# Date: 2021-11-30T15:30:53Z
+# Message:
+#   Add and update signatures
+# Files touched: 4
+#   modified: yara/indicator_knownbad_certs.yar (+50 -0)
+#   modified: yara/indicator_knownbad_id.yar (+24 -0)
+#   modified: yara/indicator_suspicious.yar (+36 -1)
+#   modified: yara/malware.yar (+151 -0)
+
+--- a/yara/indicator_knownbad_certs.yar
++++ b/yara/indicator_knownbad_certs.yar
+@@ -7329,3 +7329,53 @@ rule INDICATOR_KB_CERT_06df5c318759d6ea9d090bfb2faf1d94 {
+             pe.signatures[i].serial == "06:df:5c:31:87:59:d6:ea:9d:09:0b:fb:2f:af:1d:94"
+         )
+ }
++
++// DECAF Ransomware
++rule INDICATOR_KB_CERT_330000026551ae1bbd005cbfbd000000000265 {
++    meta:
++        author = "ditekSHen"
++        description = "Detects executables signed with stolen, revoked or invalid certificates"
++        thumbprint = "e168609353f30ff2373157b4eb8cd519d07a2bff"
++        hash1 = "a471fdf6b137a6035b2a2746703cd696089940698fd533860d34e71cc6586850"
++    condition:
++        uint16(0) == 0x5a4d and
++        for any i in (0..pe.number_of_signatures): (
++            pe.signatures[i].subject contains "Microsoft Windows" and
++            pe.signatures[i].issuer contains "Microsoft Windows Production PCA 2011" and
++            pe.signatures[i].serial == "33:00:00:02:65:51:ae:1b:bd:00:5c:bf:bd:00:00:00:00:02:65" and
++            1614796238 <= pe.signatures[i].not_after
++        )
++}
++
++rule INDICATOR_KB_CERT_309368b122ab63103dddd4ad6321a82c {
++    meta:
++        author = "ditekSHen"
++        description = "Detects executables signed with stolen, revoked or invalid certificates"
++        thumbprint = "1370de077e2ba2065478dee8075b16c0e5a5e862"
++        hash1 = "b7376049b73feb5bc677a02e4040f2ec7e7302456db9eac35c71072dd95557eb"
++    condition:
++        uint16(0) == 0x5a4d and
++        for any i in (0..pe.number_of_signatures): (
++            pe.signatures[i].subject contains "Systems Accounting Limited" and
++            pe.signatures[i].serial == "30:93:68:b1:22:ab:63:10:3d:dd:d4:ad:63:21:a8:2c"
++        )
++}
++
++rule INDICATOR_KB_CERT_19f613cf951d49814250701037442ee2 {
++    meta:
++        author = "ditekSHen"
++        description = "Detects executables signed with stolen, revoked or invalid certificates"
++        thumbprint1 = "6feab07fa782fc7fbddde8465815f4d04d79ad97"
++        thumbprint2 = "41aaafa56a30badb291e96d31ed15a9343ba7ed3"
++        hash1 = "9629cae6d009dadc60e49f5b4a492bd1169d93f17afa76bee27c37be5bca3015"
++        hash2 = "3b3281feef6d8e0eda2ab7232bd93f7c747bee143c2dfce15d23a1869bf0eddf"
++    condition:
++        uint16(0) == 0x5a4d and
++        for any i in (0..pe.number_of_signatures): (
++            pe.signatures[i].subject contains "Cooler Master" and
++            (
++                pe.signatures[i].serial == "19:f6:13:cf:95:1d:49:81:42:50:70:10:37:44:2e:e2" or
++                pe.signatures[i].serial == "6b:e8:ee:f0:82:a4:f5:96:4c:75:0b:c0:07:24:f6:4a"
++            )
++        )
++}
+\ No newline at end of file
+--- a/yara/indicator_knownbad_id.yar
++++ b/yara/indicator_knownbad_id.yar
+@@ -368,6 +368,30 @@ rule INDICATOR_KB_ID_Ransomware_DECAF {
+         description = "Detects files referencing identities associated with DECAF ransomware"
+     strings:
+         $s1 = "22eb687475f2c5ca30b@protonmail.com" ascii wide nocase
++        // RSA Key
++        $s2 = { 4d 49 49 42 43 67 4b 43 41 51 45 41 71 34 6b 31
++                48 64 62 31 54 48 72 7a 42 42 65 4f 31 38 34 6b
++                6e 43 62 42 4b 72 30 33 61 70 66 58 71 6c 4f 6b
++                53 64 74 48 53 4a 67 66 79 49 71 4a 50 47 78 6c
++                0a 2f 63 46 69 73 4a 6d 56 58 52 33 2f 74 34 65
++                39 46 62 4c 73 45 49 75 54 70 39 50 4a 54 63 69
++                6f 6d 48 66 72 35 43 67 43 51 7a 68 6e 41 5a 30
++                41 76 6a 47 42 61 57 50 36 4b 70 43 79 66 44 6e
++                73 0a 79 62 72 75 79 4b 71 79 67 61 57 70 5a 53
++                41 6e 7a 52 64 42 2b 54 41 6b 75 35 69 71 79 38
++                71 31 56 77 6e 4e 35 37 51 42 6c 74 72 6f 30 59
++                4a 5a 38 65 6e 4b 5a 52 54 6c 63 7a 6d 74 6a 65
++                4f 70 0a 42 2f 78 75 54 4f 75 44 6a 6d 55 53 4e
++                69 47 79 69 6a 57 42 56 66 59 6b 37 73 56 58 6c
++                2f 6c 51 38 74 61 58 72 33 36 78 50 57 68 4d 49
++                47 30 45 71 52 56 72 46 56 2b 63 61 76 53 37 5a
++                34 76 61 0a 79 58 6d 63 66 35 35 4e 6b 70 4d 47
++                4b 4b 59 38 75 71 76 77 62 34 61 4c 49 4b 61 62
++                65 6b 32 6e 55 57 42 67 4e 67 53 4f 74 71 42 4c
++                4c 4c 32 41 32 62 59 2f 35 73 30 47 4a 2f 56 56
++                2b 45 6d 49 0a 58 37 2f 7a 49 2b 46 63 65 55 2b
++                64 63 4e 58 2f 69 72 30 75 6a 50 34 79 73 34 6d
++                2f 6a 6a 5a 44 34 77 49 44 41 51 41 42 }
+     condition:
+         any of them
+ }
+--- a/yara/indicator_suspicious.yar
++++ b/yara/indicator_suspicious.yar
+@@ -2009,4 +2009,39 @@ rule INDICATOR_SUSPICIOUS_EXE_RegKeyComb_RDP {
+         $k5 = "PortNumber" fullword ascii wide nocase
+     condition:
+         uint16(0) == 0x5a4d and 5 of ($r*) and 3 of ($k*)
+-}
+\ No newline at end of file
++}
++
++// http://undoc.airesoft.co.uk/
++
++rule INDICATOR_SUSPICIOUS_EXE_Undocumented_WinAPI_Kerberos {
++    meta:
++        author = "ditekSHen"
++        description = "Detects executables referencing undocumented kerberos Windows APIs and obsereved in malware"
++    strings:
++        // Undocumented Kerberos-related functions
++        // Reference: https://unit42.paloaltonetworks.com/manageengine-godzilla-nglite-kdcsponge/ (KdcSponge)
++        // Reference: https://us-cert.cisa.gov/ncas/current-activity/2021/11/19/updated-apt-exploitation-manageengine-adselfservice-plus
++        $kdc1 = "KdcVerifyEncryptedTimeStamp" ascii wide nocase
++        $kdc2 = "KerbHashPasswordEx3" ascii wide nocase
++        $kdc3 = "KerbFreeKey" ascii wide nocase
++    condition:
++        uint16(0) == 0x5a4d and all of ($kdc*)
++}
++
++rule INDICATOR_SUSPICIOUS_EXE_NKN_BCP2P {
++    meta:
++        author = "ditekSHen"
++        description = "Detects executables referencing NKN Blockchain P2P network"
++    strings:
++        $x1 = "/nknorg/nkn-sdk-go." ascii
++        $x2 = "://seed.nkn.org" ascii
++        $x3 = "/nknorg/nkn/" ascii
++        $s1 = ").NewNanoPayClaimer" ascii
++        $s2 = ").IncrementAmount" ascii
++        $s3 = ").BalanceByAddress" ascii
++        $s4 = ").TransferName" ascii
++        $s5 = ".GetWsAddr" ascii
++        $s6 = ".GetNodeStateContext" ascii
++    condition:
++        uint16(0) == 0x5a4d and (1 of ($x*) or all of ($s*))
++}
+--- a/yara/malware.yar
++++ b/yara/malware.yar
+@@ -8213,6 +8213,9 @@ rule MALWARE_Win_DECAF {
+         $s4 = "*win.FileUtils; .autotmp_41 *lib.Encryptor; .autotmp_" ascii
+         $s5 = "\"Microsoft Window" fullword wide
+         $s6 = "Legal_Policy_Statement" fullword wide
++        $s7 = ").Encrypt." ascii
++        $s8 = "*struct { F uintptr; pw *os.File; c *" ascii
++        $s9 = ".ListFilesToEnc." ascii
+         $m1 = "WINNER WINNER CHICKEN DINNER" ascii
+         $m2 = "All your servers and computers are encrypted" ascii
+         $m3 = "We guarantee to decrypt one image file for free." ascii
+@@ -8555,3 +8558,151 @@ rule MALWARE_Win_Satana {
+     condition:
+         (uint16(0) == 0x5a4d and 4 of ($bf*)) or (5 of ($bf*))
+ }
++
++rule MALWARE_Win_VirLock {
++    meta:
++        author = "ditekSHen"
++        description = "Detects VirLock ransomware"
++    strings:
++        $x1 = "BThere are two ways to pay a fine:" fullword wide
++        $x2 = "^Es gibt zwei M" fullword wide
++        $x3 = "glichkeiten, eine Strafe zahlen." fullword wide
++        $x4 = /usertile\d+\.bmp/ fullword wide
++        $s1 = "WinSock 2.0" fullword ascii
++        $s2 = "Running" fullword ascii
++        $s3 = "echo WScript.Sleep(50)>%TEMP%/file.vbs" fullword ascii
++        $s4 = "cscript %TEMP%/file.vbs" fullword ascii
++        $s5 = "del /F /Q file.js" fullword ascii
++        $s6 = "del /F /Q %1" fullword ascii
++        $s7 = "del /F /Q %0" fullword ascii
++    condition:
++        (uint16(0) == 0x5a4d and ((2 of ($x*) and 2 of ($s*)) or (5 of ($s*) and 1 of ($x*)))) or (8 of them)
++}
++
++rule MALWARE_Win_PirateStealer {
++    meta:
++        author = "ditekSHen"
++        description = "Detects PirateStealer"
++    strings:
++        $s1 = "PirateStealerBTW" wide
++        $s2 = "%WEBHOOK_LINK%" fullword wide
++        $s3 = "PirateMonsterInjector" ascii wide
++        $s4 = "DiscordProcesses" fullword ascii
++        $s5 = "GetDiscords" fullword ascii
++        $s6 = { 44 6f 77 6e 6c 6f 61 64 53 74 72 69 6e 67 00 47
++               65 74 46 6f 6c 64 65 72 50 61 74 68 00 57 65 62
++               68 6f 6f 6b 00 4b 69 6c 6c 00 50 72 6f 67 72 61
++               6d 00 53 79 73 74 65 6d 00 4d 61 69 6e 00 }
++    condition:
++        uint16(0) == 0x5a4d and 3 of them
++}
++
++rule MALWARE_Win_NGLite {
++    meta:
++        author = "ditekSHen"
++        description = "Detects NGLite"
++    strings:
++        $x1 = "/lprey/main.go" ascii
++        $x2 = "/NGLiteV1.01/lprey/" ascii
++        $x3 = "/ng.com/lprey/" ascii
++        $x4 = "/mnt/hgfs/CrossC2-2.2/src/" ascii
++        $x5 = "WHATswrongwithUu" ascii
++        $s1 = "main.Preylistener" fullword ascii
++        $s2 = "main.Runcommand" fullword ascii
++        $s3 = "main.RandomPass" fullword ascii
++        $s4 = "main.AesEncode" fullword ascii
++        $s5 = "main.RsaEncode" fullword ascii
++        $s6 = "main.AesDecode" fullword ascii
++        $s7 = "main.initonce" fullword ascii
++        $s8 = "main.SendOnce" fullword ascii
++        $s9 = "main.clientConf" fullword ascii
++        $s10 = "main.Sender" fullword ascii
++    condition:
++        (uint16(0) == 0x5a4d or uint16(0) == 0x457f or uint16(0) == 0xfacf) and ((1 of ($x*) and 2 of ($s*)) or (6 of ($s*)))
++}
++
++rule MALWARE_Win_KdcSponge {
++    meta:
++        author = "ditekSHen"
++        description = "Detects KdcSponge"
++        hash1 = "e391c2d3e8e4860e061f69b894cf2b1ba578a3e91de610410e7e9fa87c07304c"
++    strings:
++        $x1 = "\\share\\kdcdll\\user641.pdb" ascii
++        $x2 = "5ADSelf@tech*7890" fullword wide
++        $kdc1 = "KdcVerifyEncryptedTimeStamp" ascii wide nocase
++        $kdc2 = "KerbHashPasswordEx3" ascii wide nocase
++        $kdc3 = "KerbFreeKey" ascii wide nocase
++        $r1 = "Software\\Microsoft\\Windows\\CurrentVersion\\Run" ascii
++        $r2 = "KDC Service" fullword ascii
++        $s1 = "download//symbols//%S//%S//%S" fullword wide
++        $s2 = "c:\\windows\\system32\\kdcsvc.dll" fullword wide nocase
++        $s3 = /WinHttp(Send|Receive)(Request|Response) failed (0x%.8X)/ fullword wide
++    condition:
++        uint16(0) == 0x5a4d and (
++            (1 of ($x*) and 2 of them) or (all of ($kdc*) and (1 of ($x*) or all of ($r*) or 2 of ($s*))) or (8 of them) or
++            (
++                pe.exports("MainFun") and 
++                pe.exports("NetApiBufferFree") and 
++                pe.exports("BeaEngineRevision") and 
++                pe.exports("BeaEngineVersion") and 
++                pe.exports("Disasm") and 
++                pe.exports("DllRegisterServer") and 
++                pe.exports("DsGetDcName") and
++                2 of them
++            )
++        )
++}
++
++rule MALWARE_Win_Chinotto {
++    meta:
++        author = "ditekSHen"
++        description = "Detects Chinotto"
++    strings:
++        $x1 = "xxxchinotto" ascii wide
++        $x2 = "\\Chinotto.pdb" ascii wide
++        $x3 = { 50 4f 53 54 20 25 73 20 48 54 54 50 2f 31 2e 31
++                0d 0a 41 63 63 65 70 74 2d 45 6e 63 6f 64 69 6e
++                67 3a 20 67 7a 69 70 2c 20 64 65 66 6c 61 74 65
++                0d 0a 55 73 65 72 2d 41 67 65 6e 74 3a 20 4d 6f
++                7a 69 6c 6c 61 2f 34 2e 30 28 63 6f 6d 70 61 74
++                69 62 6c 65 3b 20 4d 53 49 45 20 36 2e 30 3b 20
++                57 69 6e 64 6f 77 73 20 4e 54 20 35 2e 31 3b 20
++                53 56 31 29 0d 0a 41 63 63 65 70 74 3a 20 69 6d
++                61 67 65 2f 67 69 66 2c 20 69 6d 61 67 65 2f 78
++                2d 78 62 69 74 6d 61 70 2c 20 69 6d 61 67 65 2f
++                6a 70 65 67 2c 20 69 6d 61 67 65 2f 70 6a 70 65
++                67 2c 20 61 70 70 6c 69 63 61 74 69 6f 6e 2f 78
++                2d 73 68 6f 63 6b 77 61 76 65 2d 66 6c 61 73 68
++                2c 20 2a 0d 0a 41 63 63 65 70 74 2d 4c 61 6e 67
++                75 61 67 65 3a 20 65 6e 2d 75 73 0d 0a 43 6f 6e
++                74 65 6e 74 2d 54 79 70 65 3a 20 6d 75 6c 74 69
++                70 61 72 74 2f 66 6f 72 6d 2d 64 61 74 61 3b 62
++                6f 75 6e 64 61 72 79 3d 25 73 0d 0a 48 6f 73 74
++                3a 20 25 73 3a 25 64 0d 0a 43 6f 6e 74 65 6e 74
++                2d 4c 65 6e 67 74 68 3a 20 25 64 0d 0a 43 6f 6e
++                6e 65 63 74 69 6f 6e 3a 20 4b 65 65 70 2d 41 6c
++                69 76 65 0d 0a 43 61 63 68 65 2d 43 6f 6e 74 72
++                6f 6c 3a 20 6e 6f 2d 63 61 63 68 65 0d 0a 0d 0a
++                00 00 00 00 48 54 54 50 2f 31 2e 31 20 32 30 30
++                20 4f 4b 00 0d 0a 0d 0a 00 00 00 00 65 72 72 6f
++                72 3c 2f 62 3e }
++        $s1 = "Run /v xxxzexs /t REG_SZ /d %s /f" ascii wide
++        $s2 = "ShellExecute Error, ret" ascii wide
++        $s3 = "Run app succeed" ascii
++        $s4 = "cleartemp:" fullword ascii
++        $s5 = "wakeup:" fullword ascii
++        $s6 = "updir:" fullword ascii
++        $s7 = "regstart:" fullword ascii
++        $s8 = "chdec:" fullword ascii
++        $s9 = "cmd:" fullword ascii
++        $s10 = "error</b>" fullword ascii
++        $c1 = "Host: %s:%d" ascii wide
++        $c2 = "Mozilla/4.0(compatible; MSIE 6.0; Windows NT 5.1; SV1)" ascii wide
++        $c3 = "Mozilla/5.0(Windows NT 10.0; Win64; x64)AppleWebKit/537.36(KHTML, like Gecko)Chrome/78.0.3904.108 Safari/537.36" ascii wide
++        $c4 = "id=%s&type=hello&direction=send" ascii wide
++        $c5 = "id=%s&type=command&direction=receive" ascii wide
++        $c6 = "id=%s&type=file&direction=" ascii wide
++        $c7 = "id=%s&type=result&direction=" ascii wide
++    condition:
++        uint16(0) == 0x5a4d and (2 of ($x*) or (1 of ($x*) and (2 of ($s*) or 2 of ($c*))) or 4 of ($c*) or 5 of ($s*))
++}
+\ No newline at end of file

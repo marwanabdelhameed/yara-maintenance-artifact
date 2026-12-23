@@ -1,0 +1,50 @@
+# 021  ProIntegritate/Yara-rules  commit c0ec65479845019d7b2b0ac8b3452f059e5b5ba6
+# URL: https://github.com/ProIntegritate/Yara-rules/commit/c0ec65479845019d7b2b0ac8b3452f059e5b5ba6
+# Date: 2021-03-08T22:05:59Z
+# Message:
+#   Update Behaviour.yara
+# Files touched: 1
+#   modified: Behaviour.yara (+23 -2)
+
+--- a/Behaviour.yara
++++ b/Behaviour.yara
+@@ -1,4 +1,4 @@
+-// Last update: 13:59 2021-01-19
++// Last update: 23:02 2021-03-08
+ // Author: "@Pro_Integritate"
+ // Tested with: Yara 4.0.2
+ // 
+@@ -774,7 +774,7 @@ rule Suspends_running_Threads{
+ 
+ rule Resumes_suspended_Threads{
+ 	strings:
+-		$string1 = "ResumeThread" nocase ascii wide 
++		$string1 = "ResumeThread" nocase ascii wide // Also works for DelegateResumeThread
+ 	condition:
+ 		all of ($string*)
+ }
+@@ -1325,3 +1325,24 @@ rule INFO_GoLang{
+ 	condition:
+ 		any of ($golang*)
+ }
++
++rule INFO_ATL_MFC_Trace{
++	strings:    
++		$string = "atlTrace" nocase ascii wide
++	condition:
++		$string
++}
++
++rule INFO_Create_Mutex{
++	strings:    
++		$string = "CreateMutex" nocase ascii wide
++	condition:
++		$string
++}
++
++rule Enumerates_File_Security{
++	strings:    
++		$string = "GetFileSecurity" nocase ascii wide
++	condition:
++		$string
++}

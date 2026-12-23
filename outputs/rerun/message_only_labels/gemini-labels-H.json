@@ -1,0 +1,901 @@
+{
+ "arm": "H",
+ "started": "2026-12-17T17:55:32-08:00",
+ "seconds": 495.6,
+ "n_labelled": 100,
+ "n_expected": 100,
+ "calls": [
+  {
+   "rows": [
+    1,
+    10
+   ],
+   "attempt": 1,
+   "model": "gemini-4-hydrogen-high",
+   "tokens": "tokens: prompt 6464, output 13158"
+  },
+  {
+   "rows": [
+    11,
+    20
+   ],
+   "attempt": 1,
+   "model": "gemini-4-hydrogen-high",
+   "tokens": "tokens: prompt 5526, output 5864"
+  },
+  {
+   "rows": [
+    21,
+    30
+   ],
+   "attempt": 1,
+   "model": "gemini-4-hydrogen-high",
+   "tokens": "tokens: prompt 6103, output 3218"
+  },
+  {
+   "rows": [
+    31,
+    40
+   ],
+   "attempt": 1,
+   "model": "gemini-4-hydrogen-high",
+   "tokens": "tokens: prompt 5774, output 17596"
+  },
+  {
+   "rows": [
+    41,
+    50
+   ],
+   "attempt": 1,
+   "model": "gemini-4-hydrogen-high",
+   "tokens": "tokens: prompt 13528, output 5233"
+  },
+  {
+   "rows": [
+    51,
+    60
+   ],
+   "attempt": 1,
+   "model": "gemini-4-hydrogen-high",
+   "tokens": "tokens: prompt 31376, output 6514"
+  },
+  {
+   "rows": [
+    61,
+    70
+   ],
+   "attempt": 1,
+   "model": "gemini-4-hydrogen-high",
+   "tokens": "tokens: prompt 9876, output 2913"
+  },
+  {
+   "rows": [
+    71,
+    80
+   ],
+   "attempt": 1,
+   "model": "gemini-4-hydrogen-high",
+   "tokens": "tokens: prompt 5819, output 7019"
+  },
+  {
+   "rows": [
+    81,
+    90
+   ],
+   "attempt": 1,
+   "model": "gemini-4-hydrogen-high",
+   "tokens": "tokens: prompt 5802, output 4830"
+  },
+  {
+   "rows": [
+    91,
+    100
+   ],
+   "attempt": 1,
+   "model": "gemini-4-hydrogen-high",
+   "tokens": "tokens: prompt 6158, output 10353"
+  }
+ ],
+ "labels": [
+  {
+   "row": 1,
+   "primary": "Malware Evolution",
+   "secondary": null,
+   "rule": "4",
+   "evidence": "Added a Yara rule to detect domain names and URLs inside PE files.",
+   "sha": "06819b5c04a1433c21f84f8a9276225200fff307"
+  },
+  {
+   "row": 2,
+   "primary": "Malware Evolution",
+   "secondary": null,
+   "rule": "4, 7",
+   "evidence": "Added x64dbg processes to suspicious_strings.yara.",
+   "sha": "25c2708b517974dd74477f4bc06fd749d76fdada"
+  },
+  {
+   "row": 3,
+   "primary": "Malware Evolution",
+   "secondary": null,
+   "rule": "2, 4, 6",
+   "evidence": "Added BITS service CLSID to the strings plugin.",
+   "sha": "2b3dea381634cafead9682359c0e3aa801c4d02c"
+  },
+  {
+   "row": 4,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "2, 5",
+   "evidence": "The PEiD Yara rule was updated, which was unexpectedly painful.",
+   "sha": "63f612a5f7d7bbc4955e7fa6ad9b5bb9314a5c5d"
+  },
+  {
+   "row": 5,
+   "primary": "Malware Evolution",
+   "secondary": null,
+   "rule": "2, 4, 6",
+   "evidence": "A list of WMI namespaces was added to the suspicious strings.",
+   "sha": "7c9cab4cbc59a3a94367f1ae80c0ebae00bd3f7c"
+  },
+  {
+   "row": 6,
+   "primary": "Malware Evolution",
+   "secondary": null,
+   "rule": "2, 4, 6",
+   "evidence": "Homographs used to detect a few famous companies are now detected.",
+   "sha": "8efc1e61b6c1ef4b6d3cc0e9fd39a6b1e7c8f542"
+  },
+  {
+   "row": 7,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "2",
+   "evidence": "The Section and Resource classes were not used to use across DLL boundaries. This is now fixed.\nVarious longstanding parsing issues have been resolved:\n    * (Ignored) VarFileInfo structures could be located before StringFileInfo structures\n    * Sections ignoring the FileAlignment attribute are now read properly (and reported)\n    * Various (but not all) corner cases regarding import parsing.",
+   "sha": "9391779fdd59261b9bd03529404ac33b49f8c25e"
+  },
+  {
+   "row": 8,
+   "primary": "Refactoring",
+   "secondary": null,
+   "rule": "2, 4",
+   "evidence": "Author names in yara rule files was updated.",
+   "sha": "bb0ed0a75ca4a6d8924f07d90f31a482b841acf6"
+  },
+  {
+   "row": 9,
+   "primary": "False Positive Suppression",
+   "secondary": null,
+   "rule": "3",
+   "evidence": "False Positive Reduction",
+   "sha": "1bea712d70c9948a4fd6ac6512473b8a734a0009"
+  },
+  {
+   "row": 10,
+   "primary": "False Positive Suppression",
+   "secondary": null,
+   "rule": "1, 3, 4",
+   "evidence": "Exclude executables in webshell_jsp_generic_base64\n\ntoo many unrelated positives",
+   "sha": "38fd7b9a02a2a27fa2c58a441a81bc494f7220d8"
+  },
+  {
+   "row": 11,
+   "primary": "Refactoring",
+   "secondary": null,
+   "rule": "4",
+   "evidence": "Score adjustments",
+   "sha": "4349f58d37c23e931f8b609336beed40ebbe0e42"
+  },
+  {
+   "row": 12,
+   "primary": "Refactoring",
+   "secondary": null,
+   "rule": "3",
+   "evidence": "refactor: improved NPM rule",
+   "sha": "59904ad918c23bc7f081077234a05ee2e9d97b86"
+  },
+  {
+   "row": 13,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Adjusted Nanocore Rule",
+   "sha": "b1a5fb6b18505c7340f3d69da13e894157cf887a"
+  },
+  {
+   "row": 14,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Improved Exploits CVE-2017-8759",
+   "sha": "bf93fe559be09e8583cbb13c2de28176a722c73c"
+  },
+  {
+   "row": 15,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Reworked condition of DTRACK rule",
+   "sha": "d26118570b86e7b0f226028bfdc04fe3753fb258"
+  },
+  {
+   "row": 16,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Update Behaviour.yara",
+   "sha": "31409aee408510506e34feeadfa5cd210586a6a2"
+  },
+  {
+   "row": 17,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Update Behaviour.yara",
+   "sha": "86b8849ccb646b9eed94252fd7bd91a3ecc32a2c"
+  },
+  {
+   "row": 18,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Update Behaviour.yara",
+   "sha": "9131d849537c5c22e5acb04b13b3b07f260ab088"
+  },
+  {
+   "row": 19,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Update Webshell.yara",
+   "sha": "a9b39b0d2551ce3193dec1aa57bd014dc4cd2465"
+  },
+  {
+   "row": 20,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Update Webshell.yara",
+   "sha": "b2c04d5c7c34ca19128aa346b304f0a6893a2524"
+  },
+  {
+   "row": 21,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Update Behaviour.yara",
+   "sha": "c0ec65479845019d7b2b0ac8b3452f059e5b5ba6"
+  },
+  {
+   "row": 22,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Update Behaviour.yara",
+   "sha": "d75828ff3d4514398782db3a83d54e98eddd1502"
+  },
+  {
+   "row": 23,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Update Webshell.yara",
+   "sha": "e8ec475dbccd557a33b4b0e01e39a33016aa603c"
+  },
+  {
+   "row": 24,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Update RANSOM_wannaren.yar",
+   "sha": "09be8dc413f57192a5ff6135222753a3d3227f83"
+  },
+  {
+   "row": 25,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Update MALW_redline.yar",
+   "sha": "467e10ca36172299fa241402bda48ef89537da12"
+  },
+  {
+   "row": 26,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Update MALW_downloader_darkmegi.yar",
+   "sha": "52dd7fff6aa9f3d87362c8303b2e062bb1a744c0"
+  },
+  {
+   "row": 27,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Update MALW_MsWordExploit_DOC.yar",
+   "sha": "8d00904191c2c15304155179e2b977a2f820a33f"
+  },
+  {
+   "row": 28,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Update RANSOM_Suncrypt.yar",
+   "sha": "b497811290d5177921048585d65fc875ed872b31"
+  },
+  {
+   "row": 29,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Update Ransom_Maze.yar",
+   "sha": "fc2fd400a940db00c1b2c4f518919ad7cab5d198"
+  },
+  {
+   "row": 30,
+   "primary": "Refactoring",
+   "secondary": null,
+   "rule": "4",
+   "evidence": "Adapted rules to the new format",
+   "sha": "fc4885ac4790f5a826c1bb7e50ab5c2da6579bff"
+  },
+  {
+   "row": 31,
+   "primary": "Refactoring",
+   "secondary": null,
+   "rule": "4",
+   "evidence": "Update description",
+   "sha": "33a443e14468862cc0d3d0cee4d15d66269fd298"
+  },
+  {
+   "row": 32,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Update BazarLoader.yar",
+   "sha": "4ed566a13bef1d1c82edea177c8531bc444c8e70"
+  },
+  {
+   "row": 33,
+   "primary": "Refactoring",
+   "secondary": null,
+   "rule": "4",
+   "evidence": "Fix date",
+   "sha": "72337779144eea066e5fc471a67cbefe89c0bd4e"
+  },
+  {
+   "row": 34,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Update Avaddon.yar",
+   "sha": "9cd12fb82020468c8992564f84410e48fa1a60e1"
+  },
+  {
+   "row": 35,
+   "primary": "Refactoring",
+   "secondary": null,
+   "rule": "4",
+   "evidence": "whitespace",
+   "sha": "dfb0488005f930e3668f72deff682e971fb38b15"
+  },
+  {
+   "row": 36,
+   "primary": "Malware Evolution",
+   "secondary": null,
+   "rule": "4",
+   "evidence": "Add and update signatures",
+   "sha": "299c8e0972e408f48f99dc10d3c24a8d94d538d6"
+  },
+  {
+   "row": 37,
+   "primary": "Malware Evolution",
+   "secondary": null,
+   "rule": "4",
+   "evidence": "add rules",
+   "sha": "4ded0ba657f5224e925ba4248dd0a15d0c10671c"
+  },
+  {
+   "row": 38,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Updates and fixes",
+   "sha": "65693852f6fb4645631559c6f7bafe7d7a0953de"
+  },
+  {
+   "row": 39,
+   "primary": "Malware Evolution",
+   "secondary": null,
+   "rule": "4, 7",
+   "evidence": "Add XWorm in malware | DontSleep, NSudo, Ligolo, ExtPassword, Ngrok in tools",
+   "sha": "86c88cb39ae690f63c13b12ab27f721114aa9347"
+  },
+  {
+   "row": 40,
+   "primary": "Malware Evolution",
+   "secondary": null,
+   "rule": "4",
+   "evidence": "Add and update signatures",
+   "sha": "deb33a377ae32118ab2577ad264b6dd03562936f"
+  },
+  {
+   "row": 41,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Updating artifacts",
+   "sha": "3bbef930abab9814b2fdb4704be075ab1daf2ea0"
+  },
+  {
+   "row": 42,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Updating artifacts",
+   "sha": "41c06bd871883cc5f889a3c4f649ca3fe9438d3a"
+  },
+  {
+   "row": 43,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Updating artifacts",
+   "sha": "8cf4e62fe83da49cf0dc04873daae04a92711058"
+  },
+  {
+   "row": 44,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Updating artifacts",
+   "sha": "c938310afabb53cb1fe21770b7fe8349999d2dd0"
+  },
+  {
+   "row": 45,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Updating artifacts",
+   "sha": "ed91a18f6e6b2c95e1ffca8a5313b3ef3a4447b0"
+  },
+  {
+   "row": 46,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Updating artifacts",
+   "sha": "efd00abcfc634000adf2f245f5bebfb9ea7e067a"
+  },
+  {
+   "row": 47,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "2025-06-22",
+   "sha": "38d942e2d8aae5d350823897445b4af80805494c"
+  },
+  {
+   "row": 48,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "2025-10-22",
+   "sha": "6d63cfc47e34a993736b3d0ab2873140c3b85e0a"
+  },
+  {
+   "row": 49,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "2024-08-25",
+   "sha": "b6a92575fcb29fead631a5a60d0f8f14c6c9181d"
+  },
+  {
+   "row": 50,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "2024-04-03",
+   "sha": "d3dc175eae856cfb1ccb87f404a7ceef46bfe8a8"
+  },
+  {
+   "row": 51,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "update",
+   "sha": "23033cc7e2269cc0da1b2ae7beebca9ac2cde5fb"
+  },
+  {
+   "row": 52,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "decemeber & january update",
+   "sha": "6f0f1461b77d700495cd694ffabde60835fe834d"
+  },
+  {
+   "row": 53,
+   "primary": "Malware Evolution",
+   "secondary": null,
+   "rule": "4, 7",
+   "evidence": "add tools",
+   "sha": "ce7018b0b8ab5f303012af62fcb8011e82b01e71"
+  },
+  {
+   "row": 54,
+   "primary": "Malware Evolution",
+   "secondary": null,
+   "rule": "4, 7",
+   "evidence": "add tools",
+   "sha": "e07e15d58f868a7812726921c7f01f2a26059c99"
+  },
+  {
+   "row": 55,
+   "primary": "Malware Evolution",
+   "secondary": null,
+   "rule": "4, 7",
+   "evidence": "add tools",
+   "sha": "e68054cf8862c8759bcd00d3d5c4cdc5250e184e"
+  },
+  {
+   "row": 56,
+   "primary": "Malware Evolution",
+   "secondary": null,
+   "rule": "4, 7",
+   "evidence": "add tools",
+   "sha": "f1a0b29e8dfbd5f219b7167ac7be70edc6b37a90"
+  },
+  {
+   "row": 57,
+   "primary": "Malware Evolution",
+   "secondary": "Refactoring",
+   "rule": "4, 7, 8",
+   "evidence": "new tools + correction rules path",
+   "sha": "fcc62d81f904a99110e615c0f0b549925bc38fda"
+  },
+  {
+   "row": 58,
+   "primary": "False Positive Suppression",
+   "secondary": null,
+   "rule": "3",
+   "evidence": "removing false positives keywords",
+   "sha": "fdbe20aa1e837e9500a68fa86fe3264166478098"
+  },
+  {
+   "row": 59,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Push new version of rules",
+   "sha": "103aae9d4b1d7774073376c1e405c2d39b209fec"
+  },
+  {
+   "row": 60,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Push new version of rules",
+   "sha": "26f7a582a0ec954ff8de9c4d22bf6ef6d8093469"
+  },
+  {
+   "row": 61,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Push new version of rules",
+   "sha": "6de6bc4da4c598f96836096d214be87be9c52441"
+  },
+  {
+   "row": 62,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Push new version of rules",
+   "sha": "77660b053313fbcfb9ef6b1dc6b9030dcfdfc0f9"
+  },
+  {
+   "row": 63,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Push new version of rules",
+   "sha": "8a027aace81ff3534a583b15e443338cd9868999"
+  },
+  {
+   "row": 64,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Push new version of rules",
+   "sha": "fa04ecba249053ed20a90c300f953a7c53bd9f97"
+  },
+  {
+   "row": 65,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Push new version of rules",
+   "sha": "fb0673a9d941ecdce0eee47041de313648d608a6"
+  },
+  {
+   "row": 66,
+   "primary": "Malware Evolution",
+   "secondary": null,
+   "rule": "4",
+   "evidence": "Added new YARA rules.",
+   "sha": "21dab57aada09f69791d1b311b3fdfca10961041"
+  },
+  {
+   "row": 67,
+   "primary": "Malware Evolution",
+   "secondary": null,
+   "rule": "4",
+   "evidence": "Added new YARA rules.",
+   "sha": "4a8dc19225724a302b49b192f9af039a2a3a26ec"
+  },
+  {
+   "row": 68,
+   "primary": "Malware Evolution",
+   "secondary": null,
+   "rule": "4",
+   "evidence": "Added new YARA rules.",
+   "sha": "909293e33bb218d963905a9d0db54da4cc593af3"
+  },
+  {
+   "row": 69,
+   "primary": "Malware Evolution",
+   "secondary": null,
+   "rule": "4",
+   "evidence": "Added new YARA rules.",
+   "sha": "a7f6e10dcd94240ba433cc56fa982e79e546ff50"
+  },
+  {
+   "row": 70,
+   "primary": "Malware Evolution",
+   "secondary": null,
+   "rule": "4",
+   "evidence": "Added new YARA rules.",
+   "sha": "d4a6f358135bd52f69aa9fa6ec92fd14a1b95516"
+  },
+  {
+   "row": 71,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Update gen_webshells.yar",
+   "sha": "25fbd3a82e4a4bc5a07019cae7dc0e0107e31e04"
+  },
+  {
+   "row": 72,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "test",
+   "sha": "507a836c42502149b506837518b79b4c6f286886"
+  },
+  {
+   "row": 73,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Update gen_webshells_2021_v4.yar",
+   "sha": "5aebb09fd058e83e97d0cf9a7ed5c7edca09c728"
+  },
+  {
+   "row": 74,
+   "primary": "Malware Evolution",
+   "secondary": null,
+   "rule": "4, 6, 7",
+   "evidence": "Create gen_webshells.yar",
+   "sha": "d9a87bcc5fa87b8554c4052805cf0ca6f7441235"
+  },
+  {
+   "row": 75,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Update capa.yar",
+   "sha": "dad53b6f8debf813fb52cac57ab5f6d490410706"
+  },
+  {
+   "row": 76,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "4, 6",
+   "evidence": "add gen_webshells.yar",
+   "sha": "e64ebaf2da80951156a7d31b16c8d7ff098a3fec"
+  },
+  {
+   "row": 77,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Update gen_webshells_no_private_rules.yar",
+   "sha": "f9974ac9a1b75768898e96ad77ed81c212caf34c"
+  },
+  {
+   "row": 78,
+   "primary": "Refactoring",
+   "secondary": null,
+   "rule": "4",
+   "evidence": "lower rule to info",
+   "sha": "28ed81a8ca1bb7fa5e90addaa3f0251fc6d006d5"
+  },
+  {
+   "row": 79,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Release 2.1.0 update",
+   "sha": "808417159a173d99420bef9c17edeaa5da8016b4"
+  },
+  {
+   "row": 80,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "rtf unicode template",
+   "sha": "8a2a1e4f9f2c539e34535ed15e433d67e92bc007"
+  },
+  {
+   "row": 81,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Update quicksand_exploits.yara",
+   "sha": "8dd0ed1370110caed30311e742237155e12f3a0c"
+  },
+  {
+   "row": 82,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "ole template, openoffice remote template rules",
+   "sha": "90dab8680bee3d6e7b964fe48356c836700aa769"
+  },
+  {
+   "row": 83,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "2.0.13",
+   "sha": "90fabf8b91bf3be6e14ad30fd961c44d7e757546"
+  },
+  {
+   "row": 84,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Update quicksand_exploits.yara",
+   "sha": "9e7e4d1daca79f364c272fc0e80087177996a208"
+  },
+  {
+   "row": 85,
+   "primary": "Malware Evolution",
+   "secondary": null,
+   "rule": "4",
+   "evidence": "added some excel sigs from a twitter sample",
+   "sha": "f05c7a59bc636a519de0784f57e05398fddc37dc"
+  },
+  {
+   "row": 86,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Update packer.yara",
+   "sha": "1ed4b2ee43d320ce7b8ed15a77460956bcbfea50"
+  },
+  {
+   "row": 87,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Few changes",
+   "sha": "2008f786abfafc10a3eaec6a466835823a9c92ae"
+  },
+  {
+   "row": 88,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Update packer.yara",
+   "sha": "3762cc8b2619b32e6bc1b1a65c75a7a71d23f13e"
+  },
+  {
+   "row": 89,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Update packer.yara",
+   "sha": "38b1a8694282fff0740b9ab274b12776b0ae53a2"
+  },
+  {
+   "row": 90,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Update packer_compiler_signatures.yara",
+   "sha": "a0a72f99bd2f7eb8b52cb647366de18946145670"
+  },
+  {
+   "row": 91,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Update packer_compiler_signatures.yara",
+   "sha": "a73cc74cdaa01e3f9fec89095484714bdd6ad86b"
+  },
+  {
+   "row": 92,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Update packer.yara",
+   "sha": "ecd166268c8f38a7d0e48a19e8b16a60a80a8bd0"
+  },
+  {
+   "row": 93,
+   "primary": "Malware Evolution",
+   "secondary": null,
+   "rule": "1, 4, 7",
+   "evidence": "added more elfhash sigs",
+   "sha": "ee8154f75c184126bfadae81576fcee9d2758dd0"
+  },
+  {
+   "row": 94,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Update packer_compiler_signatures.yara",
+   "sha": "f146b8242392bc7e2b51a6e756687f659aed3633"
+  },
+  {
+   "row": 95,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5, 6",
+   "evidence": "add advisory for issue #176",
+   "sha": "0d301454347df2143978a1b040fe6b84e9d92e20"
+  },
+  {
+   "row": 96,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "1, 5",
+   "evidence": "Fix suspicious_packer_section rule\n\n1. The check of first two bytes was wrong for PE files.\n2. Limit the search to the first 1024 bytes of the files, which\n   should be sufficient to match on section names.",
+   "sha": "5c6545aeb84001e861f2377eb372f038cccc5967"
+  },
+  {
+   "row": 97,
+   "primary": "Malware Evolution",
+   "secondary": null,
+   "rule": "1, 4",
+   "evidence": "Adding Rule https://www.cylance.com/en_us/blog/the-deception-project-a-new-japanese-centric-threat.html",
+   "sha": "c65babe682ee0d345e9c9b810ddadd15eefec21e"
+  },
+  {
+   "row": 98,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Update APT_NGO.yar",
+   "sha": "d910faf20ec1438567d92eadd2dfc49ac9e5a8e5"
+  },
+  {
+   "row": 99,
+   "primary": "Malware Evolution",
+   "secondary": null,
+   "rule": "4, 6",
+   "evidence": "Adding malware/APT_Grasshopper.yar",
+   "sha": "d9c8783f1826350c5454dfdfb6a0118e434bbc09"
+  },
+  {
+   "row": 100,
+   "primary": "Unknown",
+   "secondary": null,
+   "rule": "5",
+   "evidence": "Update APT_KeyBoy.yar",
+   "sha": "db73ef22fb0a5d5861de50faee67333c9d80ea03"
+  }
+ ]
+}

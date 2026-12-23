@@ -1,0 +1,17 @@
+2026-09-26 08:19:42 [evolution(plyara-success/yaramod-input)] starting stream of data/processed/rules_dataset_evolution.jsonl (8,835,087,315 bytes)
+2026-09-26 08:19:53 [evolution(plyara-success/yaramod-input)] 200,000 lines read, 199,395 distinct keys, 11.0s elapsed
+2026-09-26 08:20:04 [evolution(plyara-success/yaramod-input)] 400,000 lines read, 386,132 distinct keys, 22.8s elapsed
+2026-09-26 08:20:13 [evolution(plyara-success/yaramod-input)] 600,000 lines read, 586,132 distinct keys, 31.1s elapsed
+2026-09-26 08:20:17 [evolution(plyara-success/yaramod-input)] 800,000 lines read, 634,132 distinct keys, 34.9s elapsed
+2026-09-26 08:20:20 [evolution(plyara-success/yaramod-input)] 1,000,000 lines read, 638,797 distinct keys, 38.6s elapsed
+2026-09-26 08:20:25 [evolution(plyara-success/yaramod-input)] 1,200,000 lines read, 716,720 distinct keys, 43.0s elapsed
+2026-09-26 08:20:29 [evolution(plyara-success/yaramod-input)] 1,400,000 lines read, 837,956 distinct keys, 47.5s elapsed
+2026-09-26 08:20:30 [evolution(plyara-success/yaramod-input)] done: 1,451,257 lines, 0 malformed, 889,213 distinct keys, 48.8s
+2026-09-26 08:20:30 [metrics(yaramod-success)] starting stream of data/processed/rules_metrics_deltas_fixed.jsonl (973,335,666 bytes)
+2026-09-26 08:20:32 [metrics(yaramod-success)] 200,000 lines read, 186,416 distinct keys, 1.9s elapsed
+2026-09-26 08:20:34 [metrics(yaramod-success)] 400,000 lines read, 386,140 distinct keys, 3.7s elapsed
+2026-09-26 08:20:36 [metrics(yaramod-success)] 600,000 lines read, 538,772 distinct keys, 5.5s elapsed
+2026-09-26 08:20:38 [metrics(yaramod-success)] 800,000 lines read, 549,509 distinct keys, 7.4s elapsed
+2026-09-26 08:20:40 [metrics(yaramod-success)] 1,000,000 lines read, 589,118 distinct keys, 9.1s elapsed
+2026-09-26 08:20:41 [metrics(yaramod-success)] 1,200,000 lines read, 655,446 distinct keys, 10.8s elapsed
+2026-09-26 08:20:43 [metrics(yaramod-success)] done: 1,366,512 lines, 0 malformed, 804,476 distinct keys, 12.5s

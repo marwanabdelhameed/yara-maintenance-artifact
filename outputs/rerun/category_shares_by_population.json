@@ -1,0 +1,504 @@
+{
+  "rows": [
+    {
+      "group": "aggregator",
+      "repositories": 2,
+      "revisions": 332849,
+      "outside_base_rows": 45639,
+      "counts": {
+        "metadata_only": 325414,
+        "cosmetic_only": 2611,
+        "condition_only": 235,
+        "strings_only": 3746,
+        "strings_and_condition": 843
+      },
+      "share_pct": {
+        "metadata_only": 97.8,
+        "cosmetic_only": 0.8,
+        "condition_only": 0.1,
+        "strings_only": 1.1,
+        "strings_and_condition": 0.3
+      },
+      "non_logic_pct": 98.6,
+      "logic_pct": 1.4,
+      "macro_average_pct": {
+        "metadata_only": 84.9,
+        "cosmetic_only": 14.2,
+        "condition_only": 0.0,
+        "strings_only": 0.7,
+        "strings_and_condition": 0.2
+      },
+      "per_repo_median_iqr_pct": {
+        "metadata_only": {
+          "median": 84.9,
+          "q1": 78.3,
+          "q3": 91.5
+        },
+        "cosmetic_only": {
+          "median": 14.2,
+          "q1": 7.3,
+          "q3": 21.0
+        },
+        "condition_only": {
+          "median": 0.0,
+          "q1": 0.0,
+          "q3": 0.1
+        },
+        "strings_only": {
+          "median": 0.7,
+          "q1": 0.5,
+          "q3": 0.9
+        },
+        "strings_and_condition": {
+          "median": 0.2,
+          "q1": 0.1,
+          "q3": 0.2
+        }
+      },
+      "per_repo_non_logic_median_iqr_pct": {
+        "median": 99.1,
+        "q1": 98.8,
+        "q3": 99.3
+      },
+      "proxy_counts_pct": 0.6,
+      "proxy_counts_ast_pct": 0.6,
+      "proxy_per_repo_median_iqr_pct": {
+        "median": 0.4,
+        "q1": 0.3,
+        "q3": 0.5
+      },
+      "proxy_ast_per_repo_median_iqr_pct": {
+        "median": 0.4,
+        "q1": 0.3,
+        "q3": 0.5
+      }
+    },
+    {
+      "group": "program_generated",
+      "repositories": 10,
+      "revisions": 406492,
+      "outside_base_rows": 10706,
+      "counts": {
+        "metadata_only": 174921,
+        "cosmetic_only": 48192,
+        "condition_only": 119558,
+        "strings_only": 54998,
+        "strings_and_condition": 8823
+      },
+      "share_pct": {
+        "metadata_only": 43.0,
+        "cosmetic_only": 11.9,
+        "condition_only": 29.4,
+        "strings_only": 13.5,
+        "strings_and_condition": 2.2
+      },
+      "non_logic_pct": 54.9,
+      "logic_pct": 45.1,
+      "macro_average_pct": {
+        "metadata_only": 45.3,
+        "cosmetic_only": 18.2,
+        "condition_only": 11.9,
+        "strings_only": 20.2,
+        "strings_and_condition": 4.4
+      },
+      "per_repo_median_iqr_pct": {
+        "metadata_only": {
+          "median": 39.0,
+          "q1": 1.3,
+          "q3": 91.9
+        },
+        "cosmetic_only": {
+          "median": 0.9,
+          "q1": 0.0,
+          "q3": 22.4
+        },
+        "condition_only": {
+          "median": 0.6,
+          "q1": 0.0,
+          "q3": 6.0
+        },
+        "strings_only": {
+          "median": 7.8,
+          "q1": 0.4,
+          "q3": 23.4
+        },
+        "strings_and_condition": {
+          "median": 0.9,
+          "q1": 0.0,
+          "q3": 3.9
+        }
+      },
+      "per_repo_non_logic_median_iqr_pct": {
+        "median": 65.0,
+        "q1": 40.0,
+        "q3": 95.8
+      },
+      "proxy_counts_pct": 25.5,
+      "proxy_counts_ast_pct": 32.3,
+      "proxy_per_repo_median_iqr_pct": {
+        "median": 10.5,
+        "q1": 1.1,
+        "q3": 28.8
+      },
+      "proxy_ast_per_repo_median_iqr_pct": {
+        "median": 10.5,
+        "q1": 1.1,
+        "q3": 35.6
+      }
+    },
+    {
+      "group": "hand_maintained",
+      "repositories": 12,
+      "revisions": 64072,
+      "outside_base_rows": 23263,
+      "counts": {
+        "metadata_only": 30548,
+        "cosmetic_only": 1314,
+        "condition_only": 455,
+        "strings_only": 31047,
+        "strings_and_condition": 708
+      },
+      "share_pct": {
+        "metadata_only": 47.7,
+        "cosmetic_only": 2.1,
+        "condition_only": 0.7,
+        "strings_only": 48.5,
+        "strings_and_condition": 1.1
+      },
+      "non_logic_pct": 49.7,
+      "logic_pct": 50.3,
+      "macro_average_pct": {
+        "metadata_only": 50.9,
+        "cosmetic_only": 15.5,
+        "condition_only": 4.5,
+        "strings_only": 24.2,
+        "strings_and_condition": 4.9
+      },
+      "per_repo_median_iqr_pct": {
+        "metadata_only": {
+          "median": 58.7,
+          "q1": 11.6,
+          "q3": 91.9
+        },
+        "cosmetic_only": {
+          "median": 2.4,
+          "q1": 0.0,
+          "q3": 23.7
+        },
+        "condition_only": {
+          "median": 1.6,
+          "q1": 0.2,
+          "q3": 7.1
+        },
+        "strings_only": {
+          "median": 7.3,
+          "q1": 2.1,
+          "q3": 22.8
+        },
+        "strings_and_condition": {
+          "median": 3.0,
+          "q1": 1.1,
+          "q3": 5.3
+        }
+      },
+      "per_repo_non_logic_median_iqr_pct": {
+        "median": 80.7,
+        "q1": 57.6,
+        "q3": 92.7
+      },
+      "proxy_counts_pct": 6.0,
+      "proxy_counts_ast_pct": 6.0,
+      "proxy_per_repo_median_iqr_pct": {
+        "median": 13.2,
+        "q1": 4.0,
+        "q3": 20.2
+      },
+      "proxy_ast_per_repo_median_iqr_pct": {
+        "median": 13.4,
+        "q1": 4.1,
+        "q3": 20.2
+      }
+    },
+    {
+      "group": "hand_maintained_excl_infection_scanner",
+      "repositories": 11,
+      "revisions": 38038,
+      "outside_base_rows": 23263,
+      "counts": {
+        "metadata_only": 30548,
+        "cosmetic_only": 1314,
+        "condition_only": 455,
+        "strings_only": 5013,
+        "strings_and_condition": 708
+      },
+      "share_pct": {
+        "metadata_only": 80.3,
+        "cosmetic_only": 3.5,
+        "condition_only": 1.2,
+        "strings_only": 13.2,
+        "strings_and_condition": 1.9
+      },
+      "non_logic_pct": 83.8,
+      "logic_pct": 16.2,
+      "macro_average_pct": {
+        "metadata_only": 55.5,
+        "cosmetic_only": 16.9,
+        "condition_only": 4.9,
+        "strings_only": 17.3,
+        "strings_and_condition": 5.3
+      },
+      "per_repo_median_iqr_pct": {
+        "metadata_only": {
+          "median": 77.2,
+          "q1": 14.0,
+          "q3": 92.1
+        },
+        "cosmetic_only": {
+          "median": 3.3,
+          "q1": 0.2,
+          "q3": 24.7
+        },
+        "condition_only": {
+          "median": 2.2,
+          "q1": 0.4,
+          "q3": 8.5
+        },
+        "strings_only": {
+          "median": 4.7,
+          "q1": 1.7,
+          "q3": 13.4
+        },
+        "strings_and_condition": {
+          "median": 3.7,
+          "q1": 1.8,
+          "q3": 6.0
+        }
+      },
+      "per_repo_non_logic_median_iqr_pct": {
+        "median": 81.0,
+        "q1": 70.7,
+        "q3": 92.9
+      },
+      "proxy_counts_pct": 10.1,
+      "proxy_counts_ast_pct": 10.2,
+      "proxy_per_repo_median_iqr_pct": {
+        "median": 15.4,
+        "q1": 4.6,
+        "q3": 20.8
+      },
+      "proxy_ast_per_repo_median_iqr_pct": {
+        "median": 15.7,
+        "q1": 4.6,
+        "q3": 20.9
+      }
+    },
+    {
+      "group": "infection_scanner",
+      "repositories": 1,
+      "revisions": 26034,
+      "outside_base_rows": 0,
+      "counts": {
+        "metadata_only": 0,
+        "cosmetic_only": 0,
+        "condition_only": 0,
+        "strings_only": 26034,
+        "strings_and_condition": 0
+      },
+      "share_pct": {
+        "metadata_only": 0.0,
+        "cosmetic_only": 0.0,
+        "condition_only": 0.0,
+        "strings_only": 100.0,
+        "strings_and_condition": 0.0
+      },
+      "non_logic_pct": 0.0,
+      "logic_pct": 100.0,
+      "macro_average_pct": {
+        "metadata_only": 0.0,
+        "cosmetic_only": 0.0,
+        "condition_only": 0.0,
+        "strings_only": 100.0,
+        "strings_and_condition": 0.0
+      },
+      "proxy_counts_pct": 0.0,
+      "proxy_counts_ast_pct": 0.0,
+      "proxy_per_repo_median_iqr_pct": null,
+      "proxy_ast_per_repo_median_iqr_pct": null
+    },
+    {
+      "group": "below_threshold",
+      "repositories": 101,
+      "revisions": 1063,
+      "outside_base_rows": 5129,
+      "counts": {
+        "metadata_only": 370,
+        "cosmetic_only": 231,
+        "condition_only": 72,
+        "strings_only": 235,
+        "strings_and_condition": 155
+      },
+      "share_pct": {
+        "metadata_only": 34.8,
+        "cosmetic_only": 21.7,
+        "condition_only": 6.8,
+        "strings_only": 22.1,
+        "strings_and_condition": 14.6
+      },
+      "non_logic_pct": 56.5,
+      "logic_pct": 43.5,
+      "macro_average_pct": {
+        "metadata_only": 34.2,
+        "cosmetic_only": 20.2,
+        "condition_only": 8.7,
+        "strings_only": 23.9,
+        "strings_and_condition": 13.1
+      },
+      "per_repo_median_iqr_pct": {
+        "metadata_only": {
+          "median": 13.3,
+          "q1": 0.0,
+          "q3": 70.6
+        },
+        "cosmetic_only": {
+          "median": 0.0,
+          "q1": 0.0,
+          "q3": 28.6
+        },
+        "condition_only": {
+          "median": 0.0,
+          "q1": 0.0,
+          "q3": 8.7
+        },
+        "strings_only": {
+          "median": 5.6,
+          "q1": 0.0,
+          "q3": 38.5
+        },
+        "strings_and_condition": {
+          "median": 0.0,
+          "q1": 0.0,
+          "q3": 15.0
+        }
+      },
+      "per_repo_non_logic_median_iqr_pct": {
+        "median": 60.0,
+        "q1": 0.0,
+        "q3": 100.0
+      },
+      "proxy_counts_pct": 31.9,
+      "proxy_counts_ast_pct": 32.2,
+      "proxy_per_repo_median_iqr_pct": {
+        "median": 20.0,
+        "q1": 0.0,
+        "q3": 55.6
+      },
+      "proxy_ast_per_repo_median_iqr_pct": {
+        "median": 20.0,
+        "q1": 0.0,
+        "q3": 56.5
+      }
+    },
+    {
+      "group": "all",
+      "repositories": 125,
+      "revisions": 804476,
+      "outside_base_rows": 84737,
+      "counts": {
+        "metadata_only": 531253,
+        "cosmetic_only": 52348,
+        "condition_only": 120320,
+        "strings_only": 90026,
+        "strings_and_condition": 10529
+      },
+      "share_pct": {
+        "metadata_only": 66.0,
+        "cosmetic_only": 6.5,
+        "condition_only": 15.0,
+        "strings_only": 11.2,
+        "strings_and_condition": 1.3
+      },
+      "non_logic_pct": 72.5,
+      "logic_pct": 27.5,
+      "macro_average_pct": {
+        "metadata_only": 37.5,
+        "cosmetic_only": 19.5,
+        "condition_only": 8.4,
+        "strings_only": 23.2,
+        "strings_and_condition": 11.4
+      },
+      "per_repo_median_iqr_pct": {
+        "metadata_only": {
+          "median": 15.4,
+          "q1": 0.0,
+          "q3": 77.2
+        },
+        "cosmetic_only": {
+          "median": 0.0,
+          "q1": 0.0,
+          "q3": 26.8
+        },
+        "condition_only": {
+          "median": 0.0,
+          "q1": 0.0,
+          "q3": 7.7
+        },
+        "strings_only": {
+          "median": 4.7,
+          "q1": 0.0,
+          "q3": 33.3
+        },
+        "strings_and_condition": {
+          "median": 0.0,
+          "q1": 0.0,
+          "q3": 11.1
+        }
+      },
+      "per_repo_non_logic_median_iqr_pct": {
+        "median": 66.7,
+        "q1": 15.4,
+        "q3": 100.0
+      },
+      "proxy_counts_pct": 13.7,
+      "proxy_counts_ast_pct": 17.1,
+      "proxy_per_repo_median_iqr_pct": {
+        "median": 15.4,
+        "q1": 0.0,
+        "q3": 50.0
+      },
+      "proxy_ast_per_repo_median_iqr_pct": {
+        "median": 15.7,
+        "q1": 0.0,
+        "q3": 52.9
+      }
+    }
+  ],
+  "controls": {
+    "total_804476": true,
+    "group_sums": true,
+    "non_logic_72_5": true,
+    "proxy_vs_paper": {
+      "aggregator": {
+        "paper": 0.6,
+        "counts": 0.6,
+        "counts_ast": 0.6
+      },
+      "program_generated": {
+        "paper": 32.3,
+        "counts": 25.5,
+        "counts_ast": 32.3
+      },
+      "hand_maintained": {
+        "paper": 6.0,
+        "counts": 6.0,
+        "counts_ast": 6.0
+      },
+      "below_threshold": {
+        "paper": 32.2,
+        "counts": 31.9,
+        "counts_ast": 32.2
+      }
+    }
+  },
+  "dedup_index": "data/processed/rule_revision_index_dedup.jsonl",
+  "dedup_key_count": 804476
+}

@@ -1,0 +1,13 @@
+{
+  "eligible": 395,
+  "shared": 145,
+  "largest_exact": 106,
+  "any_exact": 127,
+  "dedup_records_seen": 804476,
+  "controls": {
+    "eligible_395": true,
+    "shared_145": true,
+    "largest_exact_106": true,
+    "any_exact_127": true
+  }
+}

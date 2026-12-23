@@ -1,0 +1,19 @@
+# 098  zourick/yrepo  commit d910faf20ec1438567d92eadd2dfc49ac9e5a8e5
+# URL: https://github.com/zourick/yrepo/commit/d910faf20ec1438567d92eadd2dfc49ac9e5a8e5
+# Date: 2017-01-23T07:15:27Z
+# Message:
+#   Update APT_NGO.yar
+# Files touched: 1
+#   modified: malware/APT_NGO.yar (+1 -1)
+
+--- a/malware/APT_NGO.yar
++++ b/malware/APT_NGO.yar
+@@ -27,7 +27,7 @@ rule APT_NGO_wuaclt
+     ($a and $b and $c) or ($d and $e) or ($f and $g and $h)
+ }
+ 
+-rule APT_NGO_wuaclt_PDF : PDF
++rule APT_NGO_wuaclt_PDF
+ {
+         meta:
+             author = "AlienVault Labs"

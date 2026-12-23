@@ -1,0 +1,1576 @@
+{
+ "change_type": {
+  "revisions": 6909,
+  "sidecar_rows_found": 6909,
+  "change_type_v2_equals_reference": "2412/6909",
+  "change_type_v1_equals_reference": "6909/6909",
+  "used": "change_type_v1"
+ },
+ "v0": {
+  "cells": {
+   "Malware Evolution": {
+    "k": 52,
+    "n": 56,
+    "pct": 92.9,
+    "wilson95": [
+     83.0,
+     97.2
+    ]
+   },
+   "False Positive Suppression": {
+    "k": 10,
+    "n": 13,
+    "pct": 76.9,
+    "wilson95": [
+     49.7,
+     91.8
+    ]
+   },
+   "Refactoring": {
+    "k": 1,
+    "n": 13,
+    "pct": 7.7,
+    "wilson95": [
+     1.4,
+     33.3
+    ]
+   },
+   "Unknown": {
+    "k": 0,
+    "n": 10,
+    "pct": 0.0,
+    "wilson95": [
+     0.0,
+     27.8
+    ]
+   }
+  },
+  "mismatches": {},
+  "pass": true
+ },
+ "v1": {
+  "(i) v3 label other than Unknown": {
+   "n_subset": 36,
+   "adjudicated_label_counts": {
+    "Malware Evolution": 25,
+    "False Positive Suppression": 3,
+    "Optimization": 0,
+    "Refactoring": 5,
+    "Unknown": 3
+   },
+   "v3_label_counts": {
+    "Malware Evolution": 24,
+    "False Positive Suppression": 3,
+    "Optimization": 0,
+    "Refactoring": 9,
+    "Unknown": 0
+   },
+   "labels": {
+    "Malware Evolution": {
+     "subset": {
+      "k": 25,
+      "n": 25,
+      "pct": 100.0,
+      "wilson95": [
+       86.7,
+       100.0
+      ]
+     },
+     "rest": {
+      "k": 27,
+      "n": 31,
+      "pct": 87.1,
+      "wilson95": [
+       71.1,
+       94.9
+      ]
+     },
+     "fisher_p": 0.1201,
+     "verdict": "similar or higher: stands"
+    },
+    "False Positive Suppression": {
+     "subset": {
+      "k": 3,
+      "n": 3,
+      "pct": 100.0,
+      "wilson95": [
+       43.9,
+       100.0
+      ]
+     },
+     "rest": {
+      "k": 7,
+      "n": 10,
+      "pct": 70.0,
+      "wilson95": [
+       39.7,
+       89.2
+      ]
+     },
+     "fisher_p": 0.528,
+     "verdict": "similar or higher: stands"
+    },
+    "Refactoring": {
+     "subset": {
+      "k": 0,
+      "n": 5,
+      "pct": 0.0,
+      "wilson95": [
+       0.0,
+       43.4
+      ]
+     },
+     "rest": {
+      "k": 1,
+      "n": 8,
+      "pct": 12.5,
+      "wilson95": [
+       2.2,
+       47.1
+      ]
+     },
+     "fisher_p": 1.0,
+     "verdict": "similar or higher: stands"
+    }
+   }
+  },
+  "(ii) 27-row lenient list": {
+   "n_subset": 27,
+   "adjudicated_label_counts": {
+    "Malware Evolution": 20,
+    "False Positive Suppression": 3,
+    "Optimization": 0,
+    "Refactoring": 2,
+    "Unknown": 2
+   },
+   "v3_label_counts": {
+    "Malware Evolution": 19,
+    "False Positive Suppression": 3,
+    "Optimization": 0,
+    "Refactoring": 4,
+    "Unknown": 1
+   },
+   "labels": {
+    "Malware Evolution": {
+     "subset": {
+      "k": 20,
+      "n": 20,
+      "pct": 100.0,
+      "wilson95": [
+       83.9,
+       100.0
+      ]
+     },
+     "rest": {
+      "k": 32,
+      "n": 36,
+      "pct": 88.9,
+      "wilson95": [
+       74.7,
+       95.6
+      ]
+     },
+     "fisher_p": 0.2853,
+     "verdict": "similar or higher: stands"
+    },
+    "False Positive Suppression": {
+     "subset": {
+      "k": 3,
+      "n": 3,
+      "pct": 100.0,
+      "wilson95": [
+       43.9,
+       100.0
+      ]
+     },
+     "rest": {
+      "k": 7,
+      "n": 10,
+      "pct": 70.0,
+      "wilson95": [
+       39.7,
+       89.2
+      ]
+     },
+     "fisher_p": 0.528,
+     "verdict": "similar or higher: stands"
+    },
+    "Refactoring": {
+     "subset": {
+      "k": 0,
+      "n": 2,
+      "pct": 0.0,
+      "wilson95": [
+       0.0,
+       65.8
+      ]
+     },
+     "rest": {
+      "k": 1,
+      "n": 11,
+      "pct": 9.1,
+      "wilson95": [
+       1.6,
+       37.7
+      ]
+     },
+     "fisher_p": 1.0,
+     "verdict": "similar or higher: stands"
+    }
+   }
+  },
+  "(ii-30) 30-row lenient list": {
+   "n_subset": 30,
+   "adjudicated_label_counts": {
+    "Malware Evolution": 23,
+    "False Positive Suppression": 3,
+    "Optimization": 0,
+    "Refactoring": 2,
+    "Unknown": 2
+   },
+   "v3_label_counts": {
+    "Malware Evolution": 20,
+    "False Positive Suppression": 3,
+    "Optimization": 0,
+    "Refactoring": 4,
+    "Unknown": 3
+   },
+   "labels": {
+    "Malware Evolution": {
+     "subset": {
+      "k": 23,
+      "n": 23,
+      "pct": 100.0,
+      "wilson95": [
+       85.7,
+       100.0
+      ]
+     },
+     "rest": {
+      "k": 29,
+      "n": 33,
+      "pct": 87.9,
+      "wilson95": [
+       72.7,
+       95.2
+      ]
+     },
+     "fisher_p": 0.1355,
+     "verdict": "similar or higher: stands"
+    },
+    "False Positive Suppression": {
+     "subset": {
+      "k": 3,
+      "n": 3,
+      "pct": 100.0,
+      "wilson95": [
+       43.9,
+       100.0
+      ]
+     },
+     "rest": {
+      "k": 7,
+      "n": 10,
+      "pct": 70.0,
+      "wilson95": [
+       39.7,
+       89.2
+      ]
+     },
+     "fisher_p": 0.528,
+     "verdict": "similar or higher: stands"
+    },
+    "Refactoring": {
+     "subset": {
+      "k": 0,
+      "n": 2,
+      "pct": 0.0,
+      "wilson95": [
+       0.0,
+       65.8
+      ]
+     },
+     "rest": {
+      "k": 1,
+      "n": 11,
+      "pct": 9.1,
+      "wilson95": [
+       1.6,
+       37.7
+      ]
+     },
+     "fisher_p": 1.0,
+     "verdict": "similar or higher: stands"
+    }
+   }
+  },
+  "(iii) strict step-1 keywords": {
+   "n_subset": 3,
+   "adjudicated_label_counts": {
+    "Malware Evolution": 1,
+    "False Positive Suppression": 2,
+    "Optimization": 0,
+    "Refactoring": 0,
+    "Unknown": 0
+   },
+   "v3_label_counts": {
+    "Malware Evolution": 1,
+    "False Positive Suppression": 2,
+    "Optimization": 0,
+    "Refactoring": 0,
+    "Unknown": 0
+   },
+   "labels": {
+    "Malware Evolution": {
+     "subset": {
+      "k": 1,
+      "n": 1,
+      "pct": 100.0,
+      "wilson95": [
+       20.7,
+       100.0
+      ]
+     },
+     "rest": {
+      "k": 51,
+      "n": 55,
+      "pct": 92.7,
+      "wilson95": [
+       82.7,
+       97.1
+      ]
+     },
+     "fisher_p": 1.0,
+     "verdict": "similar or higher: stands"
+    },
+    "False Positive Suppression": {
+     "subset": {
+      "k": 2,
+      "n": 2,
+      "pct": 100.0,
+      "wilson95": [
+       34.2,
+       100.0
+      ]
+     },
+     "rest": {
+      "k": 8,
+      "n": 11,
+      "pct": 72.7,
+      "wilson95": [
+       43.4,
+       90.3
+      ]
+     },
+     "fisher_p": 1.0,
+     "verdict": "similar or higher: stands"
+    },
+    "Refactoring": {
+     "subset": {
+      "k": 0,
+      "n": 0,
+      "pct": null,
+      "wilson95": null
+     },
+     "rest": {
+      "k": 1,
+      "n": 13,
+      "pct": 7.7,
+      "wilson95": [
+       1.4,
+       33.3
+      ]
+     },
+     "fisher_p": null,
+     "verdict": "not testable"
+    }
+   }
+  }
+ },
+ "v2": {
+  "labellers": {
+   "v3": {
+    "n": 100,
+    "counts": {
+     "Malware Evolution": 24,
+     "False Positive Suppression": 3,
+     "Optimization": 0,
+     "Refactoring": 9,
+     "Unknown": 64
+    },
+    "labels": {
+     "Malware Evolution": {
+      "k": 24,
+      "n": 24,
+      "pct": 100.0,
+      "wilson95": [
+       86.2,
+       100.0
+      ]
+     },
+     "False Positive Suppression": {
+      "k": 3,
+      "n": 3,
+      "pct": 100.0,
+      "wilson95": [
+       43.9,
+       100.0
+      ]
+     },
+     "Refactoring": {
+      "k": 1,
+      "n": 9,
+      "pct": 11.1,
+      "wilson95": [
+       2.0,
+       43.5
+      ]
+     },
+     "Unknown": {
+      "k": 34,
+      "n": 64,
+      "pct": 53.1,
+      "wilson95": [
+       41.1,
+       64.8
+      ]
+     }
+    },
+    "Malware Evolution vs diff-derived rest": {
+     "subset": {
+      "k": 24,
+      "n": 24,
+      "pct": 100.0,
+      "wilson95": [
+       86.2,
+       100.0
+      ]
+     },
+     "rest": {
+      "k": 28,
+      "n": 32,
+      "pct": 87.5,
+      "wilson95": [
+       71.9,
+       95.0
+      ]
+     },
+     "fisher_p": 0.1268,
+     "verdict": "similar or higher: stands"
+    },
+    "Malware Evolution by population": {
+     "program-generated": {
+      "k": 14,
+      "n": 14,
+      "pct": 100.0,
+      "wilson95": [
+       78.5,
+       100.0
+      ]
+     },
+     "hand-maintained": {
+      "k": 10,
+      "n": 10,
+      "pct": 100.0,
+      "wilson95": [
+       72.2,
+       100.0
+      ]
+     }
+    },
+    "False Positive Suppression vs diff-derived rest": {
+     "subset": {
+      "k": 3,
+      "n": 3,
+      "pct": 100.0,
+      "wilson95": [
+       43.9,
+       100.0
+      ]
+     },
+     "rest": {
+      "k": 7,
+      "n": 10,
+      "pct": 70.0,
+      "wilson95": [
+       39.7,
+       89.2
+      ]
+     },
+     "fisher_p": 0.528,
+     "verdict": "similar or higher: stands"
+    },
+    "False Positive Suppression by population": {
+     "program-generated": {
+      "k": 1,
+      "n": 1,
+      "pct": 100.0,
+      "wilson95": [
+       20.7,
+       100.0
+      ]
+     },
+     "hand-maintained": {
+      "k": 2,
+      "n": 2,
+      "pct": 100.0,
+      "wilson95": [
+       34.2,
+       100.0
+      ]
+     }
+    }
+   },
+   "gemini-M": {
+    "n": 100,
+    "counts": {
+     "Malware Evolution": 21,
+     "False Positive Suppression": 3,
+     "Optimization": 0,
+     "Refactoring": 7,
+     "Unknown": 69
+    },
+    "labels": {
+     "Malware Evolution": {
+      "k": 21,
+      "n": 21,
+      "pct": 100.0,
+      "wilson95": [
+       84.5,
+       100.0
+      ]
+     },
+     "False Positive Suppression": {
+      "k": 3,
+      "n": 3,
+      "pct": 100.0,
+      "wilson95": [
+       43.9,
+       100.0
+      ]
+     },
+     "Refactoring": {
+      "k": 1,
+      "n": 7,
+      "pct": 14.3,
+      "wilson95": [
+       2.6,
+       51.3
+      ]
+     },
+     "Unknown": {
+      "k": 36,
+      "n": 69,
+      "pct": 52.2,
+      "wilson95": [
+       40.6,
+       63.5
+      ]
+     }
+    },
+    "Malware Evolution vs diff-derived rest": {
+     "subset": {
+      "k": 21,
+      "n": 21,
+      "pct": 100.0,
+      "wilson95": [
+       84.5,
+       100.0
+      ]
+     },
+     "rest": {
+      "k": 31,
+      "n": 35,
+      "pct": 88.6,
+      "wilson95": [
+       74.0,
+       95.5
+      ]
+     },
+     "fisher_p": 0.2856,
+     "verdict": "similar or higher: stands"
+    },
+    "Malware Evolution by population": {
+     "program-generated": {
+      "k": 12,
+      "n": 12,
+      "pct": 100.0,
+      "wilson95": [
+       75.8,
+       100.0
+      ]
+     },
+     "hand-maintained": {
+      "k": 9,
+      "n": 9,
+      "pct": 100.0,
+      "wilson95": [
+       70.1,
+       100.0
+      ]
+     }
+    },
+    "False Positive Suppression vs diff-derived rest": {
+     "subset": {
+      "k": 3,
+      "n": 3,
+      "pct": 100.0,
+      "wilson95": [
+       43.9,
+       100.0
+      ]
+     },
+     "rest": {
+      "k": 7,
+      "n": 10,
+      "pct": 70.0,
+      "wilson95": [
+       39.7,
+       89.2
+      ]
+     },
+     "fisher_p": 0.528,
+     "verdict": "similar or higher: stands"
+    },
+    "False Positive Suppression by population": {
+     "program-generated": {
+      "k": 1,
+      "n": 1,
+      "pct": 100.0,
+      "wilson95": [
+       20.7,
+       100.0
+      ]
+     },
+     "hand-maintained": {
+      "k": 2,
+      "n": 2,
+      "pct": 100.0,
+      "wilson95": [
+       34.2,
+       100.0
+      ]
+     }
+    }
+   },
+   "gemini-H": {
+    "n": 100,
+    "counts": {
+     "Malware Evolution": 24,
+     "False Positive Suppression": 3,
+     "Optimization": 0,
+     "Refactoring": 8,
+     "Unknown": 65
+    },
+    "labels": {
+     "Malware Evolution": {
+      "k": 24,
+      "n": 24,
+      "pct": 100.0,
+      "wilson95": [
+       86.2,
+       100.0
+      ]
+     },
+     "False Positive Suppression": {
+      "k": 3,
+      "n": 3,
+      "pct": 100.0,
+      "wilson95": [
+       43.9,
+       100.0
+      ]
+     },
+     "Refactoring": {
+      "k": 1,
+      "n": 8,
+      "pct": 12.5,
+      "wilson95": [
+       2.2,
+       47.1
+      ]
+     },
+     "Unknown": {
+      "k": 34,
+      "n": 65,
+      "pct": 52.3,
+      "wilson95": [
+       40.4,
+       64.0
+      ]
+     }
+    },
+    "Malware Evolution vs diff-derived rest": {
+     "subset": {
+      "k": 24,
+      "n": 24,
+      "pct": 100.0,
+      "wilson95": [
+       86.2,
+       100.0
+      ]
+     },
+     "rest": {
+      "k": 28,
+      "n": 32,
+      "pct": 87.5,
+      "wilson95": [
+       71.9,
+       95.0
+      ]
+     },
+     "fisher_p": 0.1268,
+     "verdict": "similar or higher: stands"
+    },
+    "Malware Evolution by population": {
+     "program-generated": {
+      "k": 14,
+      "n": 14,
+      "pct": 100.0,
+      "wilson95": [
+       78.5,
+       100.0
+      ]
+     },
+     "hand-maintained": {
+      "k": 10,
+      "n": 10,
+      "pct": 100.0,
+      "wilson95": [
+       72.2,
+       100.0
+      ]
+     }
+    },
+    "False Positive Suppression vs diff-derived rest": {
+     "subset": {
+      "k": 3,
+      "n": 3,
+      "pct": 100.0,
+      "wilson95": [
+       43.9,
+       100.0
+      ]
+     },
+     "rest": {
+      "k": 7,
+      "n": 10,
+      "pct": 70.0,
+      "wilson95": [
+       39.7,
+       89.2
+      ]
+     },
+     "fisher_p": 0.528,
+     "verdict": "similar or higher: stands"
+    },
+    "False Positive Suppression by population": {
+     "program-generated": {
+      "k": 1,
+      "n": 1,
+      "pct": 100.0,
+      "wilson95": [
+       20.7,
+       100.0
+      ]
+     },
+     "hand-maintained": {
+      "k": 2,
+      "n": 2,
+      "pct": 100.0,
+      "wilson95": [
+       34.2,
+       100.0
+      ]
+     }
+    }
+   },
+   "gemini-S": {
+    "n": 100,
+    "counts": {
+     "Malware Evolution": 22,
+     "False Positive Suppression": 3,
+     "Optimization": 0,
+     "Refactoring": 8,
+     "Unknown": 67
+    },
+    "labels": {
+     "Malware Evolution": {
+      "k": 22,
+      "n": 22,
+      "pct": 100.0,
+      "wilson95": [
+       85.1,
+       100.0
+      ]
+     },
+     "False Positive Suppression": {
+      "k": 3,
+      "n": 3,
+      "pct": 100.0,
+      "wilson95": [
+       43.9,
+       100.0
+      ]
+     },
+     "Refactoring": {
+      "k": 1,
+      "n": 8,
+      "pct": 12.5,
+      "wilson95": [
+       2.2,
+       47.1
+      ]
+     },
+     "Unknown": {
+      "k": 34,
+      "n": 67,
+      "pct": 50.7,
+      "wilson95": [
+       39.1,
+       62.3
+      ]
+     }
+    },
+    "Malware Evolution vs diff-derived rest": {
+     "subset": {
+      "k": 22,
+      "n": 22,
+      "pct": 100.0,
+      "wilson95": [
+       85.1,
+       100.0
+      ]
+     },
+     "rest": {
+      "k": 30,
+      "n": 34,
+      "pct": 88.2,
+      "wilson95": [
+       73.4,
+       95.3
+      ]
+     },
+     "fisher_p": 0.1462,
+     "verdict": "similar or higher: stands"
+    },
+    "Malware Evolution by population": {
+     "program-generated": {
+      "k": 12,
+      "n": 12,
+      "pct": 100.0,
+      "wilson95": [
+       75.8,
+       100.0
+      ]
+     },
+     "hand-maintained": {
+      "k": 10,
+      "n": 10,
+      "pct": 100.0,
+      "wilson95": [
+       72.2,
+       100.0
+      ]
+     }
+    },
+    "False Positive Suppression vs diff-derived rest": {
+     "subset": {
+      "k": 3,
+      "n": 3,
+      "pct": 100.0,
+      "wilson95": [
+       43.9,
+       100.0
+      ]
+     },
+     "rest": {
+      "k": 7,
+      "n": 10,
+      "pct": 70.0,
+      "wilson95": [
+       39.7,
+       89.2
+      ]
+     },
+     "fisher_p": 0.528,
+     "verdict": "similar or higher: stands"
+    },
+    "False Positive Suppression by population": {
+     "program-generated": {
+      "k": 1,
+      "n": 1,
+      "pct": 100.0,
+      "wilson95": [
+       20.7,
+       100.0
+      ]
+     },
+     "hand-maintained": {
+      "k": 2,
+      "n": 2,
+      "pct": 100.0,
+      "wilson95": [
+       34.2,
+       100.0
+      ]
+     }
+    }
+   },
+   "gemini-M-api": {
+    "n": 100,
+    "counts": {
+     "Malware Evolution": 21,
+     "False Positive Suppression": 3,
+     "Optimization": 0,
+     "Refactoring": 8,
+     "Unknown": 68
+    },
+    "labels": {
+     "Malware Evolution": {
+      "k": 21,
+      "n": 21,
+      "pct": 100.0,
+      "wilson95": [
+       84.5,
+       100.0
+      ]
+     },
+     "False Positive Suppression": {
+      "k": 3,
+      "n": 3,
+      "pct": 100.0,
+      "wilson95": [
+       43.9,
+       100.0
+      ]
+     },
+     "Refactoring": {
+      "k": 1,
+      "n": 8,
+      "pct": 12.5,
+      "wilson95": [
+       2.2,
+       47.1
+      ]
+     },
+     "Unknown": {
+      "k": 36,
+      "n": 68,
+      "pct": 52.9,
+      "wilson95": [
+       41.2,
+       64.3
+      ]
+     }
+    },
+    "Malware Evolution vs diff-derived rest": {
+     "subset": {
+      "k": 21,
+      "n": 21,
+      "pct": 100.0,
+      "wilson95": [
+       84.5,
+       100.0
+      ]
+     },
+     "rest": {
+      "k": 31,
+      "n": 35,
+      "pct": 88.6,
+      "wilson95": [
+       74.0,
+       95.5
+      ]
+     },
+     "fisher_p": 0.2856,
+     "verdict": "similar or higher: stands"
+    },
+    "Malware Evolution by population": {
+     "program-generated": {
+      "k": 12,
+      "n": 12,
+      "pct": 100.0,
+      "wilson95": [
+       75.8,
+       100.0
+      ]
+     },
+     "hand-maintained": {
+      "k": 9,
+      "n": 9,
+      "pct": 100.0,
+      "wilson95": [
+       70.1,
+       100.0
+      ]
+     }
+    },
+    "False Positive Suppression vs diff-derived rest": {
+     "subset": {
+      "k": 3,
+      "n": 3,
+      "pct": 100.0,
+      "wilson95": [
+       43.9,
+       100.0
+      ]
+     },
+     "rest": {
+      "k": 7,
+      "n": 10,
+      "pct": 70.0,
+      "wilson95": [
+       39.7,
+       89.2
+      ]
+     },
+     "fisher_p": 0.528,
+     "verdict": "similar or higher: stands"
+    },
+    "False Positive Suppression by population": {
+     "program-generated": {
+      "k": 1,
+      "n": 1,
+      "pct": 100.0,
+      "wilson95": [
+       20.7,
+       100.0
+      ]
+     },
+     "hand-maintained": {
+      "k": 2,
+      "n": 2,
+      "pct": 100.0,
+      "wilson95": [
+       34.2,
+       100.0
+      ]
+     }
+    }
+   },
+   "v3 without the rule 6 rows": {
+    "n": 95,
+    "counts": {
+     "Malware Evolution": 22,
+     "False Positive Suppression": 3,
+     "Optimization": 0,
+     "Refactoring": 7,
+     "Unknown": 63
+    },
+    "labels": {
+     "Malware Evolution": {
+      "k": 22,
+      "n": 22,
+      "pct": 100.0,
+      "wilson95": [
+       85.1,
+       100.0
+      ]
+     },
+     "False Positive Suppression": {
+      "k": 3,
+      "n": 3,
+      "pct": 100.0,
+      "wilson95": [
+       43.9,
+       100.0
+      ]
+     },
+     "Refactoring": {
+      "k": 1,
+      "n": 7,
+      "pct": 14.3,
+      "wilson95": [
+       2.6,
+       51.3
+      ]
+     },
+     "Unknown": {
+      "k": 33,
+      "n": 63,
+      "pct": 52.4,
+      "wilson95": [
+       40.3,
+       64.2
+      ]
+     }
+    },
+    "Malware Evolution vs diff-derived rest": {
+     "subset": {
+      "k": 22,
+      "n": 22,
+      "pct": 100.0,
+      "wilson95": [
+       85.1,
+       100.0
+      ]
+     },
+     "rest": {
+      "k": 30,
+      "n": 34,
+      "pct": 88.2,
+      "wilson95": [
+       73.4,
+       95.3
+      ]
+     },
+     "fisher_p": 0.1462,
+     "verdict": "similar or higher: stands"
+    },
+    "Malware Evolution by population": {
+     "program-generated": {
+      "k": 14,
+      "n": 14,
+      "pct": 100.0,
+      "wilson95": [
+       78.5,
+       100.0
+      ]
+     },
+     "hand-maintained": {
+      "k": 8,
+      "n": 8,
+      "pct": 100.0,
+      "wilson95": [
+       67.6,
+       100.0
+      ]
+     }
+    },
+    "False Positive Suppression vs diff-derived rest": {
+     "subset": {
+      "k": 3,
+      "n": 3,
+      "pct": 100.0,
+      "wilson95": [
+       43.9,
+       100.0
+      ]
+     },
+     "rest": {
+      "k": 7,
+      "n": 10,
+      "pct": 70.0,
+      "wilson95": [
+       39.7,
+       89.2
+      ]
+     },
+     "fisher_p": 0.528,
+     "verdict": "similar or higher: stands"
+    },
+    "False Positive Suppression by population": {
+     "program-generated": {
+      "k": 1,
+      "n": 1,
+      "pct": 100.0,
+      "wilson95": [
+       20.7,
+       100.0
+      ]
+     },
+     "hand-maintained": {
+      "k": 2,
+      "n": 2,
+      "pct": 100.0,
+      "wilson95": [
+       34.2,
+       100.0
+      ]
+     }
+    }
+   },
+   "consensus v3 and gemini-M": {
+    "n": 95,
+    "counts": {
+     "Malware Evolution": 21,
+     "False Positive Suppression": 3,
+     "Optimization": 0,
+     "Refactoring": 7,
+     "Unknown": 64
+    },
+    "labels": {
+     "Malware Evolution": {
+      "k": 21,
+      "n": 21,
+      "pct": 100.0,
+      "wilson95": [
+       84.5,
+       100.0
+      ]
+     },
+     "False Positive Suppression": {
+      "k": 3,
+      "n": 3,
+      "pct": 100.0,
+      "wilson95": [
+       43.9,
+       100.0
+      ]
+     },
+     "Refactoring": {
+      "k": 1,
+      "n": 7,
+      "pct": 14.3,
+      "wilson95": [
+       2.6,
+       51.3
+      ]
+     },
+     "Unknown": {
+      "k": 34,
+      "n": 64,
+      "pct": 53.1,
+      "wilson95": [
+       41.1,
+       64.8
+      ]
+     }
+    },
+    "Malware Evolution vs diff-derived rest": {
+     "subset": {
+      "k": 21,
+      "n": 21,
+      "pct": 100.0,
+      "wilson95": [
+       84.5,
+       100.0
+      ]
+     },
+     "rest": {
+      "k": 31,
+      "n": 35,
+      "pct": 88.6,
+      "wilson95": [
+       74.0,
+       95.5
+      ]
+     },
+     "fisher_p": 0.2856,
+     "verdict": "similar or higher: stands"
+    },
+    "Malware Evolution by population": {
+     "program-generated": {
+      "k": 12,
+      "n": 12,
+      "pct": 100.0,
+      "wilson95": [
+       75.8,
+       100.0
+      ]
+     },
+     "hand-maintained": {
+      "k": 9,
+      "n": 9,
+      "pct": 100.0,
+      "wilson95": [
+       70.1,
+       100.0
+      ]
+     }
+    },
+    "False Positive Suppression vs diff-derived rest": {
+     "subset": {
+      "k": 3,
+      "n": 3,
+      "pct": 100.0,
+      "wilson95": [
+       43.9,
+       100.0
+      ]
+     },
+     "rest": {
+      "k": 7,
+      "n": 10,
+      "pct": 70.0,
+      "wilson95": [
+       39.7,
+       89.2
+      ]
+     },
+     "fisher_p": 0.528,
+     "verdict": "similar or higher: stands"
+    },
+    "False Positive Suppression by population": {
+     "program-generated": {
+      "k": 1,
+      "n": 1,
+      "pct": 100.0,
+      "wilson95": [
+       20.7,
+       100.0
+      ]
+     },
+     "hand-maintained": {
+      "k": 2,
+      "n": 2,
+      "pct": 100.0,
+      "wilson95": [
+       34.2,
+       100.0
+      ]
+     }
+    }
+   }
+  },
+  "kappa": {
+   "v3 vs gemini-M": {
+    "n": 100,
+    "observed": 0.95,
+    "kappa": 0.9,
+    "pabak": 0.9
+   },
+   "v3 vs gemini-H": {
+    "n": 100,
+    "observed": 0.99,
+    "kappa": 0.981,
+    "pabak": 0.98
+   },
+   "v3 vs gemini-S": {
+    "n": 100,
+    "observed": 0.95,
+    "kappa": 0.902,
+    "pabak": 0.9
+   },
+   "v3 vs gemini-M-api": {
+    "n": 100,
+    "observed": 0.96,
+    "kappa": 0.921,
+    "pabak": 0.92
+   },
+   "gemini-M vs gemini-H": {
+    "n": 100,
+    "observed": 0.96,
+    "kappa": 0.919,
+    "pabak": 0.92
+   },
+   "gemini-M vs gemini-S": {
+    "n": 100,
+    "observed": 0.96,
+    "kappa": 0.918,
+    "pabak": 0.92
+   },
+   "gemini-M vs gemini-M-api": {
+    "n": 100,
+    "observed": 0.99,
+    "kappa": 0.979,
+    "pabak": 0.98
+   }
+  },
+  "reports": {
+   "v3 vs gemini-M": "# Agreement: v3 vs gemini-M\n\nlabeled: v3 100, gemini-M 100, both 100\n\n| n | observed agreement | Cohen kappa | PABAK |\n|---|---|---|---|\n| 100 | 0.950 | 0.900 | 0.900 |\n\n| label | v3 | gemini-M | one-vs-rest kappa |\n|---|---|---|---|\n| False Positive Suppression | 3 | 3 | 1.000 |\n| Malware Evolution | 24 | 21 | 0.914 |\n| Refactoring | 9 | 7 | 0.864 |\n| Unknown | 64 | 69 | 0.888 |\n\nConfusion (rows v3, columns gemini-M)\n\n| | False Positive Suppression | Malware Evolution | Refactoring | Unknown |\n|---|---|---|---|---|\n| False Positive Suppression | 3 | 0 | 0 | 0 |\n| Malware Evolution | 0 | 21 | 0 | 3 |\n| Refactoring | 0 | 0 | 7 | 2 |\n| Unknown | 0 | 0 | 0 | 64 |\n\nDisagreements (5)\n\n| commit | v3 | gemini-M |\n|---|---|---|\n| 0d301454347df2143978a1b040fe6b84e9d92e20 | Refactoring | Unknown |\n| 2b3dea381634cafead9682359c0e3aa801c4d02c | Malware Evolution | Unknown |\n| 8efc1e61b6c1ef4b6d3cc0e9fd39a6b1e7c8f542 | Malware Evolution | Unknown |\n| d9a87bcc5fa87b8554c4052805cf0ca6f7441235 | Malware Evolution | Unknown |\n| dfb0488005f930e3668f72deff682e971fb38b15 | Refactoring | Unknown |\n",
+   "v3 vs gemini-H": "# Agreement: v3 vs gemini-H\n\nlabeled: v3 100, gemini-H 100, both 100\n\n| n | observed agreement | Cohen kappa | PABAK |\n|---|---|---|---|\n| 100 | 0.990 | 0.981 | 0.980 |\n\n| label | v3 | gemini-H | one-vs-rest kappa |\n|---|---|---|---|\n| False Positive Suppression | 3 | 3 | 1.000 |\n| Malware Evolution | 24 | 24 | 1.000 |\n| Refactoring | 9 | 8 | 0.936 |\n| Unknown | 64 | 65 | 0.978 |\n\nConfusion (rows v3, columns gemini-H)\n\n| | False Positive Suppression | Malware Evolution | Refactoring | Unknown |\n|---|---|---|---|---|\n| False Positive Suppression | 3 | 0 | 0 | 0 |\n| Malware Evolution | 0 | 24 | 0 | 0 |\n| Refactoring | 0 | 0 | 8 | 1 |\n| Unknown | 0 | 0 | 0 | 64 |\n\nDisagreements (1)\n\n| commit | v3 | gemini-H |\n|---|---|---|\n| 0d301454347df2143978a1b040fe6b84e9d92e20 | Refactoring | Unknown |\n",
+   "v3 vs gemini-S": "# Agreement: v3 vs gemini-S\n\nlabeled: v3 100, gemini-S 100, both 100\n\n| n | observed agreement | Cohen kappa | PABAK |\n|---|---|---|---|\n| 100 | 0.950 | 0.902 | 0.900 |\n\n| label | v3 | gemini-S | one-vs-rest kappa |\n|---|---|---|---|\n| False Positive Suppression | 3 | 3 | 1.000 |\n| Malware Evolution | 24 | 22 | 0.887 |\n| Refactoring | 9 | 8 | 0.936 |\n| Unknown | 64 | 67 | 0.889 |\n\nConfusion (rows v3, columns gemini-S)\n\n| | False Positive Suppression | Malware Evolution | Refactoring | Unknown |\n|---|---|---|---|---|\n| False Positive Suppression | 3 | 0 | 0 | 0 |\n| Malware Evolution | 0 | 21 | 0 | 3 |\n| Refactoring | 0 | 0 | 8 | 1 |\n| Unknown | 0 | 1 | 0 | 63 |\n\nDisagreements (5)\n\n| commit | v3 | gemini-S |\n|---|---|---|\n| 0d301454347df2143978a1b040fe6b84e9d92e20 | Refactoring | Unknown |\n| 2b3dea381634cafead9682359c0e3aa801c4d02c | Malware Evolution | Unknown |\n| 8efc1e61b6c1ef4b6d3cc0e9fd39a6b1e7c8f542 | Malware Evolution | Unknown |\n| d9c8783f1826350c5454dfdfb6a0118e434bbc09 | Malware Evolution | Unknown |\n| e64ebaf2da80951156a7d31b16c8d7ff098a3fec | Unknown | Malware Evolution |\n",
+   "v3 vs gemini-M-api": "# Agreement: v3 vs gemini-M-api\n\nlabeled: v3 100, gemini-M-api 100, both 100\n\n| n | observed agreement | Cohen kappa | PABAK |\n|---|---|---|---|\n| 100 | 0.960 | 0.921 | 0.920 |\n\n| label | v3 | gemini-M-api | one-vs-rest kappa |\n|---|---|---|---|\n| False Positive Suppression | 3 | 3 | 1.000 |\n| Malware Evolution | 24 | 21 | 0.914 |\n| Refactoring | 9 | 8 | 0.936 |\n| Unknown | 64 | 68 | 0.911 |\n\nConfusion (rows v3, columns gemini-M-api)\n\n| | False Positive Suppression | Malware Evolution | Refactoring | Unknown |\n|---|---|---|---|---|\n| False Positive Suppression | 3 | 0 | 0 | 0 |\n| Malware Evolution | 0 | 21 | 0 | 3 |\n| Refactoring | 0 | 0 | 8 | 1 |\n| Unknown | 0 | 0 | 0 | 64 |\n\nDisagreements (4)\n\n| commit | v3 | gemini-M-api |\n|---|---|---|\n| 0d301454347df2143978a1b040fe6b84e9d92e20 | Refactoring | Unknown |\n| 2b3dea381634cafead9682359c0e3aa801c4d02c | Malware Evolution | Unknown |\n| 8efc1e61b6c1ef4b6d3cc0e9fd39a6b1e7c8f542 | Malware Evolution | Unknown |\n| d9a87bcc5fa87b8554c4052805cf0ca6f7441235 | Malware Evolution | Unknown |\n"
+  },
+  "disagreements_v3_vs_gemini_M": [
+   {
+    "row": 3,
+    "sha": "2b3dea3816",
+    "message": "Added BITS service CLSID to the strings plugin. Added documentation related to the manape Yara module and a compilation error on Stretch (fixes #17, fixes #18).",
+    "v3": "Malware Evolution",
+    "v3_rule": "4",
+    "gemini_M": "Unknown",
+    "adjudicated": "Malware Evolution"
+   },
+   {
+    "row": 6,
+    "sha": "8efc1e61b6",
+    "message": "Major update to the authenticode plugin. * Manalyze checks for known binaries in the Windows security catalog. * Homographs used to detect a few famous companie",
+    "v3": "Malware Evolution",
+    "v3_rule": "4+7",
+    "gemini_M": "Unknown",
+    "adjudicated": "Malware Evolution"
+   },
+   {
+    "row": 35,
+    "sha": "dfb0488005",
+    "message": "whitespace",
+    "v3": "Refactoring",
+    "v3_rule": "4",
+    "gemini_M": "Unknown",
+    "adjudicated": "Unknown"
+   },
+   {
+    "row": 74,
+    "sha": "d9a87bcc5f",
+    "message": "Create gen_webshells.yar",
+    "v3": "Malware Evolution",
+    "v3_rule": "4+6",
+    "gemini_M": "Unknown",
+    "adjudicated": "Malware Evolution"
+   },
+   {
+    "row": 95,
+    "sha": "0d30145434",
+    "message": "add advisory for issue #176",
+    "v3": "Refactoring",
+    "v3_rule": "4+6",
+    "gemini_M": "Unknown",
+    "adjudicated": "Refactoring"
+   }
+  ]
+ },
+ "base_rates": {
+  "Malware Evolution": {
+   "all 100 commits": {
+    "k": 65,
+    "n": 100,
+    "pct": 65.0,
+    "wilson95": [
+     55.3,
+     73.6
+    ]
+   },
+   "adjudicated label is not this one": {
+    "k": 13,
+    "n": 44,
+    "pct": 29.5,
+    "wilson95": [
+     18.2,
+     44.2
+    ]
+   },
+   "v3 label Unknown (no reason in the message)": {
+    "k": 38,
+    "n": 64,
+    "pct": 59.4,
+    "wilson95": [
+     47.1,
+     70.5
+    ]
+   },
+   "adjudicated label vs not (Fisher)": {
+    "subset": {
+     "k": 52,
+     "n": 56,
+     "pct": 92.9,
+     "wilson95": [
+      83.0,
+      97.2
+     ]
+    },
+    "rest": {
+     "k": 13,
+     "n": 44,
+     "pct": 29.5,
+     "wilson95": [
+      18.2,
+      44.2
+     ]
+    },
+    "fisher_p": 0.0,
+    "verdict": "similar or higher: stands"
+   },
+   "v3 label vs v3 Unknown (Fisher)": {
+    "subset": {
+     "k": 24,
+     "n": 24,
+     "pct": 100.0,
+     "wilson95": [
+      86.2,
+      100.0
+     ]
+    },
+    "rest": {
+     "k": 38,
+     "n": 64,
+     "pct": 59.4,
+     "wilson95": [
+      47.1,
+      70.5
+     ]
+    },
+    "fisher_p": 0.0,
+    "verdict": "similar or higher: stands"
+   }
+  },
+  "False Positive Suppression": {
+   "all 100 commits": {
+    "k": 55,
+    "n": 100,
+    "pct": 55.0,
+    "wilson95": [
+     45.2,
+     64.4
+    ]
+   },
+   "adjudicated label is not this one": {
+    "k": 45,
+    "n": 87,
+    "pct": 51.7,
+    "wilson95": [
+     41.4,
+     61.9
+    ]
+   },
+   "v3 label Unknown (no reason in the message)": {
+    "k": 36,
+    "n": 64,
+    "pct": 56.2,
+    "wilson95": [
+     44.1,
+     67.7
+    ]
+   },
+   "adjudicated label vs not (Fisher)": {
+    "subset": {
+     "k": 10,
+     "n": 13,
+     "pct": 76.9,
+     "wilson95": [
+      49.7,
+      91.8
+     ]
+    },
+    "rest": {
+     "k": 45,
+     "n": 87,
+     "pct": 51.7,
+     "wilson95": [
+      41.4,
+      61.9
+     ]
+    },
+    "fisher_p": 0.1346,
+    "verdict": "similar or higher: stands"
+   },
+   "v3 label vs v3 Unknown (Fisher)": {
+    "subset": {
+     "k": 3,
+     "n": 3,
+     "pct": 100.0,
+     "wilson95": [
+      43.9,
+      100.0
+     ]
+    },
+    "rest": {
+     "k": 36,
+     "n": 64,
+     "pct": 56.2,
+     "wilson95": [
+      44.1,
+      67.7
+     ]
+    },
+    "fisher_p": 0.2592,
+    "verdict": "similar or higher: stands"
+   }
+  }
+ },
+ "revisions": 6909,
+ "n_commits": 100,
+ "populations": {
+  "hand-maintained": 66,
+  "program-generated": 34
+ },
+ "v3_counts": {
+  "Malware Evolution": 24,
+  "False Positive Suppression": 3,
+  "Optimization": 0,
+  "Refactoring": 9,
+  "Unknown": 64
+ }
+}

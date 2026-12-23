@@ -1,0 +1,17 @@
+[
+ {
+  "repo_id": 33764615,
+  "status": 404,
+  "message": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/activity/starring#list-stargazers\",\"status\":\"404\"}"
+ },
+ {
+  "repo_id": 81636686,
+  "status": 404,
+  "message": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/activity/starring#list-stargazers\",\"status\":\"404\"}"
+ },
+ {
+  "repo_id": 51743885,
+  "status": 404,
+  "message": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/activity/starring#list-stargazers\",\"status\":\"404\"}"
+ }
+]

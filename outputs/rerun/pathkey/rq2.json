@@ -1,0 +1,38 @@
+{
+  "old": {
+    "revisions": 804476,
+    "lineages_ge6": 15729,
+    "n_early": 15729,
+    "n_mature": 369989,
+    "rank_biserial": {
+      "Abs_Delta_V": 0.01212,
+      "Abs_Delta_Ns": 0.01158,
+      "Abs_Delta_M": 0.01149,
+      "Abs_Delta_RDA": 0.00238
+    },
+    "p_adj": {
+      "Abs_Delta_V": 3.738448324362756e-207,
+      "Abs_Delta_Ns": 2.036957379419789e-43,
+      "Abs_Delta_M": 8.13080328622617e-205,
+      "Abs_Delta_RDA": 2.1299410694050584e-10
+    }
+  },
+  "path": {
+    "revisions": 1366512,
+    "lineages_ge6": 15139,
+    "n_early": 15139,
+    "n_mature": 344529,
+    "rank_biserial": {
+      "Abs_Delta_V": 0.00579,
+      "Abs_Delta_Ns": 0.0092,
+      "Abs_Delta_M": 0.00512,
+      "Abs_Delta_RDA": 0.00165
+    },
+    "p_adj": {
+      "Abs_Delta_V": 1.5983849933050184e-56,
+      "Abs_Delta_Ns": 2.575220782119067e-27,
+      "Abs_Delta_M": 5.54418958166833e-50,
+      "Abs_Delta_RDA": 7.453654794205004e-06
+    }
+  }
+}

@@ -1,0 +1,2318 @@
+# 055  mthcht/ThreatHunting-Keywords-yara-rules  commit e68054cf8862c8759bcd00d3d5c4cdc5250e184e
+# URL: https://github.com/mthcht/ThreatHunting-Keywords-yara-rules/commit/e68054cf8862c8759bcd00d3d5c4cdc5250e184e
+# Date: 2023-10-27T01:01:32Z
+# Message:
+#   add tools
+# Files touched: 14. Rule files: 13 (patches below). Other files: 1 (listed only).
+#   modified: yara_rules/greyware_tool_keyword/D-F/dev-tunnels.yara (+35 -14)
+#   added: yara_rules/greyware_tool_keyword/D-F/fiddler.yara (+26 -0)
+#   modified: yara_rules/greyware_tool_keyword/L-N/net.yara (+36 -33)
+#   modified: yara_rules/greyware_tool_keyword/U-W/vscode.yara (+9 -3)
+#   modified: yara_rules/greyware_tool_keyword/U-W/wmic.yara (+10 -4)
+#   modified: yara_rules/offensive_tool_keyword/L-N/NetExec.yara (+227 -203)
+#   added: yara_rules/offensive_tool_keyword/L-N/legba.yara (+122 -0)
+#   added: yara_rules/offensive_tool_keyword/O-Q/OffensiveLua.yara (+107 -0)
+#   added: yara_rules/offensive_tool_keyword/O-Q/PyExfil.yara (+185 -0)
+#   added: yara_rules/offensive_tool_keyword/R-T/SMBCrunch.yara (+71 -0)
+#   added: yara_rules/offensive_tool_keyword/R-T/SharpKiller.yara (+44 -0)
+#   added: yara_rules/offensive_tool_keyword/R-T/TokenStealer.yara (+59 -0)
+#   modified: yara_rules/offensive_tool_keyword/U-W/UACME.yara (+2 -512)
+# Other files (no patch shown):
+#   modified: _utils/threathunting-keywords.csv (+12627 -12605)
+
+--- a/yara_rules/greyware_tool_keyword/D-F/dev-tunnels.yara
++++ b/yara_rules/greyware_tool_keyword/D-F/dev-tunnels.yara
+@@ -16,46 +16,67 @@ rule dev_tunnels
+         $string2 = /\.asse\.devtunnels\.ms/ nocase ascii wide
+         // Description: Dev tunnels allow developers to securely share local web services across the internet. Enabling you to connect your local development environment with cloud services and share work in progress with colleagues or aid in building webhooks
+         // Reference: https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/overview
+-        $string3 = /\-443\.devtunnels\.ms/ nocase ascii wide
++        $string3 = /\.exe\shost\s\-p\s.*\s\-\sallow\-anonymous/ nocase ascii wide
+         // Description: Dev tunnels allow developers to securely share local web services across the internet. Enabling you to connect your local development environment with cloud services and share work in progress with colleagues or aid in building webhooks
+         // Reference: https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/overview
+-        $string4 = /devtunnel\screate\s/ nocase ascii wide
++        $string4 = /\.exe\sport\screate\s\-p\s/ nocase ascii wide
+         // Description: Dev tunnels allow developers to securely share local web services across the internet. Enabling you to connect your local development environment with cloud services and share work in progress with colleagues or aid in building webhooks
+         // Reference: https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/overview
+-        $string5 = /devtunnel\shost\s\-p\s/ nocase ascii wide
++        $string5 = /\-443\.devtunnels\.ms/ nocase ascii wide
+         // Description: Dev tunnels allow developers to securely share local web services across the internet. Enabling you to connect your local development environment with cloud services and share work in progress with colleagues or aid in building webhooks
+         // Reference: https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/overview
+-        $string6 = /devtunnel.*\suser\slogin\s\-d/ nocase ascii wide
++        $string6 = /devtunnel\screate\s/ nocase ascii wide
+         // Description: Dev tunnels allow developers to securely share local web services across the internet. Enabling you to connect your local development environment with cloud services and share work in progress with colleagues or aid in building webhooks
+         // Reference: https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/overview
+-        $string7 = /devtunnel\.exe\s/ nocase ascii wide
++        $string7 = /devtunnel\shost\s\-p\s/ nocase ascii wide
+         // Description: Dev tunnels allow developers to securely share local web services across the internet. Enabling you to connect your local development environment with cloud services and share work in progress with colleagues or aid in building webhooks
+         // Reference: https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/overview
+-        $string8 = /global\.rel\.tunnels\.api\.visualstudio\.com/ nocase ascii wide
++        $string8 = /devtunnel.*\suser\slogin\s\-/ nocase ascii wide
+         // Description: Dev tunnels allow developers to securely share local web services across the internet. Enabling you to connect your local development environment with cloud services and share work in progress with colleagues or aid in building webhooks
+         // Reference: https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/overview
+-        $string9 = /https:\/\/.*\..*\.devtunnels\.ms/ nocase ascii wide
++        $string9 = /devtunnel\.exe\s/ nocase ascii wide
+         // Description: Dev tunnels allow developers to securely share local web services across the internet. Enabling you to connect your local development environment with cloud services and share work in progress with colleagues or aid in building webhooks
+         // Reference: https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/overview
+-        $string10 = /https:\/\/.*\.brs\.devtunnels\.ms\// nocase ascii wide
++        $string10 = /global\.rel\.tunnels\.api\.visualstudio\.com/ nocase ascii wide
+         // Description: Dev tunnels allow developers to securely share local web services across the internet. Enabling you to connect your local development environment with cloud services and share work in progress with colleagues or aid in building webhooks
+         // Reference: https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/overview
+-        $string11 = /https:\/\/.*\.euw\.devtunnels\.ms/ nocase ascii wide
++        $string11 = /https:\/\/.*\..*\.devtunnels\.ms/ nocase ascii wide
+         // Description: Dev tunnels allow developers to securely share local web services across the internet. Enabling you to connect your local development environment with cloud services and share work in progress with colleagues or aid in building webhooks
+         // Reference: https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/overview
+-        $string12 = /https:\/\/.*\.use\.devtunnels\.ms/ nocase ascii wide
++        $string12 = /https:\/\/.*\.brs\.devtunnels\.ms\// nocase ascii wide
+         // Description: Dev tunnels allow developers to securely share local web services across the internet. Enabling you to connect your local development environment with cloud services and share work in progress with colleagues or aid in building webhooks
+         // Reference: https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/overview
+-        $string13 = /https:\/\/aka\.ms\/DevTunnelCliInstall/ nocase ascii wide
++        $string13 = /https:\/\/.*\.euw\.devtunnels\.ms/ nocase ascii wide
+         // Description: Dev tunnels allow developers to securely share local web services across the internet. Enabling you to connect your local development environment with cloud services and share work in progress with colleagues or aid in building webhooks
+         // Reference: https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/overview
+-        $string14 = /ssh\s\@ssh\..*\.devtunnels\.ms/ nocase ascii wide
++        $string14 = /https:\/\/.*\.use\.devtunnels\.ms/ nocase ascii wide
+         // Description: Dev tunnels allow developers to securely share local web services across the internet. Enabling you to connect your local development environment with cloud services and share work in progress with colleagues or aid in building webhooks
+         // Reference: https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/overview
+-        $string15 = /tunnels\-prod\-rel\-tm\.trafficmanager\.net/ nocase ascii wide
++        $string15 = /https:\/\/aka\.ms\/DevTunnelCliInstall/ nocase ascii wide
+         // Description: Dev tunnels allow developers to securely share local web services across the internet. Enabling you to connect your local development environment with cloud services and share work in progress with colleagues or aid in building webhooks
+         // Reference: https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/overview
+-        $string16 = /wss:\/\/.*\.tunnels\.api\.visualstudio\.com\/api\/v1\/Connect\// nocase ascii wide
++        $string16 = /Microsoft\.DevTunnels\.Connections\.dll/ nocase ascii wide
++        // Description: Dev tunnels allow developers to securely share local web services across the internet. Enabling you to connect your local development environment with cloud services and share work in progress with colleagues or aid in building webhooks
++        // Reference: https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/overview
++        $string17 = /Microsoft\.DevTunnels\.Contracts\.dll/ nocase ascii wide
++        // Description: Dev tunnels allow developers to securely share local web services across the internet. Enabling you to connect your local development environment with cloud services and share work in progress with colleagues or aid in building webhooks
++        // Reference: https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/overview
++        $string18 = /Microsoft\.DevTunnels\.Management\.dll/ nocase ascii wide
++        // Description: Dev tunnels allow developers to securely share local web services across the internet. Enabling you to connect your local development environment with cloud services and share work in progress with colleagues or aid in building webhooks
++        // Reference: https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/overview
++        $string19 = /Microsoft\.DevTunnels\.Ssh\.dll/ nocase ascii wide
++        // Description: Dev tunnels allow developers to securely share local web services across the internet. Enabling you to connect your local development environment with cloud services and share work in progress with colleagues or aid in building webhooks
++        // Reference: https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/overview
++        $string20 = /Microsoft\.DevTunnels\.Ssh\.Tcp\.dll/ nocase ascii wide
++        // Description: Dev tunnels allow developers to securely share local web services across the internet. Enabling you to connect your local development environment with cloud services and share work in progress with colleagues or aid in building webhooks
++        // Reference: https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/overview
++        $string21 = /ssh\s\@ssh\..*\.devtunnels\.ms/ nocase ascii wide
++        // Description: Dev tunnels allow developers to securely share local web services across the internet. Enabling you to connect your local development environment with cloud services and share work in progress with colleagues or aid in building webhooks
++        // Reference: https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/overview
++        $string22 = /tunnels\-prod\-rel\-tm\.trafficmanager\.net/ nocase ascii wide
++        // Description: Dev tunnels allow developers to securely share local web services across the internet. Enabling you to connect your local development environment with cloud services and share work in progress with colleagues or aid in building webhooks
++        // Reference: https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/overview
++        $string23 = /wss:\/\/.*\.tunnels\.api\.visualstudio\.com\/api\/v1\/Connect\// nocase ascii wide
+ 
+     condition:
+         any of them
+--- a/yara_rules/greyware_tool_keyword/D-F/fiddler.yara
++++ b/yara_rules/greyware_tool_keyword/D-F/fiddler.yara
+@@ -0,0 +1,26 @@
++rule fiddler
++{
++    meta:
++        description = "Detection patterns for the tool 'fiddler' taken from the ThreatHunting-Keywords github project" 
++        author = "@mthcht"
++        reference = "https://github.com/mthcht/ThreatHunting-Keywords"
++        tool = "fiddler"
++        rule_category = "greyware_tool_keyword"
++
++    strings:
++        // Description: fiddler - capture https requests
++        // Reference: https://www.telerik.com/
++        $string1 = /\/download\/fiddler\/fiddler\-everywhere\-windows/ nocase ascii wide
++        // Description: fiddler - capture https requests
++        // Reference: https://www.telerik.com/
++        $string2 = /\/Fiddler\sEverywhere\s.*\..*\..*\.exe/ nocase ascii wide
++        // Description: fiddler - capture https requests
++        // Reference: https://www.telerik.com/
++        $string3 = /\\Fiddler\sEverywhere\s.*\..*\..*\.exe/ nocase ascii wide
++        // Description: fiddler - capture https requests
++        // Reference: https://www.telerik.com/
++        $string4 = /https:\/\/www\.telerik\.com\/download\/fiddler\// nocase ascii wide
++
++    condition:
++        any of them
++}
+\ No newline at end of file
+--- a/yara_rules/greyware_tool_keyword/L-N/net.yara
++++ b/yara_rules/greyware_tool_keyword/L-N/net.yara
+@@ -68,105 +68,108 @@ rule net
+         // Description: discover local admins group
+         // Reference: N/A
+         $string20 = /net\slocalgroup\sadmin/ nocase ascii wide
++        // Description: manipulation of an hidden local account with the net command
++        // Reference: N/A
++        $string21 = /net\suser\s.*\$.*\s\// nocase ascii wide
+         // Description: display all domain names on the network
+         // Reference: N/A
+-        $string21 = /net\sview\s\/all\s\/domain/ nocase ascii wide
++        $string22 = /net\sview\s\/all\s\/domain/ nocase ascii wide
+         // Description: adding a user to a privileged group. This action can be used by adversaries to maintain unauthorized access or escalate privileges within the targeted environment.
+         // Reference: N/A
+-        $string22 = /net.*\sgroup\sAdministrator.*\s\/add\s\/domain/ nocase ascii wide
++        $string23 = /net.*\sgroup\sAdministrator.*\s\/add\s\/domain/ nocase ascii wide
+         // Description: display all domain names on the network
+         // Reference: N/A
+-        $string23 = /net\.exe.*\sgroup\s.*Account\sOperators.*\s\/domain/ nocase ascii wide
++        $string24 = /net\.exe.*\sgroup\s.*Account\sOperators.*\s\/domain/ nocase ascii wide
+         // Description: display all domain names on the network
+         // Reference: N/A
+-        $string24 = /net\.exe.*\sgroup\s.*Backup\sOperators.*\s\/domain/ nocase ascii wide
++        $string25 = /net\.exe.*\sgroup\s.*Backup\sOperators.*\s\/domain/ nocase ascii wide
+         // Description: display all domain names on the network
+         // Reference: N/A
+-        $string25 = /net\.exe.*\sgroup\s.*Domain\sComputers.*\s\/domain/ nocase ascii wide
++        $string26 = /net\.exe.*\sgroup\s.*Domain\sComputers.*\s\/domain/ nocase ascii wide
+         // Description: display all domain names on the network
+         // Reference: N/A
+-        $string26 = /net\.exe.*\sgroup\s.*Domain\sControllers.*\s\/domain/ nocase ascii wide
++        $string27 = /net\.exe.*\sgroup\s.*Domain\sControllers.*\s\/domain/ nocase ascii wide
+         // Description: display all domain names on the network
+         // Reference: N/A
+-        $string27 = /net\.exe.*\sgroup\s.*Enterprise\sAdmins.*\s\/domain/ nocase ascii wide
++        $string28 = /net\.exe.*\sgroup\s.*Enterprise\sAdmins.*\s\/domain/ nocase ascii wide
+         // Description: display all domain names on the network
+         // Reference: N/A
+-        $string28 = /net\.exe.*\sgroup\s.*Exchange\sTrusted\sSubsystem.*\s\/domain/ nocase ascii wide
++        $string29 = /net\.exe.*\sgroup\s.*Exchange\sTrusted\sSubsystem.*\s\/domain/ nocase ascii wide
+         // Description: display all domain names on the network
+         // Reference: N/A
+-        $string29 = /net\.exe.*\sgroup\s.*Microsoft\sExchange\sServers.*\s\/domain/ nocase ascii wide
++        $string30 = /net\.exe.*\sgroup\s.*Microsoft\sExchange\sServers.*\s\/domain/ nocase ascii wide
+         // Description: display all domain names on the network
+         // Reference: N/A
+-        $string30 = /net\.exe.*\sgroup\s.*Print\sOperators.*\s\/domain/ nocase ascii wide
++        $string31 = /net\.exe.*\sgroup\s.*Print\sOperators.*\s\/domain/ nocase ascii wide
+         // Description: display all domain names on the network
+         // Reference: N/A
+-        $string31 = /net\.exe.*\sgroup\s.*Schema\sAdmins.*\s\/domain/ nocase ascii wide
++        $string32 = /net\.exe.*\sgroup\s.*Schema\sAdmins.*\s\/domain/ nocase ascii wide
+         // Description: display all domain names on the network
+         // Reference: N/A
+-        $string32 = /net\.exe.*\sgroup\s.*Server\sOperators.*\s\/domain/ nocase ascii wide
++        $string33 = /net\.exe.*\sgroup\s.*Server\sOperators.*\s\/domain/ nocase ascii wide
+         // Description: display all domain names on the network
+         // Reference: N/A
+-        $string33 = /net1\sgroup\s.*Account\sOperators.*\s\/domain/ nocase ascii wide
++        $string34 = /net1\sgroup\s.*Account\sOperators.*\s\/domain/ nocase ascii wide
+         // Description: display all domain names on the network
+         // Reference: N/A
+-        $string34 = /net1\sgroup\s.*Backup\sOperators.*\s\/domain/ nocase ascii wide
++        $string35 = /net1\sgroup\s.*Backup\sOperators.*\s\/domain/ nocase ascii wide
+         // Description: display all domain names on the network
+         // Reference: N/A
+-        $string35 = /net1\sgroup\s.*Domain\sComputers.*\s\/domain/ nocase ascii wide
++        $string36 = /net1\sgroup\s.*Domain\sComputers.*\s\/domain/ nocase ascii wide
+         // Description: display all domain names on the network
+         // Reference: N/A
+-        $string36 = /net1\sgroup\s.*Domain\sControllers.*\s\/domain/ nocase ascii wide
++        $string37 = /net1\sgroup\s.*Domain\sControllers.*\s\/domain/ nocase ascii wide
+         // Description: display all domain names on the network
+         // Reference: N/A
+-        $string37 = /net1\sgroup\s.*Enterprise\sAdmins.*\s\/domain/ nocase ascii wide
++        $string38 = /net1\sgroup\s.*Enterprise\sAdmins.*\s\/domain/ nocase ascii wide
+         // Description: display all domain names on the network
+         // Reference: N/A
+-        $string38 = /net1\sgroup\s.*Exchange\sTrusted\sSubsystem.*\s\/domain/ nocase ascii wide
++        $string39 = /net1\sgroup\s.*Exchange\sTrusted\sSubsystem.*\s\/domain/ nocase ascii wide
+         // Description: display all domain names on the network
+         // Reference: N/A
+-        $string39 = /net1\sgroup\s.*Microsoft\sExchange\sServers.*\s\/domain/ nocase ascii wide
++        $string40 = /net1\sgroup\s.*Microsoft\sExchange\sServers.*\s\/domain/ nocase ascii wide
+         // Description: display all domain names on the network
+         // Reference: N/A
+-        $string40 = /net1\sgroup\s.*Print\sOperators.*\s\/domain/ nocase ascii wide
++        $string41 = /net1\sgroup\s.*Print\sOperators.*\s\/domain/ nocase ascii wide
+         // Description: display all domain names on the network
+         // Reference: N/A
+-        $string41 = /net1\sgroup\s.*Schema\sAdmins.*\s\/domain/ nocase ascii wide
++        $string42 = /net1\sgroup\s.*Schema\sAdmins.*\s\/domain/ nocase ascii wide
+         // Description: display all domain names on the network
+         // Reference: N/A
+-        $string42 = /net1\sgroup\s.*Server\sOperators.*\s\/domain/ nocase ascii wide
++        $string43 = /net1\sgroup\s.*Server\sOperators.*\s\/domain/ nocase ascii wide
+         // Description: showing users in a privileged group. 
+         // Reference: N/A
+-        $string43 = /net1\slocalgroup\sadmin/ nocase ascii wide
++        $string44 = /net1\slocalgroup\sadmin/ nocase ascii wide
+         // Description: display all domain names on the network
+         // Reference: N/A
+-        $string44 = /net1\.exe.*\sgroup\s.*Account\sOperators.*\s\/domain/ nocase ascii wide
++        $string45 = /net1\.exe.*\sgroup\s.*Account\sOperators.*\s\/domain/ nocase ascii wide
+         // Description: display all domain names on the network
+         // Reference: N/A
+-        $string45 = /net1\.exe.*\sgroup\s.*Backup\sOperators.*\s\/domain/ nocase ascii wide
++        $string46 = /net1\.exe.*\sgroup\s.*Backup\sOperators.*\s\/domain/ nocase ascii wide
+         // Description: display all domain names on the network
+         // Reference: N/A
+-        $string46 = /net1\.exe.*\sgroup\s.*Domain\sComputers.*\s\/domain/ nocase ascii wide
++        $string47 = /net1\.exe.*\sgroup\s.*Domain\sComputers.*\s\/domain/ nocase ascii wide
+         // Description: display all domain names on the network
+         // Reference: N/A
+-        $string47 = /net1\.exe.*\sgroup\s.*Domain\sControllers.*\s\/domain/ nocase ascii wide
++        $string48 = /net1\.exe.*\sgroup\s.*Domain\sControllers.*\s\/domain/ nocase ascii wide
+         // Description: display all domain names on the network
+         // Reference: N/A
+-        $string48 = /net1\.exe.*\sgroup\s.*Enterprise\sAdmins.*\s\/domain/ nocase ascii wide
++        $string49 = /net1\.exe.*\sgroup\s.*Enterprise\sAdmins.*\s\/domain/ nocase ascii wide
+         // Description: display all domain names on the network
+         // Reference: N/A
+-        $string49 = /net1\.exe.*\sgroup\s.*Exchange\sTrusted\sSubsystem.*\s\/domain/ nocase ascii wide
++        $string50 = /net1\.exe.*\sgroup\s.*Exchange\sTrusted\sSubsystem.*\s\/domain/ nocase ascii wide
+         // Description: display all domain names on the network
+         // Reference: N/A
+-        $string50 = /net1\.exe.*\sgroup\s.*Microsoft\sExchange\sServers.*\s\/domain/ nocase ascii wide
++        $string51 = /net1\.exe.*\sgroup\s.*Microsoft\sExchange\sServers.*\s\/domain/ nocase ascii wide
+         // Description: display all domain names on the network
+         // Reference: N/A
+-        $string51 = /net1\.exe.*\sgroup\s.*Print\sOperators.*\s\/domain/ nocase ascii wide
++        $string52 = /net1\.exe.*\sgroup\s.*Print\sOperators.*\s\/domain/ nocase ascii wide
+         // Description: display all domain names on the network
+         // Reference: N/A
+-        $string52 = /net1\.exe.*\sgroup\s.*Schema\sAdmins.*\s\/domain/ nocase ascii wide
++        $string53 = /net1\.exe.*\sgroup\s.*Schema\sAdmins.*\s\/domain/ nocase ascii wide
+         // Description: display all domain names on the network
+         // Reference: N/A
+-        $string53 = /net1\.exe.*\sgroup\s.*Server\sOperators.*\s\/domain/ nocase ascii wide
++        $string54 = /net1\.exe.*\sgroup\s.*Server\sOperators.*\s\/domain/ nocase ascii wide
+ 
+     condition:
+         any of them
+--- a/yara_rules/greyware_tool_keyword/U-W/vscode.yara
++++ b/yara_rules/greyware_tool_keyword/U-W/vscode.yara
+@@ -8,15 +8,21 @@ rule vscode
+         rule_category = "greyware_tool_keyword"
+ 
+     strings:
++        // Description: built-in port forwarding. This feature allows you to share locally running services over the internet to other people and devices.
++        // Reference: https://twitter.com/code/status/1699869087071899669
++        $string1 = /aue\.rel\.tunnels\.api\.visualstudio\.com/ nocase ascii wide
++        // Description: built-in port forwarding. This feature allows you to share locally running services over the internet to other people and devices.
++        // Reference: https://twitter.com/code/status/1699869087071899669
++        $string2 = /aue\-data\.rel\.tunnels\.api\.visualstudio\.com/ nocase ascii wide
+         // Description: Starts a reverse connection over global.rel.tunnels.api.visualstudio.com via websockets
+         // Reference: https://badoption.eu/blog/2023/01/31/code_c2.html
+-        $string1 = /code\.exe\stunnel\s\-\-accept\-server\-license\-terms\s\-\-name\s/ nocase ascii wide
++        $string3 = /code\.exe\stunnel\s\-\-accept\-server\-license\-terms\s\-\-name\s/ nocase ascii wide
+         // Description: built-in port forwarding. This feature allows you to share locally running services over the internet to other people and devices.
+         // Reference: https://twitter.com/code/status/1699869087071899669
+-        $string2 = /global\.rel\.tunnels\.api\.visualstudio\.com/ nocase ascii wide
++        $string4 = /global\.rel\.tunnels\.api\.visualstudio\.com/ nocase ascii wide
+         // Description: Starts a reverse connection over global.rel.tunnels.api.visualstudio.com via websockets
+         // Reference: https://badoption.eu/blog/2023/01/31/code_c2.html
+-        $string3 = /global\.rel\.tunnels\.api\.visualstudio\.com/ nocase ascii wide
++        $string5 = /global\.rel\.tunnels\.api\.visualstudio\.com/ nocase ascii wide
+ 
+     condition:
+         any of them
+--- a/yara_rules/greyware_tool_keyword/U-W/wmic.yara
++++ b/yara_rules/greyware_tool_keyword/U-W/wmic.yara
+@@ -38,18 +38,24 @@ rule wmic
+         // Description: The actor has executed WMIC commands [T1047] to create a copy of the ntds.dit file and SYSTEM registry hive using ntdsutil.exe
+         // Reference: https://media.defense.gov/2023/May/24/2003229517/-1/-1/0/CSA_Living_off_the_Land.PDF
+         $string10 = /wmic\sprocess\scall\screate.*ntdsutil\s.*ac\si\sntds.*\sifm.*create\sfull/ nocase ascii wide
++        // Description: wmic discovery commands abused by attackers
++        // Reference: N/A
++        $string11 = /wmic\sservice\sbrief/ nocase ascii wide
+         // Description: VSS is a feature in Windows that allows for the creation of snapshots of a volume capturing its state at a specific point in time. Adversaries may abuse the wmic shadowcopy command to interact with these shadow copies for defense evasion purposes.
+         // Reference: N/A
+-        $string11 = /wmic\sSHADOWCOPY\s\/nointeractive/ nocase ascii wide
++        $string12 = /wmic\sSHADOWCOPY\s\/nointeractive/ nocase ascii wide
+         // Description: User Enumeration
+         // Reference: https://github.com/RoseSecurity/Red-Teaming-TTPs/blob/main/Anti-Forensics.md
+-        $string12 = /wmic\suseraccount\sget\s\/ALL\s\/format:csv/ nocase ascii wide
++        $string13 = /wmic\suseraccount\sget\s\/ALL\s\/format:csv/ nocase ascii wide
++        // Description: wmic discovery commands abused by attackers
++        // Reference: N/A
++        $string14 = /wmic\svolume\slist\sbrief/ nocase ascii wide
+         // Description: list AV products with wmic
+         // Reference: N/A
+-        $string13 = /wmic.*\/Namespace:\\\\root\\SecurityCenter2\sPath\sAntiVirusProduct\sGet\sdisplayName/ nocase ascii wide
++        $string15 = /wmic.*\/Namespace:\\\\root\\SecurityCenter2\sPath\sAntiVirusProduct\sGet\sdisplayName/ nocase ascii wide
+         // Description: Execute a .EXE file stored as an Alternate Data Stream (ADS)
+         // Reference: https://github.com/RoseSecurity/Red-Teaming-TTPs/blob/main/Anti-Forensics.md
+-        $string14 = /wmic\.exe\sprocess\scall\screate\s.*\.txt:.*\.exe/ nocase ascii wide
++        $string16 = /wmic\.exe\sprocess\scall\screate\s.*\.txt:.*\.exe/ nocase ascii wide
+ 
+     condition:
+         any of them
+--- a/yara_rules/offensive_tool_keyword/L-N/NetExec.yara
++++ b/yara_rules/offensive_tool_keyword/L-N/NetExec.yara
+@@ -91,613 +91,637 @@ rule NetExec
+         $string27 = /\srdp\s.*\s\-u\s.*\s\-p\s.*\s\-\-nla\-screenshot/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string28 = /\ssmb\s.*\s\-M\slsassy/ nocase ascii wide
++        $string28 = /\srun\snetexec\s/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string29 = /\ssmb\s.*\s\-M\smasky\s\-o\sCA\=/ nocase ascii wide
++        $string29 = /\srun\snxc\ssmb\s/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string30 = /\ssmb\s.*\s\-M\srdp\s\-o\sACTION\=enable/ nocase ascii wide
++        $string30 = /\ssmb\s.*\s\-M\slsassy/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string31 = /\ssmb\s.*\s\-M\srunasppl/ nocase ascii wide
++        $string31 = /\ssmb\s.*\s\-M\smasky\s\-o\sCA\=/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string32 = /\ssmb\s.*\s\-M\szerologon/ nocase ascii wide
++        $string32 = /\ssmb\s.*\s\-M\srdp\s\-o\sACTION\=enable/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string33 = /\ssmb\s.*\s\-u\s.*\s\-p\s.*\s.*\s\-M\sdfscoerce/ nocase ascii wide
++        $string33 = /\ssmb\s.*\s\-M\srunasppl/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string34 = /\ssmb\s.*\s\-u\s.*\s\-p\s.*\s.*\s\-\-rid\-brute/ nocase ascii wide
++        $string34 = /\ssmb\s.*\s\-M\szerologon/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string35 = /\ssmb\s.*\s\-u\s.*\s\-p\s.*\s.*\s\-\-shares\s\-\-filter\-shares\s/ nocase ascii wide
++        $string35 = /\ssmb\s.*\s\-u\s.*\s\-p\s.*\s.*\s\-M\sdfscoerce/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string36 = /\ssmb\s.*\s\-u\s.*\s\-p\s.*\s.*\s\-X\swhoami\s\-\-obfs/ nocase ascii wide
++        $string36 = /\ssmb\s.*\s\-u\s.*\s\-p\s.*\s.*\s\-\-rid\-brute/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string37 = /\ssmb\s.*\s\-u\s.*\s\-p\s.*\s\-M\senum_av/ nocase ascii wide
++        $string37 = /\ssmb\s.*\s\-u\s.*\s\-p\s.*\s.*\s\-\-shares\s\-\-filter\-shares\s/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string38 = /\ssmb\s.*\s\-u\s.*\s\-p\s.*\s\-M\senum_dns/ nocase ascii wide
++        $string38 = /\ssmb\s.*\s\-u\s.*\s\-p\s.*\s.*\s\-X\swhoami\s\-\-obfs/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string39 = /\ssmb\s.*\s\-u\s.*\s\-p\s.*\s\-M\sgpp_password/ nocase ascii wide
++        $string39 = /\ssmb\s.*\s\-u\s.*\s\-p\s.*\s\-M\senum_av/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string40 = /\ssmb\s.*\s\-u\s.*\s\-p\s.*\s\-M\smet_inject\s/ nocase ascii wide
++        $string40 = /\ssmb\s.*\s\-u\s.*\s\-p\s.*\s\-M\senum_dns/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string41 = /\ssmb\s.*\s\-u\s.*\s\-p\s.*\s\-\-wmi\s\"select\sName\sfrom\swin32_computersystem\"/ nocase ascii wide
++        $string41 = /\ssmb\s.*\s\-u\s.*\s\-p\s.*\s\-M\sgpp_password/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string42 = /\sSRVHOST\=127\.0\.0\.1\sSRVPORT\=4444\sRAND\=12345/ nocase ascii wide
++        $string42 = /\ssmb\s.*\s\-u\s.*\s\-p\s.*\s\-M\smet_inject\s/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string43 = /\s\-u\s.*\s\-p\s.*\s\-M\shandlekatz/ nocase ascii wide
++        $string43 = /\ssmb\s.*\s\-u\s.*\s\-p\s.*\s\-\-wmi\s\"select\sName\sfrom\swin32_computersystem\"/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string44 = /\s\-u\s.*\s\-p\s.*\s\-M\snanodump/ nocase ascii wide
++        $string44 = /\sSRVHOST\=127\.0\.0\.1\sSRVPORT\=4444\sRAND\=12345/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string45 = /\s\-u\s.*\s\-p\s.*\s\-M\sntdsutil/ nocase ascii wide
++        $string45 = /\s\-u\s.*\s\-p\s.*\s\-M\shandlekatz/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string46 = /\swinrm\s.*\s\-u\s.*\s\-p\s.*\s\-\-laps/ nocase ascii wide
++        $string46 = /\s\-u\s.*\s\-p\s.*\s\-M\snanodump/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string47 = /\swinrm\s.*\s\-u\s.*\s\-p\s.*\s\-X\swhoami/ nocase ascii wide
++        $string47 = /\s\-u\s.*\s\-p\s.*\s\-M\sntdsutil/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string48 = /\s\-X\swhoami\s\-\-obfs/ nocase ascii wide
++        $string48 = /\swinrm\s.*\s\-u\s.*\s\-p\s.*\s\-\-laps/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string49 = /\/\.nxc\/obfuscated_scripts\// nocase ascii wide
++        $string49 = /\swinrm\s.*\s\-u\s.*\s\-p\s.*\s\-X\swhoami/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string50 = /\/adcs\.py/ nocase ascii wide
++        $string50 = /\s\-x\s.*\s\-\-exec\-method\s/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string51 = /\/add_computer\.py/ nocase ascii wide
++        $string51 = /\s\-X\swhoami\s\-\-obfs/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string52 = /\/bh_owned\.py/ nocase ascii wide
++        $string52 = /\/\.nxc\/obfuscated_scripts\// nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string53 = /\/bin\/nxcdb/ nocase ascii wide
++        $string53 = /\/adcs\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string54 = /\/daclread\.py/ nocase ascii wide
++        $string54 = /\/add_computer\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string55 = /\/data\/nxc\.conf/ nocase ascii wide
++        $string55 = /\/bh_owned\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string56 = /\/dfscoerce\.py/ nocase ascii wide
++        $string56 = /\/bin\/nxcdb/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string57 = /\/drop\-sc\.py/ nocase ascii wide
++        $string57 = /\/daclread\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string58 = /\/e2e_commands\.txt/ nocase ascii wide
++        $string58 = /\/data\/nxc\.conf/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string59 = /\/e2e_test\.py/ nocase ascii wide
++        $string59 = /\/dfscoerce\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string60 = /\/empire_exec\.py/ nocase ascii wide
++        $string60 = /\/drop\-sc\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string61 = /\/enum_av\.py/ nocase ascii wide
++        $string61 = /\/e2e_commands\.txt/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string62 = /\/enum_dns\.py/ nocase ascii wide
++        $string62 = /\/e2e_test\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string63 = /\/find\-computer\.py/ nocase ascii wide
++        $string63 = /\/empire_exec\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string64 = /\/get\-desc\-users\.py/ nocase ascii wide
++        $string64 = /\/enum_av\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string65 = /\/gpp_autologin\.py/ nocase ascii wide
++        $string65 = /\/enum_dns\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string66 = /\/gpp_password\.py/ nocase ascii wide
++        $string66 = /\/find\-computer\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string67 = /\/handlekatz\.py/ nocase ascii wide
++        $string67 = /\/get\-desc\-users\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string68 = /\/hash_spider\.py/ nocase ascii wide
++        $string68 = /\/gpp_autologin\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string69 = /\/impersonate\.py/ nocase ascii wide
++        $string69 = /\/gpp_password\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string70 = /\/install_elevated\.py/ nocase ascii wide
++        $string70 = /\/handlekatz\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string71 = /\/IOXIDResolver\.py/ nocase ascii wide
++        $string71 = /\/hash_spider\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string72 = /\/keepass_discover\.py/ nocase ascii wide
++        $string72 = /\/impersonate\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string73 = /\/keepass_trigger\.py/ nocase ascii wide
++        $string73 = /\/install_elevated\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string74 = /\/laps\.py/ nocase ascii wide
++        $string74 = /\/IOXIDResolver\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string75 = /\/ldap\-checker\.py/ nocase ascii wide
++        $string75 = /\/keepass_discover\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string76 = /\/lsassy_dump\.py/ nocase ascii wide
++        $string76 = /\/keepass_trigger\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string77 = /\/masky\.py/ nocase ascii wide
++        $string77 = /\/laps\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string78 = /\/met_inject\.py/ nocase ascii wide
++        $string78 = /\/ldap\-checker\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string79 = /\/ms17\-010\.py/ nocase ascii wide
++        $string79 = /\/lsassy_dump\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string80 = /\/msol\.py/ nocase ascii wide
++        $string80 = /\/masky\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string81 = /\/mssql_priv\.py/ nocase ascii wide
++        $string81 = /\/met_inject\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string82 = /\/nanodump\.py/ nocase ascii wide
++        $string82 = /\/ms17\-010\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string83 = /\/NetExec\.git/ nocase ascii wide
++        $string83 = /\/msol\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string84 = /\/netexec\.py/ nocase ascii wide
++        $string84 = /\/mssql_priv\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string85 = /\/NetExec\-main/ nocase ascii wide
++        $string85 = /\/nanodump\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string86 = /\/nopac\.py/ nocase ascii wide
++        $string86 = /\/NetExec\.git/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string87 = /\/ntdsutil\.py/ nocase ascii wide
++        $string87 = /\/netexec\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string88 = /\/ntlmv1\.py/ nocase ascii wide
++        $string88 = /\/NetExec\-main/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string89 = /\/nxc\s\-\-help/ nocase ascii wide
++        $string89 = /\/nopac\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string90 = /\/nxc\.exe/ nocase ascii wide
++        $string90 = /\/ntdsutil\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string91 = /\/nxc\/parsers\/ip\.py/ nocase ascii wide
++        $string91 = /\/ntlmv1\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string92 = /\/nxc\/parsers\/nmap\.py/ nocase ascii wide
++        $string92 = /\/nxc\s\-\-help/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string93 = /\/nxc\-ubuntu\-latest/ nocase ascii wide
++        $string93 = /\/nxc\.exe/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string94 = /\/parsers\/nessus\.py/ nocase ascii wide
++        $string94 = /\/nxc\/parsers\/ip\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string95 = /\/petitpotam\.py/ nocase ascii wide
++        $string95 = /\/nxc\/parsers\/nmap\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string96 = /\/printnightmare\.py/ nocase ascii wide
++        $string96 = /\/nxc\-ubuntu\-latest/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string97 = /\/procdump\.py/ nocase ascii wide
++        $string97 = /\/parsers\/nessus\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string98 = /\/rdcman\.py/ nocase ascii wide
++        $string98 = /\/petitpotam\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string99 = /\/rdp\.py/ nocase ascii wide
++        $string99 = /\/printnightmare\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string100 = /\/reg\-query\.py/ nocase ascii wide
++        $string100 = /\/procdump\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string101 = /\/runasppl\.py/ nocase ascii wide
++        $string101 = /\/rdcman\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string102 = /\/scan\-network\.py/ nocase ascii wide
++        $string102 = /\/rdp\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string103 = /\/scuffy\.py/ nocase ascii wide
++        $string103 = /\/reg\-query\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string104 = /\/shadowcoerce\.py/ nocase ascii wide
++        $string104 = /\/runasppl\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string105 = /\/slinky\.py/ nocase ascii wide
++        $string105 = /\/scan\-network\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string106 = /\/spider_plus\.py/ nocase ascii wide
++        $string106 = /\/scuffy\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string107 = /\/spooler\.py/ nocase ascii wide
++        $string107 = /\/shadowcoerce\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string108 = /\/teams_localdb\.py/ nocase ascii wide
++        $string108 = /\/slinky\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string109 = /\/uac\.py/ nocase ascii wide
++        $string109 = /\/spider_plus\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string110 = /\/veeam_dump\.py/ nocase ascii wide
++        $string110 = /\/spooler\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string111 = /\/wdigest\.py/ nocase ascii wide
++        $string111 = /\/teams_localdb\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string112 = /\/web_delivery\.py/ nocase ascii wide
++        $string112 = /\/uac\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string113 = /\/webdav\.py/ nocase ascii wide
++        $string113 = /\/usr\/src\/netexec/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string114 = /\/whoami\.py/ nocase ascii wide
++        $string114 = /\/veeam_dump\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string115 = /\/winscp_dump\.py/ nocase ascii wide
++        $string115 = /\/wdigest\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string116 = /\/wireless\.py/ nocase ascii wide
++        $string116 = /\/web_delivery\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string117 = /\/zerologon\.py/ nocase ascii wide
++        $string117 = /\/webdav\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string118 = /\[\!\]\sDumping\sthe\sntds\scan\scrash\sthe\sDC\son\sWindows\sServer\s2019\.\sUse\sthe\soption/ nocase ascii wide
++        $string118 = /\/whoami\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string119 = /\\adcs\.py/ nocase ascii wide
++        $string119 = /\/winscp_dump\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string120 = /\\add_computer\.py/ nocase ascii wide
++        $string120 = /\/wireless\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string121 = /\\bh_owned\.py/ nocase ascii wide
++        $string121 = /\/zerologon\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string122 = /\\daclread\.py/ nocase ascii wide
++        $string122 = /\[\!\]\sDumping\sthe\sntds\scan\scrash\sthe\sDC\son\sWindows\sServer\s2019\.\sUse\sthe\soption/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string123 = /\\dfscoerce\.py/ nocase ascii wide
++        $string123 = /\\adcs\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string124 = /\\drop\-sc\.py/ nocase ascii wide
++        $string124 = /\\add_computer\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string125 = /\\empire_exec\.py/ nocase ascii wide
++        $string125 = /\\bh_owned\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string126 = /\\enum_av\.py/ nocase ascii wide
++        $string126 = /\\daclread\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string127 = /\\enum_dns\.py/ nocase ascii wide
++        $string127 = /\\dfscoerce\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string128 = /\\find\-computer\.py/ nocase ascii wide
++        $string128 = /\\drop\-sc\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string129 = /\\get_netconnections\.py/ nocase ascii wide
++        $string129 = /\\empire_exec\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string130 = /\\get\-desc\-users\.py/ nocase ascii wide
++        $string130 = /\\enum_av\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string131 = /\\gpp_autologin\.py/ nocase ascii wide
++        $string131 = /\\enum_dns\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string132 = /\\gpp_password\.py/ nocase ascii wide
++        $string132 = /\\find\-computer\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string133 = /\\group_members\.py/ nocase ascii wide
++        $string133 = /\\get_netconnections\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string134 = /\\groupmembership\.py/ nocase ascii wide
++        $string134 = /\\get\-desc\-users\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string135 = /\\handlekatz\.exe/ nocase ascii wide
++        $string135 = /\\gpp_autologin\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string136 = /\\handlekatz\.py/ nocase ascii wide
++        $string136 = /\\gpp_password\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string137 = /\\hash_spider\.py/ nocase ascii wide
++        $string137 = /\\group_members\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string138 = /\\impersonate\.py/ nocase ascii wide
++        $string138 = /\\groupmembership\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string139 = /\\install_elevated\.py/ nocase ascii wide
++        $string139 = /\\handlekatz\.exe/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string140 = /\\IOXIDResolver\.py/ nocase ascii wide
++        $string140 = /\\handlekatz\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string141 = /\\keepass_discover\.py/ nocase ascii wide
++        $string141 = /\\hash_spider\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string142 = /\\keepass_trigger\.py/ nocase ascii wide
++        $string142 = /\\impersonate\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string143 = /\\laps\.py/ nocase ascii wide
++        $string143 = /\\install_elevated\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string144 = /\\ldap\-checker\.py/ nocase ascii wide
++        $string144 = /\\IOXIDResolver\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string145 = /\\lsassy_dump\.py/ nocase ascii wide
++        $string145 = /\\keepass_discover\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string146 = /\\MachineAccountQuota\.py/ nocase ascii wide
++        $string146 = /\\keepass_trigger\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string147 = /\\masky\.py/ nocase ascii wide
++        $string147 = /\\laps\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string148 = /\\met_inject\.py/ nocase ascii wide
++        $string148 = /\\ldap\-checker\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string149 = /\\ms17\-010\.py/ nocase ascii wide
++        $string149 = /\\lsassy_dump\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string150 = /\\msol\.py/ nocase ascii wide
++        $string150 = /\\MachineAccountQuota\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string151 = /\\mssql_priv\.py/ nocase ascii wide
++        $string151 = /\\masky\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string152 = /\\nanodump\.py/ nocase ascii wide
++        $string152 = /\\met_inject\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string153 = /\\netexec\.py/ nocase ascii wide
++        $string153 = /\\ms17\-010\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string154 = /\\netexec\.yml/ nocase ascii wide
++        $string154 = /\\msol\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string155 = /\\NetExec\-main/ nocase ascii wide
++        $string155 = /\\mssql_priv\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string156 = /\\NetExec\-main\\/ nocase ascii wide
++        $string156 = /\\nanodump\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string157 = /\\nopac\.py/ nocase ascii wide
++        $string157 = /\\netexec\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string158 = /\\ntdsutil\.py/ nocase ascii wide
++        $string158 = /\\netexec\.yml/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string159 = /\\ntlmv1\.py/ nocase ascii wide
++        $string159 = /\\NetExec\-main/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string160 = /\\nxc\.exe/ nocase ascii wide
++        $string160 = /\\NetExec\-main\\/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string161 = /\\nxc\\parsers\\ip\.py/ nocase ascii wide
++        $string161 = /\\nopac\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string162 = /\\nxc\\parsers\\nmap\.py/ nocase ascii wide
++        $string162 = /\\ntdsutil\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string163 = /\\parsers\\nessus\.py/ nocase ascii wide
++        $string163 = /\\ntlmv1\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string164 = /\\petitpotam\.py/ nocase ascii wide
++        $string164 = /\\nxc\.exe/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string165 = /\\printnightmare\.py/ nocase ascii wide
++        $string165 = /\\nxc\\parsers\\ip\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string166 = /\\procdump\.py/ nocase ascii wide
++        $string166 = /\\nxc\\parsers\\nmap\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string167 = /\\rdcman\.py/ nocase ascii wide
++        $string167 = /\\parsers\\nessus\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string168 = /\\rdp\.py/ nocase ascii wide
++        $string168 = /\\petitpotam\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string169 = /\\reg\-query\.py/ nocase ascii wide
++        $string169 = /\\printnightmare\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string170 = /\\runasppl\.py/ nocase ascii wide
++        $string170 = /\\procdump\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string171 = /\\scan\-network\.py/ nocase ascii wide
++        $string171 = /\\rdcman\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string172 = /\\scuffy\.py/ nocase ascii wide
++        $string172 = /\\rdp\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string173 = /\\shadowcoerce\.py/ nocase ascii wide
++        $string173 = /\\reg\-query\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string174 = /\\slinky\.py/ nocase ascii wide
++        $string174 = /\\runasppl\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string175 = /\\spider_plus\.py/ nocase ascii wide
++        $string175 = /\\scan\-network\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string176 = /\\spooler\.py/ nocase ascii wide
++        $string176 = /\\scuffy\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string177 = /\\teams_localdb\.py/ nocase ascii wide
++        $string177 = /\\shadowcoerce\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string178 = /\\Temp\\whoami\.txt/ nocase ascii wide
++        $string178 = /\\slinky\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string179 = /\\uac\.py/ nocase ascii wide
++        $string179 = /\\spider_plus\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string180 = /\\veeam_dump\.py/ nocase ascii wide
++        $string180 = /\\spooler\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string181 = /\\wdigest\.py/ nocase ascii wide
++        $string181 = /\\teams_localdb\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string182 = /\\web_delivery\.py/ nocase ascii wide
++        $string182 = /\\Temp\\whoami\.txt/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string183 = /\\webdav\.py/ nocase ascii wide
++        $string183 = /\\uac\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string184 = /\\whoami\.py/ nocase ascii wide
++        $string184 = /\\veeam_dump\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string185 = /\\winscp_dump\.py/ nocase ascii wide
++        $string185 = /\\wdigest\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string186 = /\\wireless\.py/ nocase ascii wide
++        $string186 = /\\web_delivery\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string187 = /\\zerologon\.py/ nocase ascii wide
++        $string187 = /\\webdav\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string188 = /AddKeePassTrigger\.ps1/ nocase ascii wide
++        $string188 = /\\whoami\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string189 = /crackmapexec\.py/ nocase ascii wide
++        $string189 = /\\winscp_dump\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string190 = /crackmapexec\.spec/ nocase ascii wide
++        $string190 = /\\wireless\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string191 = /EC235B9DDBCA83FD5BE2B80E2D543B07BE7E1052/ nocase ascii wide
++        $string191 = /\\zerologon\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string192 = /Exec_Command_Silent\.vbs/ nocase ascii wide
++        $string192 = /AddKeePassTrigger\.ps1/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string193 = /Exec_Command_WithOutput\.vbs/ nocase ascii wide
++        $string193 = /crackmapexec\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string194 = /export\sKRB5CCNAME\=\/.*\/impacket\/administrator\.ccache.*\s/ nocase ascii wide
++        $string194 = /crackmapexec\.spec/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string195 = /HANDLEKATZ_EXE_NAME\=/ nocase ascii wide
++        $string195 = /EC235B9DDBCA83FD5BE2B80E2D543B07BE7E1052/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string196 = /hook\-lsassy\.py/ nocase ascii wide
++        $string196 = /Exec_Command_Silent\.vbs/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string197 = /hook\-pypykatz\.py/ nocase ascii wide
++        $string197 = /Exec_Command_WithOutput\.vbs/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string198 = /Invoke\-Obfuscation\s\-ScriptPath\s/ nocase ascii wide
++        $string198 = /export\sKRB5CCNAME\=\/.*\/impacket\/administrator\.ccache.*\s/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string199 = /Invoke\-Obfuscation\.psd1/ nocase ascii wide
++        $string199 = /HANDLEKATZ_EXE_NAME\=/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string200 = /Invoke\-PSInject\.ps1/ nocase ascii wide
++        $string200 = /hook\-lsassy\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string201 = /\-M\shandlekatz\s\-o\s/ nocase ascii wide
++        $string201 = /hook\-pypykatz\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string202 = /msol_dump\.ps1/ nocase ascii wide
++        $string202 = /Invoke\-Obfuscation\s\-ScriptPath\s/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string203 = /NetExec\sldap\s.*\s\-\-/ nocase ascii wide
++        $string203 = /Invoke\-Obfuscation\.psd1/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string204 = /NetExec\sldap\s.*\s\-\-dc\-ip/ nocase ascii wide
++        $string204 = /Invoke\-PSInject\.ps1/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string205 = /NetExec\sldap\s.*\s\-M\senum_trusts/ nocase ascii wide
++        $string205 = /\-M\shandlekatz\s\-o\s/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string206 = /NetExec\swinrm\s.*\-\-/ nocase ascii wide
++        $string206 = /msol_dump\.ps1/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string207 = /NetExec\-main\.zip/ nocase ascii wide
++        $string207 = /NetExec\sldap\s.*\s\-\-/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string208 = /NetExec\-main\.zip/ nocase ascii wide
++        $string208 = /NetExec\sldap\s.*\s\-\-dc\-ip/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string209 = /nxc\sftp\s.*bruteforce/ nocase ascii wide
++        $string209 = /NetExec\sldap\s.*\s\-M\senum_trusts/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string210 = /nxc\shttp\s.*\-\-port/ nocase ascii wide
++        $string210 = /netexec\ssmb\s/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string211 = /nxc\sldap\s.*\s\-\-admin\-count/ nocase ascii wide
++        $string211 = /NetExec\swinrm\s.*\-\-/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string212 = /nxc\sldap\s.*\s\-\-trusted\-for\-delegation/ nocase ascii wide
++        $string212 = /NetExec\-main\.zip/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string213 = /nxc\smssql\s.*\-\-get\-file/ nocase ascii wide
++        $string213 = /NetExec\-main\.zip/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string214 = /nxc\smssql\s.*\-\-local\-auth/ nocase ascii wide
++        $string214 = /nxc\sftp\s.*bruteforce/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string215 = /nxc\sssh\s/ nocase ascii wide
++        $string215 = /nxc\shttp\s.*\-\-port/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string216 = /nxc\swinrm\s.*\s\-X\s/ nocase ascii wide
++        $string216 = /nxc\sldap\s.*\s\-\-admin\-count/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string217 = /nxc.*nxcdb\.py/ nocase ascii wide
++        $string217 = /nxc\sldap\s.*\s\-\-trusted\-for\-delegation/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string218 = /nxcdb\-zipapp\-/ nocase ascii wide
++        $string218 = /nxc\smssql\s.*\-\-get\-file/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string219 = /Pennyw0rth\/NetExec/ nocase ascii wide
++        $string219 = /nxc\smssql\s.*\-\-local\-auth/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string220 = /poetry\srun\sNetExec\s/ nocase ascii wide
++        $string220 = /nxc\sssh\s/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string221 = /pwn3d_label\s\=\sPwn3d\!/ nocase ascii wide
++        $string221 = /nxc\swinrm\s.*\s\-X\s/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string222 = /pyinstaller\snetexec\.spec/ nocase ascii wide
++        $string222 = /nxc.*nxcdb\.py/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string223 = /python3.*\.exe\s\.\\nxc/ nocase ascii wide
++        $string223 = /nxc\.netexec:main/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string224 = /RemoveKeePassTrigger\.ps1/ nocase ascii wide
++        $string224 = /nxc\.protocols\.smb/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string225 = /RestartKeePass\.ps1/ nocase ascii wide
++        $string225 = /nxcdb\-zipapp\-/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string226 = /smb\s.*\s\-u\s.*\s\-p\s.*\s.*\s\-M\sbh_owned/ nocase ascii wide
++        $string226 = /Pennyw0rth\/NetExec/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string227 = /smb\s.*\s\-u\s.*\s\-p\s.*\s\-M\sioxidresolver/ nocase ascii wide
++        $string227 = /poetry\srun\sNetExec\s/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string228 = /taskkill\s\/F\s\/T\s\/IM\skeepass\.exe\s\/FI/ nocase ascii wide
++        $string228 = /pwn3d_label\s\=\sPwn3d\!/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string229 = /veeam_dump_mssql\.ps1/ nocase ascii wide
++        $string229 = /pyinstaller\snetexec\.spec/ nocase ascii wide
+         // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
+         // Reference: https://github.com/Pennyw0rth/NetExec
+-        $string230 = /veeam_dump_postgresql\.ps1/ nocase ascii wide
++        $string230 = /python3.*\.exe\s\.\\nxc/ nocase ascii wide
++        // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
++        // Reference: https://github.com/Pennyw0rth/NetExec
++        $string231 = /RemoveKeePassTrigger\.ps1/ nocase ascii wide
++        // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
++        // Reference: https://github.com/Pennyw0rth/NetExec
++        $string232 = /RestartKeePass\.ps1/ nocase ascii wide
++        // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
++        // Reference: https://github.com/Pennyw0rth/NetExec
++        $string233 = /smb\s.*\s\-u\s.*\s\-p\s.*\s.*\s\-M\sbh_owned/ nocase ascii wide
++        // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
++        // Reference: https://github.com/Pennyw0rth/NetExec
++        $string234 = /smb\s.*\s\-u\s.*\s\-p\s.*\s\-M\sioxidresolver/ nocase ascii wide
++        // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
++        // Reference: https://github.com/Pennyw0rth/NetExec
++        $string235 = /smb\s1.*\s\-u\s.*\s\-p\s.*\s\-x\s\"whoami\"/ nocase ascii wide
++        // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
++        // Reference: https://github.com/Pennyw0rth/NetExec
++        $string236 = /taskkill\s\/F\s\/T\s\/IM\skeepass\.exe\s\/FI/ nocase ascii wide
++        // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
++        // Reference: https://github.com/Pennyw0rth/NetExec
++        $string237 = /veeam_dump_mssql\.ps1/ nocase ascii wide
++        // Description: NetExec (a.k.a nxc) is a post-exploitation tool that helps automate assessing the security of large Active Directory networks.
++        // Reference: https://github.com/Pennyw0rth/NetExec
++        $string238 = /veeam_dump_postgresql\.ps1/ nocase ascii wide
+ 
+     condition:
+         any of them
+--- a/yara_rules/offensive_tool_keyword/L-N/legba.yara
++++ b/yara_rules/offensive_tool_keyword/L-N/legba.yara
+@@ -0,0 +1,122 @@
++rule legba
++{
++    meta:
++        description = "Detection patterns for the tool 'legba' taken from the ThreatHunting-Keywords github project" 
++        author = "@mthcht"
++        reference = "https://github.com/mthcht/ThreatHunting-Keywords"
++        tool = "legba"
++        rule_category = "offensive_tool_keyword"
++
++    strings:
++        // Description: A multiprotocol credentials bruteforcer / password sprayer and enumerator
++        // Reference: https://github.com/evilsocket/legba
++        $string1 = /\s\-\-password\swordlists\/.*\.txt/ nocase ascii wide
++        // Description: A multiprotocol credentials bruteforcer / password sprayer and enumerator
++        // Reference: https://github.com/evilsocket/legba
++        $string2 = /\/legba\.git/ nocase ascii wide
++        // Description: A multiprotocol credentials bruteforcer / password sprayer and enumerator
++        // Reference: https://github.com/evilsocket/legba
++        $string3 = /\/legba\/target\/release\/legba/ nocase ascii wide
++        // Description: A multiprotocol credentials bruteforcer / password sprayer and enumerator
++        // Reference: https://github.com/evilsocket/legba
++        $string4 = /\/usr\/bin\/legba/ nocase ascii wide
++        // Description: A multiprotocol credentials bruteforcer / password sprayer and enumerator
++        // Reference: https://github.com/evilsocket/legba
++        $string5 = /A\sfast\smulti\sprotocol\scredential\sbruteforcer\/sprayer\/enumerator/ nocase ascii wide
++        // Description: A multiprotocol credentials bruteforcer / password sprayer and enumerator
++        // Reference: https://github.com/evilsocket/legba
++        $string6 = /docker\sbuild\s\-t\slegba\s\./ nocase ascii wide
++        // Description: A multiprotocol credentials bruteforcer / password sprayer and enumerator
++        // Reference: https://github.com/evilsocket/legba
++        $string7 = /docker\srun\slegba/ nocase ascii wide
++        // Description: A multiprotocol credentials bruteforcer / password sprayer and enumerator
++        // Reference: https://github.com/evilsocket/legba
++        $string8 = /evilsocket\/legba/ nocase ascii wide
++        // Description: A multiprotocol credentials bruteforcer / password sprayer and enumerator
++        // Reference: https://github.com/evilsocket/legba
++        $string9 = /legba\s.*\s\-\-username/ nocase ascii wide
++        // Description: A multiprotocol credentials bruteforcer / password sprayer and enumerator
++        // Reference: https://github.com/evilsocket/legba
++        $string10 = /legba\samqp\s.*\-\-target\s/ nocase ascii wide
++        // Description: A multiprotocol credentials bruteforcer / password sprayer and enumerator
++        // Reference: https://github.com/evilsocket/legba
++        $string11 = /legba\sdns\s.*\-\-data\s/ nocase ascii wide
++        // Description: A multiprotocol credentials bruteforcer / password sprayer and enumerator
++        // Reference: https://github.com/evilsocket/legba
++        $string12 = /legba\sftp\s.*\-\-target\s/ nocase ascii wide
++        // Description: A multiprotocol credentials bruteforcer / password sprayer and enumerator
++        // Reference: https://github.com/evilsocket/legba
++        $string13 = /legba\shttp\s.*\-\-http\-payload\s/ nocase ascii wide
++        // Description: A multiprotocol credentials bruteforcer / password sprayer and enumerator
++        // Reference: https://github.com/evilsocket/legba
++        $string14 = /legba\shttp\.basic\s.*\-\-target\s/ nocase ascii wide
++        // Description: A multiprotocol credentials bruteforcer / password sprayer and enumerator
++        // Reference: https://github.com/evilsocket/legba
++        $string15 = /legba\shttp\.enum\s.*\-\-http/ nocase ascii wide
++        // Description: A multiprotocol credentials bruteforcer / password sprayer and enumerator
++        // Reference: https://github.com/evilsocket/legba
++        $string16 = /legba\shttp\.ntlm1\s/ nocase ascii wide
++        // Description: A multiprotocol credentials bruteforcer / password sprayer and enumerator
++        // Reference: https://github.com/evilsocket/legba
++        $string17 = /legba\shttp\.ntlm2\s/ nocase ascii wide
++        // Description: A multiprotocol credentials bruteforcer / password sprayer and enumerator
++        // Reference: https://github.com/evilsocket/legba
++        $string18 = /legba\simap\s.*\-\-target\s/ nocase ascii wide
++        // Description: A multiprotocol credentials bruteforcer / password sprayer and enumerator
++        // Reference: https://github.com/evilsocket/legba
++        $string19 = /legba\skerberos\s.*\-\-target\s/ nocase ascii wide
++        // Description: A multiprotocol credentials bruteforcer / password sprayer and enumerator
++        // Reference: https://github.com/evilsocket/legba
++        $string20 = /legba\skerberos.*\-\-kerberos\-realm\s/ nocase ascii wide
++        // Description: A multiprotocol credentials bruteforcer / password sprayer and enumerator
++        // Reference: https://github.com/evilsocket/legba
++        $string21 = /legba\sldap\s.*\-\-ldap\-domain/ nocase ascii wide
++        // Description: A multiprotocol credentials bruteforcer / password sprayer and enumerator
++        // Reference: https://github.com/evilsocket/legba
++        $string22 = /legba\smongodb.*\s\-\-target\s/ nocase ascii wide
++        // Description: A multiprotocol credentials bruteforcer / password sprayer and enumerator
++        // Reference: https://github.com/evilsocket/legba
++        $string23 = /legba\smssql\s.*\s\-\-target\s/ nocase ascii wide
++        // Description: A multiprotocol credentials bruteforcer / password sprayer and enumerator
++        // Reference: https://github.com/evilsocket/legba
++        $string24 = /legba\smysql\s.*\s\-\-target\s/ nocase ascii wide
++        // Description: A multiprotocol credentials bruteforcer / password sprayer and enumerator
++        // Reference: https://github.com/evilsocket/legba
++        $string25 = /legba\spgsql\s.*\s\-\-target\s/ nocase ascii wide
++        // Description: A multiprotocol credentials bruteforcer / password sprayer and enumerator
++        // Reference: https://github.com/evilsocket/legba
++        $string26 = /legba\spop3\s.*\-\-target\s/ nocase ascii wide
++        // Description: A multiprotocol credentials bruteforcer / password sprayer and enumerator
++        // Reference: https://github.com/evilsocket/legba
++        $string27 = /legba\srdp\s.*\-\-target\s/ nocase ascii wide
++        // Description: A multiprotocol credentials bruteforcer / password sprayer and enumerator
++        // Reference: https://github.com/evilsocket/legba
++        $string28 = /legba\ssftp\s.*\-\-target\s/ nocase ascii wide
++        // Description: A multiprotocol credentials bruteforcer / password sprayer and enumerator
++        // Reference: https://github.com/evilsocket/legba
++        $string29 = /legba\ssmtp\s.*\-\-target\s/ nocase ascii wide
++        // Description: A multiprotocol credentials bruteforcer / password sprayer and enumerator
++        // Reference: https://github.com/evilsocket/legba
++        $string30 = /legba\sssh\s.*\-\-target\s/ nocase ascii wide
++        // Description: A multiprotocol credentials bruteforcer / password sprayer and enumerator
++        // Reference: https://github.com/evilsocket/legba
++        $string31 = /legba\sstomp\s.*\-\-target/ nocase ascii wide
++        // Description: A multiprotocol credentials bruteforcer / password sprayer and enumerator
++        // Reference: https://github.com/evilsocket/legba
++        $string32 = /legba\stelnet\s.*\-\-telnet\-/ nocase ascii wide
++        // Description: A multiprotocol credentials bruteforcer / password sprayer and enumerator
++        // Reference: https://github.com/evilsocket/legba
++        $string33 = /legba\svnc.*\s\-\-target\s/ nocase ascii wide
++        // Description: A multiprotocol credentials bruteforcer / password sprayer and enumerator
++        // Reference: https://github.com/evilsocket/legba
++        $string34 = /legba\-main\.zip/ nocase ascii wide
++        // Description: A multiprotocol credentials bruteforcer / password sprayer and enumerator
++        // Reference: https://github.com/evilsocket/legba
++        $string35 = /root\scargo\snew\s\-\-bin\slegba/ nocase ascii wide
++        // Description: A multiprotocol credentials bruteforcer / password sprayer and enumerator
++        // Reference: https://github.com/evilsocket/legba
++        $string36 = /Simone\sMargaritelli\s\<evilsocket\@gmail\.com\>/ nocase ascii wide
++
++    condition:
++        any of them
++}
+\ No newline at end of file
+--- a/yara_rules/offensive_tool_keyword/O-Q/OffensiveLua.yara
++++ b/yara_rules/offensive_tool_keyword/O-Q/OffensiveLua.yara
+@@ -0,0 +1,107 @@
++rule OffensiveLua
++{
++    meta:
++        description = "Detection patterns for the tool 'OffensiveLua' taken from the ThreatHunting-Keywords github project" 
++        author = "@mthcht"
++        reference = "https://github.com/mthcht/ThreatHunting-Keywords"
++        tool = "OffensiveLua"
++        rule_category = "offensive_tool_keyword"
++
++    strings:
++        // Description: Offensive Lua is a collection of offensive security scripts written in Lua with FFI
++        // Reference: https://github.com/hackerhouse-opensource/OffensiveLua
++        $string1 = /\sc:\\\\Temp\\\\lua\.log/ nocase ascii wide
++        // Description: Offensive Lua is a collection of offensive security scripts written in Lua with FFI
++        // Reference: https://github.com/hackerhouse-opensource/OffensiveLua
++        $string2 = /\/bin2hex\.lua/ nocase ascii wide
++        // Description: Offensive Lua is a collection of offensive security scripts written in Lua with FFI
++        // Reference: https://github.com/hackerhouse-opensource/OffensiveLua
++        $string3 = /\/bindshell\.lua/ nocase ascii wide
++        // Description: Offensive Lua is a collection of offensive security scripts written in Lua with FFI
++        // Reference: https://github.com/hackerhouse-opensource/OffensiveLua
++        $string4 = /\/downloadexec\.lua/ nocase ascii wide
++        // Description: Offensive Lua is a collection of offensive security scripts written in Lua with FFI
++        // Reference: https://github.com/hackerhouse-opensource/OffensiveLua
++        $string5 = /\/OffensiveLua\.git/ nocase ascii wide
++        // Description: Offensive Lua is a collection of offensive security scripts written in Lua with FFI
++        // Reference: https://github.com/hackerhouse-opensource/OffensiveLua
++        $string6 = /\/regread\.lua/ nocase ascii wide
++        // Description: Offensive Lua is a collection of offensive security scripts written in Lua with FFI
++        // Reference: https://github.com/hackerhouse-opensource/OffensiveLua
++        $string7 = /\/regwrite\.lua/ nocase ascii wide
++        // Description: Offensive Lua is a collection of offensive security scripts written in Lua with FFI
++        // Reference: https://github.com/hackerhouse-opensource/OffensiveLua
++        $string8 = /\/regwritedel\.lua/ nocase ascii wide
++        // Description: Offensive Lua is a collection of offensive security scripts written in Lua with FFI
++        // Reference: https://github.com/hackerhouse-opensource/OffensiveLua
++        $string9 = /\/runcmd\.lua/ nocase ascii wide
++        // Description: Offensive Lua is a collection of offensive security scripts written in Lua with FFI
++        // Reference: https://github.com/hackerhouse-opensource/OffensiveLua
++        $string10 = /\/runcmd2\.lua/ nocase ascii wide
++        // Description: Offensive Lua is a collection of offensive security scripts written in Lua with FFI
++        // Reference: https://github.com/hackerhouse-opensource/OffensiveLua
++        $string11 = /\/runswhide\.lua/ nocase ascii wide
++        // Description: Offensive Lua is a collection of offensive security scripts written in Lua with FFI
++        // Reference: https://github.com/hackerhouse-opensource/OffensiveLua
++        $string12 = /\\\\Users\\\\Fantastic\\\\Desktop\\\\DEMO\\\\plugins\\\\scripts\\\\/ nocase ascii wide
++        // Description: Offensive Lua is a collection of offensive security scripts written in Lua with FFI
++        // Reference: https://github.com/hackerhouse-opensource/OffensiveLua
++        $string13 = /\\bin2hex\.lua/ nocase ascii wide
++        // Description: Offensive Lua is a collection of offensive security scripts written in Lua with FFI
++        // Reference: https://github.com/hackerhouse-opensource/OffensiveLua
++        $string14 = /\\bindshell\.lua/ nocase ascii wide
++        // Description: Offensive Lua is a collection of offensive security scripts written in Lua with FFI
++        // Reference: https://github.com/hackerhouse-opensource/OffensiveLua
++        $string15 = /\\downloadexec\.lua/ nocase ascii wide
++        // Description: Offensive Lua is a collection of offensive security scripts written in Lua with FFI
++        // Reference: https://github.com/hackerhouse-opensource/OffensiveLua
++        $string16 = /\\luajit\.exe/ nocase ascii wide
++        // Description: Offensive Lua is a collection of offensive security scripts written in Lua with FFI
++        // Reference: https://github.com/hackerhouse-opensource/OffensiveLua
++        $string17 = /\\regread\.lua/ nocase ascii wide
++        // Description: Offensive Lua is a collection of offensive security scripts written in Lua with FFI
++        // Reference: https://github.com/hackerhouse-opensource/OffensiveLua
++        $string18 = /\\regwrite\.lua/ nocase ascii wide
++        // Description: Offensive Lua is a collection of offensive security scripts written in Lua with FFI
++        // Reference: https://github.com/hackerhouse-opensource/OffensiveLua
++        $string19 = /\\regwritedel\.lua/ nocase ascii wide
++        // Description: Offensive Lua is a collection of offensive security scripts written in Lua with FFI
++        // Reference: https://github.com/hackerhouse-opensource/OffensiveLua
++        $string20 = /\\runcmd\.lua/ nocase ascii wide
++        // Description: Offensive Lua is a collection of offensive security scripts written in Lua with FFI
++        // Reference: https://github.com/hackerhouse-opensource/OffensiveLua
++        $string21 = /\\runcmd2\.lua/ nocase ascii wide
++        // Description: Offensive Lua is a collection of offensive security scripts written in Lua with FFI
++        // Reference: https://github.com/hackerhouse-opensource/OffensiveLua
++        $string22 = /\\runswhide\.lua/ nocase ascii wide
++        // Description: Offensive Lua is a collection of offensive security scripts written in Lua with FFI
++        // Reference: https://github.com/hackerhouse-opensource/OffensiveLua
++        $string23 = /\\x4d\\x5a\\x90\\x00\\x03\\x00\\x00\\x00\\x04\\x00\\x00\\x00\\xff\\xff\\x00\\x00\\xb8\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x40\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\xf8\\x00\\x00\\x00\\x0e\\x1f\\xba\\x0e\\x00\\xb4\\x09\\xcd\\x21\\xb8\\x01\\x4c\\xcd\\x21\\x54\\x68\\x69\\x73\\x20\\x70\\x72/ nocase ascii wide
++        // Description: Offensive Lua is a collection of offensive security scripts written in Lua with FFI
++        // Reference: https://github.com/hackerhouse-opensource/OffensiveLua
++        $string24 = /C:\\\\temp\\\\test\.txt/ nocase ascii wide
++        // Description: Offensive Lua is a collection of offensive security scripts written in Lua with FFI
++        // Reference: https://github.com/hackerhouse-opensource/OffensiveLua
++        $string25 = /ComputerDefaultsUACBypass\.lua/ nocase ascii wide
++        // Description: Offensive Lua is a collection of offensive security scripts written in Lua with FFI
++        // Reference: https://github.com/hackerhouse-opensource/OffensiveLua
++        $string26 = /copy\sTsutsuji_x64\.dll\s\%appdata\%.*Local\\Microsoft\\WindowsApps\\BluetoothDiagnosticUtil\.dll/ nocase ascii wide
++        // Description: Offensive Lua is a collection of offensive security scripts written in Lua with FFI
++        // Reference: https://github.com/hackerhouse-opensource/OffensiveLua
++        $string27 = /downloadexec_UACbypass\.lua/ nocase ascii wide
++        // Description: Offensive Lua is a collection of offensive security scripts written in Lua with FFI
++        // Reference: https://github.com/hackerhouse-opensource/OffensiveLua
++        $string28 = /hackerhouse\-opensource\/OffensiveLua/ nocase ascii wide
++        // Description: Offensive Lua is a collection of offensive security scripts written in Lua with FFI
++        // Reference: https://github.com/hackerhouse-opensource/OffensiveLua
++        $string29 = /http:\/\/127\.0\.0\.1\/Renge_x64\.exe/ nocase ascii wide
++        // Description: Offensive Lua is a collection of offensive security scripts written in Lua with FFI
++        // Reference: https://github.com/hackerhouse-opensource/OffensiveLua
++        $string30 = /OffensiveLua\-main/ nocase ascii wide
++        // Description: Offensive Lua is a collection of offensive security scripts written in Lua with FFI
++        // Reference: https://github.com/hackerhouse-opensource/OffensiveLua
++        $string31 = /uac_bypass_bluetooth_win10\.lua/ nocase ascii wide
++
++    condition:
++        any of them
++}
+\ No newline at end of file
+--- a/yara_rules/offensive_tool_keyword/O-Q/PyExfil.yara
++++ b/yara_rules/offensive_tool_keyword/O-Q/PyExfil.yara
+@@ -0,0 +1,185 @@
++rule PyExfil
++{
++    meta:
++        description = "Detection patterns for the tool 'PyExfil' taken from the ThreatHunting-Keywords github project" 
++        author = "@mthcht"
++        reference = "https://github.com/mthcht/ThreatHunting-Keywords"
++        tool = "PyExfil"
++        rule_category = "offensive_tool_keyword"
++
++    strings:
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string1 = /\/audio\/exfiltrator\.py/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string2 = /\/bgp_exfil\.py/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string3 = /\/http_exfiltration\.py/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string4 = /\/icmp_exfiltration\.py/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string5 = /\/pop_exfil_client\.py/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string6 = /\/pop_exfil_server\.py/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string7 = /\/PyExfil\.git/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string8 = /\/PyExfil\/pyexfil\// nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string9 = /\/spoofIPs_client\.py/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string10 = /\/wifiPayload\/client\.py/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string11 = /\/wifiPayload\/server\.py/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string12 = /\\audio\\exfiltrator\.py/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string13 = /\\bgp_exfil\.py/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string14 = /\\http_exfiltration\.py/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string15 = /\\icmp_exfiltration\.py/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string16 = /\\pop_exfil_client\.py/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string17 = /\\pop_exfil_server\.py/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string18 = /\\PyExfil\\pyexfil\\/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string19 = /\\spoofIPs_client\.py/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string20 = /\\wifiPayload\\client\.py/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string21 = /\\wifiPayload\\server\.py/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string22 = /A\sPython\spackage\sfor\sdata\sexfiltration\./ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string23 = /cd\sPyExfil/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string24 = /encode\sbaseImage\.jpg\s\/etc\/passwd\snewImage\.jpg/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string25 = /FILE_TO_EXFIL\s\=\s\"/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string26 = /pip\sinstall\s\-\-user\sPyExfil/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string27 = /pyexfil\.Comm\.AllJoyn/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string28 = /pyexfil\.Comm\.DNSoTLS\.client/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string29 = /pyexfil\.Comm\.DNSoTLS\.server/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string30 = /pyexfil\.Comm\.GQUIC/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string31 = /pyexfil\.Comm\.jetdirect\.communicator/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string32 = /pyexfil\.Comm\.MDNS/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string33 = /pyexfil\.Comm\.NTP_Body\.client/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string34 = /pyexfil\.Comm\.NTP_Body\.server/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string35 = /pyexfil\.HTTPS\.https_client/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string36 = /pyexfil\.HTTPS\.https_server/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string37 = /pyexfil\.includes\.data_generator/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string38 = /pyexfil\.includes\.encryption_wrappers/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string39 = /pyexfil\.includes\.exceptions/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string40 = /pyexfil\.includes\.general/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string41 = /pyexfil\.includes\.image_manipulation/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string42 = /pyexfil\.includes\.prepare/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string43 = /PyExfil\.MoriRT\.com/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string44 = /pyexfil\.network/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string45 = /pyexfil\.network\.DB_LSP\.dblsp/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string46 = /pyexfil\.network\.FTP\.ftp_exfil/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string47 = /pyexfil\.network\.HTTP_Cookies\.http_exfiltration/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string48 = /pyexfil\.network\.HTTPResp\.client/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string49 = /pyexfil\.network\.ICMP\.icmp_exfiltration/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string50 = /pyexfil\.network\.SpoofIP\.spoofIPs_client/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string51 = /pyexfil\.physical\.qr\.generator/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string52 = /pyexfil\.physical\.wifiPayload\.client/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string53 = /pyexfil\.Stega\.binoffset\.binoffset/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string54 = /PYEXFIL_DEFAULT_PASSWORD/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string55 = /pyExfil\-latest\.zip/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string56 = /PyExfil\-master/ nocase ascii wide
++        // Description: A Python Package for Data Exfiltration
++        // Reference: https://github.com/ytisf/PyExfil
++        $string57 = /ytisf\/PyExfil/ nocase ascii wide
++
++    condition:
++        any of them
++}
+\ No newline at end of file
+--- a/yara_rules/offensive_tool_keyword/R-T/SMBCrunch.yara
++++ b/yara_rules/offensive_tool_keyword/R-T/SMBCrunch.yara
+@@ -0,0 +1,71 @@
++rule SMBCrunch
++{
++    meta:
++        description = "Detection patterns for the tool 'SMBCrunch' taken from the ThreatHunting-Keywords github project" 
++        author = "@mthcht"
++        reference = "https://github.com/mthcht/ThreatHunting-Keywords"
++        tool = "SMBCrunch"
++        rule_category = "offensive_tool_keyword"
++
++    strings:
++        // Description: SMBCrunch allows a red teamer to quickly identify Windows File Shares in a network - performs a recursive directory listing of the provided shares, and can even grab a file from the remote share if it looks like a juicy target.
++        // Reference: https://github.com/Raikia/SMBCrunch
++        $string1 = /\s\-c\s.*\s\-s\s.*\s\-o\sshare_listing\s\-m\s150/ nocase ascii wide
++        // Description: SMBCrunch allows a red teamer to quickly identify Windows File Shares in a network - performs a recursive directory listing of the provided shares, and can even grab a file from the remote share if it looks like a juicy target.
++        // Reference: https://github.com/Raikia/SMBCrunch
++        $string2 = /\s\-i\sportscan445\.gnmap\s\-o\sshares_found\.txt/ nocase ascii wide
++        // Description: SMBCrunch allows a red teamer to quickly identify Windows File Shares in a network - performs a recursive directory listing of the provided shares, and can even grab a file from the remote share if it looks like a juicy target.
++        // Reference: https://github.com/Raikia/SMBCrunch
++        $string3 = /\sSMBGrab\.pl/ nocase ascii wide
++        // Description: SMBCrunch allows a red teamer to quickly identify Windows File Shares in a network - performs a recursive directory listing of the provided shares, and can even grab a file from the remote share if it looks like a juicy target.
++        // Reference: https://github.com/Raikia/SMBCrunch
++        $string4 = /\sSMBHunt\.pl/ nocase ascii wide
++        // Description: SMBCrunch allows a red teamer to quickly identify Windows File Shares in a network - performs a recursive directory listing of the provided shares, and can even grab a file from the remote share if it looks like a juicy target.
++        // Reference: https://github.com/Raikia/SMBCrunch
++        $string5 = /\sSMBList\.pl/ nocase ascii wide
++        // Description: SMBCrunch allows a red teamer to quickly identify Windows File Shares in a network - performs a recursive directory listing of the provided shares, and can even grab a file from the remote share if it looks like a juicy target.
++        // Reference: https://github.com/Raikia/SMBCrunch
++        $string6 = /\/SMBCrunch\.git/ nocase ascii wide
++        // Description: SMBCrunch allows a red teamer to quickly identify Windows File Shares in a network - performs a recursive directory listing of the provided shares, and can even grab a file from the remote share if it looks like a juicy target.
++        // Reference: https://github.com/Raikia/SMBCrunch
++        $string7 = /\/SMBGrab\.pl/ nocase ascii wide
++        // Description: SMBCrunch allows a red teamer to quickly identify Windows File Shares in a network - performs a recursive directory listing of the provided shares, and can even grab a file from the remote share if it looks like a juicy target.
++        // Reference: https://github.com/Raikia/SMBCrunch
++        $string8 = /\/SMBHunt\.pl/ nocase ascii wide
++        // Description: SMBCrunch allows a red teamer to quickly identify Windows File Shares in a network - performs a recursive directory listing of the provided shares, and can even grab a file from the remote share if it looks like a juicy target.
++        // Reference: https://github.com/Raikia/SMBCrunch
++        $string9 = /\/SMBList\.pl/ nocase ascii wide
++        // Description: SMBCrunch allows a red teamer to quickly identify Windows File Shares in a network - performs a recursive directory listing of the provided shares, and can even grab a file from the remote share if it looks like a juicy target.
++        // Reference: https://github.com/Raikia/SMBCrunch
++        $string10 = /\/tmp\/smb_auth_temp_.*\.txt/ nocase ascii wide
++        // Description: SMBCrunch allows a red teamer to quickly identify Windows File Shares in a network - performs a recursive directory listing of the provided shares, and can even grab a file from the remote share if it looks like a juicy target.
++        // Reference: https://github.com/Raikia/SMBCrunch
++        $string11 = /\\SMBGrab\.pl/ nocase ascii wide
++        // Description: SMBCrunch allows a red teamer to quickly identify Windows File Shares in a network - performs a recursive directory listing of the provided shares, and can even grab a file from the remote share if it looks like a juicy target.
++        // Reference: https://github.com/Raikia/SMBCrunch
++        $string12 = /\\SMBHunt\.pl/ nocase ascii wide
++        // Description: SMBCrunch allows a red teamer to quickly identify Windows File Shares in a network - performs a recursive directory listing of the provided shares, and can even grab a file from the remote share if it looks like a juicy target.
++        // Reference: https://github.com/Raikia/SMBCrunch
++        $string13 = /\\SMBList\.pl/ nocase ascii wide
++        // Description: SMBCrunch allows a red teamer to quickly identify Windows File Shares in a network - performs a recursive directory listing of the provided shares, and can even grab a file from the remote share if it looks like a juicy target.
++        // Reference: https://github.com/Raikia/SMBCrunch
++        $string14 = /No\scredentials\ssupplied.*\slooking\sfor\snull\ssession\sshares\!/ nocase ascii wide
++        // Description: SMBCrunch allows a red teamer to quickly identify Windows File Shares in a network - performs a recursive directory listing of the provided shares, and can even grab a file from the remote share if it looks like a juicy target.
++        // Reference: https://github.com/Raikia/SMBCrunch
++        $string15 = /Raikia\/SMBCrunch/ nocase ascii wide
++        // Description: SMBCrunch allows a red teamer to quickly identify Windows File Shares in a network - performs a recursive directory listing of the provided shares, and can even grab a file from the remote share if it looks like a juicy target.
++        // Reference: https://github.com/Raikia/SMBCrunch
++        $string16 = /share_listing\/ALL_COMBINED_RESULTS\.TXT/ nocase ascii wide
++        // Description: SMBCrunch allows a red teamer to quickly identify Windows File Shares in a network - performs a recursive directory listing of the provided shares, and can even grab a file from the remote share if it looks like a juicy target.
++        // Reference: https://github.com/Raikia/SMBCrunch
++        $string17 = /smbclient\s\-N\s\-A\s.*\\\\\\\\.*\\\\.*temp_out\.txt/ nocase ascii wide
++        // Description: SMBCrunch allows a red teamer to quickly identify Windows File Shares in a network - performs a recursive directory listing of the provided shares, and can even grab a file from the remote share if it looks like a juicy target.
++        // Reference: https://github.com/Raikia/SMBCrunch
++        $string18 = /SMBCrunch\-master/ nocase ascii wide
++        // Description: SMBCrunch allows a red teamer to quickly identify Windows File Shares in a network - performs a recursive directory listing of the provided shares, and can even grab a file from the remote share if it looks like a juicy target.
++        // Reference: https://github.com/Raikia/SMBCrunch
++        $string19 = /Starting\senumerating\sfile\sshares\susing\sdomain\scredential\sfor\s/ nocase ascii wide
++
++    condition:
++        any of them
++}
+\ No newline at end of file
+--- a/yara_rules/offensive_tool_keyword/R-T/SharpKiller.yara
++++ b/yara_rules/offensive_tool_keyword/R-T/SharpKiller.yara
+@@ -0,0 +1,44 @@
++rule SharpKiller
++{
++    meta:
++        description = "Detection patterns for the tool 'SharpKiller' taken from the ThreatHunting-Keywords github project" 
++        author = "@mthcht"
++        reference = "https://github.com/mthcht/ThreatHunting-Keywords"
++        tool = "SharpKiller"
++        rule_category = "offensive_tool_keyword"
++
++    strings:
++        // Description: Lifetime AMSI bypass by @ZeroMemoryEx ported to .NET Framework 4.8
++        // Reference: https://github.com/S1lkys/SharpKiller
++        $string1 = /\/SharpKiller\.git/ nocase ascii wide
++        // Description: Lifetime AMSI bypass by @ZeroMemoryEx ported to .NET Framework 4.8
++        // Reference: https://github.com/S1lkys/SharpKiller
++        $string2 = /\/Sharp\-Killer\.sln/ nocase ascii wide
++        // Description: Lifetime AMSI bypass by @ZeroMemoryEx ported to .NET Framework 4.8
++        // Reference: https://github.com/S1lkys/SharpKiller
++        $string3 = /\\AMSIPatcher\.cs/ nocase ascii wide
++        // Description: Lifetime AMSI bypass by @ZeroMemoryEx ported to .NET Framework 4.8
++        // Reference: https://github.com/S1lkys/SharpKiller
++        $string4 = /\\Sharp\-Killer\.sln/ nocase ascii wide
++        // Description: Lifetime AMSI bypass by @ZeroMemoryEx ported to .NET Framework 4.8
++        // Reference: https://github.com/S1lkys/SharpKiller
++        $string5 = /4DD3206C\-F14A\-43A3\-8EA8\-88676810B8CD/ nocase ascii wide
++        // Description: Lifetime AMSI bypass by @ZeroMemoryEx ported to .NET Framework 4.8
++        // Reference: https://github.com/S1lkys/SharpKiller
++        $string6 = /S1lkys\/SharpKiller/ nocase ascii wide
++        // Description: Lifetime AMSI bypass by @ZeroMemoryEx ported to .NET Framework 4.8
++        // Reference: https://github.com/S1lkys/SharpKiller
++        $string7 = /Sharp\-Killer\.csproj/ nocase ascii wide
++        // Description: Lifetime AMSI bypass by @ZeroMemoryEx ported to .NET Framework 4.8
++        // Reference: https://github.com/S1lkys/SharpKiller
++        $string8 = /Sharp\-Killer\.exe/ nocase ascii wide
++        // Description: Lifetime AMSI bypass by @ZeroMemoryEx ported to .NET Framework 4.8
++        // Reference: https://github.com/S1lkys/SharpKiller
++        $string9 = /Sharp\-Killer\.pdb/ nocase ascii wide
++        // Description: Lifetime AMSI bypass by @ZeroMemoryEx ported to .NET Framework 4.8
++        // Reference: https://github.com/S1lkys/SharpKiller
++        $string10 = /SharpKiller\-main/ nocase ascii wide
++
++    condition:
++        any of them
++}
+\ No newline at end of file
+--- a/yara_rules/offensive_tool_keyword/R-T/TokenStealer.yara
++++ b/yara_rules/offensive_tool_keyword/R-T/TokenStealer.yara
+@@ -0,0 +1,59 @@
++rule TokenStealer
++{
++    meta:
++        description = "Detection patterns for the tool 'TokenStealer' taken from the ThreatHunting-Keywords github project" 
++        author = "@mthcht"
++        reference = "https://github.com/mthcht/ThreatHunting-Keywords"
++        tool = "TokenStealer"
++        rule_category = "offensive_tool_keyword"
++
++    strings:
++        // Description: stealing Windows tokens
++        // Reference: https://github.com/decoder-it/TokenStealer
++        $string1 = /\.exe\s\-u\s.*\s\-s\s2\s\-c\scmd\.exe/ nocase ascii wide
++        // Description: stealing Windows tokens
++        // Reference: https://github.com/decoder-it/TokenStealer
++        $string2 = /\/TokenStealer\.git/ nocase ascii wide
++        // Description: stealing Windows tokens
++        // Reference: https://github.com/decoder-it/TokenStealer
++        $string3 = /\[\+\]\sMy\spersonal\ssimple\sand\sstupid\s\sToken\sStealer\.\.\.\s/ nocase ascii wide
++        // Description: stealing Windows tokens
++        // Reference: https://github.com/decoder-it/TokenStealer
++        $string4 = /\[\+\]\sv1\.0\s\@decoder_it\s2023/ nocase ascii wide
++        // Description: stealing Windows tokens
++        // Reference: https://github.com/decoder-it/TokenStealer
++        $string5 = /\]\sToken\sdoes\sNOT\shave\sSE_ASSIGN_PRIMARY_NAME.*\susing\sCreateProcessAsWithToken\(\)\sfor\slaunching:/ nocase ascii wide
++        // Description: stealing Windows tokens
++        // Reference: https://github.com/decoder-it/TokenStealer
++        $string6 = /\<SessionId\>:\slist\/steal\stoken\sfrom\sspecific\ssession/ nocase ascii wide
++        // Description: stealing Windows tokens
++        // Reference: https://github.com/decoder-it/TokenStealer
++        $string7 = /ABC32DBD\-B697\-482D\-A763\-7BA82FE9CEA2/ nocase ascii wide
++        // Description: stealing Windows tokens
++        // Reference: https://github.com/decoder-it/TokenStealer
++        $string8 = /decoder\-it\/TokenStealer/ nocase ascii wide
++        // Description: stealing Windows tokens
++        // Reference: https://github.com/decoder-it/TokenStealer
++        $string9 = /list\/steal\stoken\sof\suser\s\<user\>.*default\sNT\sAUTHORITY\\\\SYSTEM\sfor\scomamnd\sexecution/ nocase ascii wide
++        // Description: stealing Windows tokens
++        // Reference: https://github.com/decoder-it/TokenStealer
++        $string10 = /\-t:\sforce\suse\sof\sImpersonation\sPrivilege/ nocase ascii wide
++        // Description: stealing Windows tokens
++        // Reference: https://github.com/decoder-it/TokenStealer
++        $string11 = /TokenStealer\.cpp/ nocase ascii wide
++        // Description: stealing Windows tokens
++        // Reference: https://github.com/decoder-it/TokenStealer
++        $string12 = /TokenStealer\.exe/ nocase ascii wide
++        // Description: stealing Windows tokens
++        // Reference: https://github.com/decoder-it/TokenStealer
++        $string13 = /TokenStealer\.sln/ nocase ascii wide
++        // Description: stealing Windows tokens
++        // Reference: https://github.com/decoder-it/TokenStealer
++        $string14 = /TokenStealer\.vcxproj/ nocase ascii wide
++        // Description: stealing Windows tokens
++        // Reference: https://github.com/decoder-it/TokenStealer
++        $string15 = /TokenStealer\-master/ nocase ascii wide
++
++    condition:
++        any of them
++}
+\ No newline at end of file
+--- a/yara_rules/offensive_tool_keyword/U-W/UACME.yara
++++ b/yara_rules/offensive_tool_keyword/U-W/UACME.yara
+@@ -16,520 +16,10 @@ rule UACME
+         $string2 = /\\UACME\-.*\.zip/ nocase ascii wide
+         // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+         // Reference: https://github.com/hfiref0x/UACME
+-        $string3 = /0041d09d62db1cfe06bcb45c6b007af3b6d8c6cb419948e49141188f453a329b/ nocase ascii wide
++        $string3 = /hfiref0x\/UACME/ nocase ascii wide
+         // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+         // Reference: https://github.com/hfiref0x/UACME
+-        $string4 = /01c5aada277c3a7a138ab7c31beda0decee8ec28fe7525e43ca524b2b0270213/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string5 = /02238b1720b8514de36ae80fa3d07c377d22e6befe99a7b87d4da9d60d23be02/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string6 = /0434d69daa20fbf87d829ffc17e43dcc2db3386aff434af888011fdec2f645a4/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string7 = /04845492\-BD9E\-4EC6\-ACA4\-4A0A460B3508/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string8 = /05a2c8c165e431e852c4bcafbfccb27b9e8c0428d2c975ceef94c98639f1c7d8/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string9 = /07EF7652\-1C2D\-478B\-BB4B\-F9560695A387/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string10 = /0c6faff9d363f76f723c52ae8796bf7d37913c7117eaaeb9416728ca958975d4/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string11 = /0da59496e173b30d19c4f6c3ca62f2be8ef5b5e790c4952ac0d27f987577488f/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string12 = /10979d6665292065b840f8d95366201a686146e949908cdd41331699b331ab9c/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string13 = /10b06fce5935839c3978cd7fe130355be750cfa03986adff5c33bd9f7922871e/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string14 = /10f5885eb8ecc5ecbbea6717ba163761b34a416c7beff36276e7b590f39161b9/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string15 = /12372473c8b8cc25108b254a5ed994ee3895687236f8ad062006c1d8f6916475/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string16 = /133f71bd8d6d4ca80a9a542c2492ba9a65e05b0cfa681a85dd05d9cf998a1bb4/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string17 = /1424fde08d6994062fc8a795ff8d80d30060c4991103c4af59228dcf60171eca/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string18 = /16726c4330d7db5d56a5a11503314533b170783441c3f8282b66f126295a289e/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string19 = /175c9fc0c7046d006a6db698144fab3b40bd191e15617e7fba417a466c3a0b6f/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string20 = /1939a69f717d4baa13d558c11e1fc7dee1e8ce8fcc5f0fe0dea11845e22ce4c8/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string21 = /195a6712e204e1d01dc1d36b9d43a2a477b0833019294b37512d8baaa98e524e/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string22 = /207953846cc26417e163db3dc483a65e8e94bc9bd86c8928d59b078f1e72fcc7/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string23 = /210A3DB2\-11E3\-4BB4\-BE7D\-554935DCCA43/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string24 = /215a9f9095e89c79b342aed5625bbc6d660b910cd15a06ac4a072e8860c3e2c6/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string25 = /23A2E629\-DC9D\-46EA\-8B5A\-F1D60566EA09/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string26 = /23af06a7987966a7e51336b3cdd33b411fa05778ec14179a50a60fa0f6aee1af/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string27 = /27159b8ff67d3f8e6c7fdb4b57b9f57f899bdfedf92cf10276269245c6f4e066/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string28 = /273987ab3fcc9a7e9976a73ff8c6986e6e397fc3b9f179ce23991814f694a843/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string29 = /27b89ba25c1620f7f46af4a239d6a18b71b9b689ea33eb7ab099e0b039cdf21f/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string30 = /282383cd8223cd0d36f4bf09501830ae1dd01aacaf483e9e95fa4938345453b7/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string31 = /2a08385892845104b4f07d693ca395eba3a09e4aa89ad791be3807919316ed67/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string32 = /2a63a2c3f43afb1f3fb091ffa71bd4d67b64e6d0b220e97057542883bce246f5/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string33 = /2a67c7690ec6df8e233207116b0e4fe76c02ae43595d9e606e123572b6ac88a1/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string34 = /2aa21c51a100de781b6647b04bb0371a6205a7b1dc22a3eeae058ec4cb80fd5f/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string35 = /2e64396f0b5cc2f6e59f5d329ffbb1ef0e6dd5e0547bd6fff5567f72cca6ace9/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string36 = /2ee6204d65c00011c64b84383bfd8a3dc04149ff681df8ee86acbbea4ba73aa1/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string37 = /304D5A8A\-EF98\-4E21\-8F4D\-91E66E0BECAC/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string38 = /3058dea6894b1ca7bcff8896b35080c0ddfa1c541e7e505792cbac65dea9d0d9/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string39 = /3BEF8A16\-981F\-4C65\-8AE7\-C612B46BE446/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string40 = /3f399d7d08d61d4ab7d5188e893b0f2a06b5a5a00f0ce00db2d234463280540c/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string41 = /3fa76458e017f2d04544d809a7be81e180c3132ad2254279812e27d5d20ce97e/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string42 = /4006ba7005ca2873a5acbd2755ba1965e62bf0bd8783882f874bea2c80d45e1d/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string43 = /421ccf38c0f8216c69a74bb9f0ff4a08dae88c02958829c104198b9bca715bcb/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string44 = /4390571ef12a934fbfc0191b789a48c8e61f690ba930f4659f3960e4ec22706a/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string45 = /44626fa65358f14a41bbc8c850b482f61eb64e1e0636df93320d1cca6caa0483/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string46 = /4479c31a428b0672245b2eff026be202998a4f146ab90cd06ce44412a20bf462/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string47 = /44c2e8c3e25b9d75d319a256eaaca3d195d789209a6491795696b5e33b142513/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string48 = /45D748AC\-9B16\-426E\-808D\-94662B0417F7/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string49 = /46ce4d9e34f8845b17c5a9b87891b5ace6dca83427377029ee1d06af5af6d637/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string50 = /47c05b996b2831e39c05190b62fb25558a8a05173eb4b5f5b263b841e0bed3f2/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string51 = /48da9c5487412fa708a6d7fb753a238a9258fd1bad88d564ad07178d278a7b8d/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string52 = /49d94561eee009acc25c36857bb0260dd8d8a38e6cdf0286a49463d90724b9b1/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string53 = /4a548ba1be4de75a03af674d670ff10375700a18babc7cb3a4d1406045e2df04/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string54 = /4aa24c1115cc3ed71027f760c7564357c162a09de58d75b5e9037cd869fb2a8a/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string55 = /4c21f433ebb3a72668a36a707daed37afb5c3ed2402d60b1634a741c36f2ed10/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string56 = /4d15af5a22467795c5367c3956746d01424795784f62ca3f30e4619c063338a5/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string57 = /4d870a821d4104536f0ae7d1920748e9a6ea2dc828103470516a9a2f0b9601ff/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string58 = /52a696ae714eb81033c477d1ec6c01389eef56c847609e89d360c2fb6899b4b6/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string59 = /53b83ef74e74ea230eeb916254753d886e8ec04e09cd8823af9f94660bdbc43b/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string60 = /56843f0410f4c97e8d0809bf7fe4c3e7efaf0dcefd595da58da07794d1709f27/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string61 = /574a8de72c4661a520afbcdbe4580335203d0f1b9da5d9ba3659d30d02b89466/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string62 = /59744929cc3a6d02d9ec26cc2945b00eaa6079c32602f460558adb9e7146f824/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string63 = /5994c2c930bf095841520a4e6859511485f6ad0eec0d660392462402c781a6ba/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string64 = /5a27534e0361dc8dce940b8732c306443af9944e23aaac6865131e1eb7570687/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string65 = /5adad6349711b6f30ce8f37c24b7db4201c2002b7b2fec5093f81e1c3c50761f/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string66 = /5b20f14c3b8322a354bf374d9cb463359c57d07f4031d788c7bc88bda6f833ee/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string67 = /5c96d6754fab5329173536f2a4b29997c1661927f28b9ddcb091e4652e0bb014/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string68 = /5d1fc31a7caf39f1c766e15fb64d44f1417d3b6f2fe389f3e104218050c3746a/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string69 = /60f19c6b805801e13824c4d9d44748da8245cd936971411d3d36b873121888eb/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string70 = /6290ab47924ca529c75a3598e7fe6ccf121f1aac4eb7035bf65895cbab9c6ab0/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string71 = /62cb177a65b5ac7e84d6619e16004424182d79c5f5f3dbc5f40c15f63aa089fa/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string72 = /695f6fc13c134fb9506720ff19b403a4cbeab39888c7eaaebc1adc51ed23881a/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string73 = /6c1434ff461372f8c6458ef072a32da96fc76f69f97f46fd975742b2ab5baa13/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string74 = /6d40ed8b3a8d33fcfff627ead344afb1fda7f76099cb8ee4135ff1c8216e94f6/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string75 = /6e738ced2705ddee02d2040d9c7c0b9e57e16758f44faa0d855975f1b5b6d3d5/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string76 = /7180e3ad80a06a52e84d9b530b7a27016f7dd20842d832726c96366e399ee85a/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string77 = /73d30bd3b8d21a552b8b0c00a7412120db13b3ce0ce8884ed270842863b01a36/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string78 = /73e735426c5fab97a7289a7a57bc8bb21bce7b2b1995ae076c41027780ed88c9/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string79 = /750326700ffeeac7f34aa111af345fec1c221f519347e57e35b96454fcc044f6/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string80 = /7565529119639cd275dc65b5290ad98bf4f4178f98d0b55368d337227c9ef085/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string81 = /76faa46729e53c1204c1c6f4d51d9a0c2701cca1f7e927249cfb0bce71e60022/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string82 = /785ca1f83eab4185774f140b74d30823a69dec01ca06ccba4bfd8d1ddd3255d9/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string83 = /7be72ada31cc042e7dea712308f59235516a6ae1d434b24645cd4726a12b5d64/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string84 = /7e8e77d67c76bdf7bf34f0aef7cb3f18f51efb0b2ab20ffe600240824331986e/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string85 = /802d51a4b440e079020103c46a56967fb6e32f95188600388ef7c8b91dc746e8/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string86 = /8172069709954a5616b75306e565cbc5cd5baada00c15cba084420e61bebcdaf/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string87 = /82928d0a1d3263a9676b6587feba86e1716c1a2c20294c6c2210d4557975ff69/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string88 = /835798995e6df38e12ef18fdcfda6dd1bb8fdffb567a03da46ed1ab7b66a0194/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string89 = /83772aa217508279294d91af5cfabec9b5e00b836a2e2f5fe37cf1ebc2905a52/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string90 = /8776cfacd0e7e409a5f5168261089e6386eeffacedc9158c19d86dfc78e0dc61/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string91 = /87a210d7a7ed8cd635437bfe6d79bd9ee9ca8d6ef9079f9b30b4162e3843ad37/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string92 = /87cc72bb8e3f1534bee09ee278ecd928d975ebb94aeffc767b67249815a0bf3a/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string93 = /893b90b942372928009bad64f166c7018701497e4f7cd1753cdc44f76da06707/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string94 = /8ac147d1db55cbfaaa3a7cd3c7ae1da147c9add049e8150dab26609a22a53a10/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string95 = /8d41849fa260b5a4a6a05db8312b60b3f6f2b5efe4f4d4fdd05c70701c7aabed/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string96 = /8f25cacb678c008ff3f205dc9d66f4411902b867df8656ea758c0c6d2141e18f/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string97 = /912bbb35787c58046da31f1608d07a68753fa4bd8782e29ef80eb51e65e887d2/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string98 = /9209af6bfe87a818df00297bed5517be70c1d931523b71e25813365699df749a/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string99 = /9434096968402430d1ace03ffbb13ba28c2e4fcb23e59ed353eac70aa02b5b25/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string100 = /969b35213fa23ff50a169e5498a97f28bc6f5820b447b78ec9dc6910dd8cc3e8/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string101 = /97e0720ed22d2d99e8148aab7ab2cb2cc3df278225669828b2d8d4d9ef856d94/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string102 = /9877129f209f0c3faf146ab725442b614c49942b7b888e3aabf5903217cb0503/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string103 = /9a4b0023e443b33d85280eedb510864c42b4146c8e6e5f742444b3eff0aae55f/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string104 = /9b9dad8b40daf87f796c91a0538198921acebd13d47515e0e27b18eaad6906f4/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string105 = /9bd3b7a206ced26ce5e03a4002bbd41e4f57b8c8c9ce4467f54221ad68e55a58/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string106 = /9c71ab720c5589739b70ecd7f5bae0bb6ab2ac043bac1a24aec50864f3037719/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string107 = /9cbedf9b92abaef3ea28de28dd523ac44079592178ef727c7003c339a5a54712/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string108 = /9ccf0c8c7eef918c9dd7b89dd94f0dfa7dc8779b1f9e862908b09b47b75f7d1f/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string109 = /9e3f1386bfb64dbaa3cbb12fd3bf51c734872c2fdf15cf1aaeca52a515767519/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string110 = /a3bc28e48c61afe31a0c986674ac145e773d616b2fafb49a090d50cc26ea4479/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string111 = /b12885f92d7691b2823d2b921b7dda440cbcc4c6aa5a3b7c3e9e6f7af4772397/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string112 = /b1b79e79880d60412e41d43b5e9ef936fdb3e66ad85e47fc0e1261ed07322d06/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string113 = /b22c6d2722fa9e917746502fd4615d28b9c889d7288fc737315150e0ae40ee6f/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string114 = /b289e30ce698eb0402babc2788ac7022b6a7db161296182e0e13fd021a3bee03/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string115 = /b419f6b7b8d24dc61e7473092a8326720ef54e1f65cc185da0c6e080c9debb94/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string116 = /b774446d2f110ce954fb0a710f4693c5562ddbd8d56fe84106f2ee80db8b50a2/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string117 = /b7dec074f463b0be08dd3a707495e45c7a629502fa6dd7ef972a74a2aff72632/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string118 = /ba8fe35020bcd560c0f100bda43c2311bfdbb97aafbe367ac5077cebca59287f/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string119 = /bbcd54496dca975abf6089526023446984238d464e2df7485230b76072ff2ea1/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string120 = /bbce2e4fa4cbb392974e7276108f1f9091f31e806a2c81964c996953e0770125/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string121 = /bd6fe82852c4fcdfab559defa33ea394b752a4e4a5ac0653ae20c4a94b0175ed/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string122 = /bd7f1ebd11ed2313bef81c4701b2444ab37d9723493bfeb9de5db2063a5213e2/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string123 = /be93e59137554e3f45e8c6fbc22f0fbe42a1dfa8e457e60894bfda1388d61a1e/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string124 = /beb7d48597345d0109ce51c7452292ba6e970eb8ed5f716ec035087aa3f045b3/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string125 = /c0ddb8ed4e267153cd7fd2fb858e0a18fd8fa88ddc3f748bcee35372f41bec46/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string126 = /c1405b280bacc7566ccd041a74461de3f8496128fd71e39368905cf8d95268f6/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string127 = /c204e44cffb51d95128971ec8b31e668e3b4f50ba3f4082c36ced76c2b30bc63/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string128 = /c4d57f02dd8276fb3df81442bda345d4c3004dfc2842b2140ac9e71b30fd743b/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string129 = /c51beca480d6e6f88174698503c0856c56488a59101d259c068dccb0902b01ec/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string130 = /c90cec4c10cde815fd286d83601b4cd3738097e8e0b2e592dc28c1325c12918d/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string131 = /ca0b7a38be2f3f63a69aca6da7b3a62a59fcefee92de00e9796f68d4a2a23158/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string132 = /cb1bf87f2976eb49c5560b16a69c742b39706c48314bcc0bdeeaf545910bd380/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string133 = /ccac7cdcbd419f3184c3886f5c36669ff9f7714b57a1249e2bb4be07b492c8ac/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string134 = /cef0c644e3203b086519fbb77ccc50589b59d5b9a44adfb72a7f2bc6924e9878/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string135 = /d090766c75d998b019d651fbb0c04112c6feb0f754628751682708e13baf2744/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string136 = /d4acf557a541579d5a8992b9514169fc05c40f26144ad8a560d8ef8d0a3cce0e/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string137 = /d7fbfd69df3840022dab1f8f2d529ce04abac8cee0234448bfd0a67feb6aea22/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string138 = /da26a5e6b6a29023ee4ab6b54fd24ab13bebed4bcaaac910379119463bba62fa/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string139 = /da50f691771c3694ae8821095113a29cf3333e728a31a56f25d08c1a43c9e173/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string140 = /dd310c7a9d558083387ae42d137624df205051094b619f59edf7899af42104c8/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string141 = /df64a3f4eb1348cba026ff85a86f39e11a979ce50a4b4af0b9cbd2acdfc90bf0/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string142 = /e0be14373098896893f34e02dfe84d3eb64e11d9d9f7f70a15101b41cf9ae5bd/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string143 = /e333ccfe9c22eab91abd3ca224c70741e8619bb00353ea3bc4ea9d9f007cdf85/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string144 = /e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string145 = /e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string146 = /e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string147 = /e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string148 = /e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string149 = /e3f9f33e0223371b74d1ce7049a52675ea7a7086f1901b753db3cd9c187246b2/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string150 = /e54acaf84b54afaa2320803e0928ce9fbc19d8be3e8df4051b88f1b19cd836a5/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string151 = /e56e67b10a67f0d5ef4128c7ab0c6cb9ba9966916720525edfa6abf3101dfe13/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string152 = /e67d285ac080ed3a22453a79f4390dfb1b5b131569aa53a2cd2502c4b5a69221/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string153 = /e6b96e43c3a1a8de682f16086ea8639cfe4649092fc2f47e26fb5baa42a70caf/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string154 = /e732850b9f1b5432e5e75ac1ff4312f65e283ee9833b45b390633ea21a99b94a/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string155 = /e7cb9e5eaca549d918f5f048f55cf67c46e745aeccebc578eb848e46c1915719/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string156 = /e99aa4997bda14b534c614c3d8cb78a72c4aca91a1212c8b03ec605d1d75e36e/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string157 = /ea23a31a0ec1fa3ae2ff1a0bad75421cbd8d74bcfbb7abd2749eb625c918b518/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string158 = /eeddce39694b2f054aa86a7c37b2b56427209f775d27438a9427410550a2740b/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string159 = /ef1b18997ea473ac8d516ef60efc64b9175418b8f078e088d783fdaef2544969/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string160 = /f0432754020470baca5728aa59790267492406f847c1210fc6f1ba1b1466047b/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string161 = /f0b8b0d1d5b85c4324c8cbb21d94dd8db69fd21bb5e37491bbd6aa2297fa0fc7/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string162 = /f243a7dcea8584d55890ae0b2e01c1137b923ae6ea9bdd8ae97c14f9da79b788/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string163 = /f3900a5064d5ec0c58e1da8f1a83b1cd84bab30ac4d79737cd74ada3803de0f8/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string164 = /f41690990d738d243f75d60ffe7a585027c0b379735b7d9d6df9cba7c7ad4c2c/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string165 = /f648515a31961e39a4395e42689b3fba1f86e0b4a724361c4ea383f50098556c/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string166 = /f66280e29c2116d4b83f2c6899d8caf432f7a4d1ccc4e4cf4e72b05d0fbd1f25/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string167 = /f81c975acd016c97776dd3a8e3218e148682b0336ff3fcd77fad6d9b86ddf107/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string168 = /f8e6a0be357726bee35c7247b57408b54bb38d94e8324a6bb84b91c462b2be30/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string169 = /fa0df73ca48d6e73c1e57b6630d09ec86f04f9a1f8cfaec88d7938b2d97403ef/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string170 = /fa20d8ff56109734866c6baed5d8be316d4d24a5dbf074e0e90d7e458978de1c/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string171 = /fb5dc2d637faab73729d65323fcc7d4b7edf43bf9f3de8d8e65ea55670229815/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string172 = /ff3f6b103b45ea48c5fa447854a35950378ce7558868d4975fd5b11202d0a991/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string173 = /hfiref0x\/UACME/ nocase ascii wide
+-        // Description: Defeating Windows User Account Control by abusing built-in Windows AutoElevate backdoor.
+-        // Reference: https://github.com/hfiref0x/UACME
+-        $string174 = /UACME\-master/ nocase ascii wide
++        $string4 = /UACME\-master/ nocase ascii wide
+ 
+     condition:
+         any of them

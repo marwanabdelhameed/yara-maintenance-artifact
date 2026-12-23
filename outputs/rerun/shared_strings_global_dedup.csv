@@ -1,0 +1,51 @@
+string_value,n_commits_propagated,mean_n_rules_per_commit,max_n_rules_per_commit
+<?php,10,6.5,11
+{ 64 65 78 0a 30 },7,3.43,6
+%>,6,9.33,12
+"=\""java.",6,17.0,17
+"=\""javax.",6,17.0,17
+<?=,5,8.2,11
+<%@,5,9.8,12
+{ 64 65 ( 78 | 79 ) 0a 30 },5,3.2,4
+"/<script language=""(vb|jscript|c#)/",4,6.0,8
+/\beval\s/,4,4.0,4
+/\beval\(/,4,4.0,4
+F935DC22-1CF0-11D0-ADB9-00C04FD58A0B,4,10.5,11
+F935DC26-1CF0-11D0-ADB9-00C04FD58A0B,4,10.5,11
+/<\?=[^?]/,4,9.0,12
+/\.write/,4,5.0,5
+/\.swrite/,4,5.0,5
+CreateObject(,4,5.25,6
+CreateObject (,4,5.0,5
+"/\bmb_ereg_replace[\t ]*\([^\)]{1,100}'e'/",4,2.0,2
+"/\bmb_eregi_replace[\t ]*\([^\)]{1,100}'e'/",4,2.0,2
+"/\bexec[\n\t ]{0,500}(\([^)]|\/\*)/",4,9.0,13
+"/\beval[\n\t ]{0,500}(\([^)]|\/\*)/",4,7.0,9
+"/\bsystem[\n\t ]{0,500}(\([^)]|\/\*)/",4,4.0,5
+"/\bpopen[\n\t ]{0,500}(\([^)]|\/\*)/",4,5.0,5
+"/\bmb_ereg_replace[\t ]{0,500}\([^\)]{1,100}'e'/",4,5.0,5
+"/\bmb_eregi_replace[\t ]{0,500}\([^\)]{1,100}'e'/",4,5.0,5
+"/\bcreate_function[\n\t ]{0,500}(\([^)]|\/\*)/",4,4.0,5
+"/\bpreg_filter[\n\t ]{0,500}(\([^\)]|\/\*)/",4,4.0,5
+"/\barray_diff_uassoc[\n\t ]{0,500}(\([^)]|\/\*)/",4,3.5,5
+"/\barray_intersect_uassoc[\n\t ]{0,500}(\([^)]|\/\*)/",4,3.5,5
+"/\barray_diff_ukey[\n\t ]{0,500}(\([^)]|\/\*)/",4,2.0,2
+"/\barray_intersect_ukey[\n\t ]{0,500}(\([^)]|\/\*)/",4,2.0,2
+"/\barray_map[\n\t ]{0,500}(\([^)]|\/\*)/",4,2.0,2
+"/\barray_udiff[\n\t ]{0,500}(\([^)]|\/\*)/",4,2.0,2
+"/\buasort[\n\t ]{0,500}(\([^)]|\/\*)/",4,2.0,2
+"/\buksort[\n\t ]{0,500}(\([^)]|\/\*)/",4,2.0,2
+"/\bpreg_replace_callback[\n\t ]{0,500}(\([^)]|\/\*)/",4,2.0,2
+"/\bcall_user_func[\n\t ]{0,500}(\([^)]|\/\*)/",4,2.0,2
+"/\bcall_user_func_array[\n\t ]{0,500}(\([^)]|\/\*)/",4,2.0,2
+"/\bregister_shutdown_function[\n\t ]{0,500}(\([^)]|\/\*)/",4,2.0,2
+"/\bregister_tick_function[\n\t ]{0,500}(\([^)]|\/\*)/",4,2.0,2
+"/\bset_error_handler[\n\t ]{0,500}(\([^)]|\/\*)/",4,2.0,2
+"/\bset_exception_handler[\n\t ]{0,500}(\([^)]|\/\*)/",4,2.0,2
+"/\bmb_ereg_replace_callback[\n\t ]{0,500}(\([^)]|\/\*)/",4,2.0,2
+/find\s\.\s\-type\sf\s\-name\s\.bash_history/,4,2.0,2
+/find\s\.\s\-type\sf\s\-name\s\.fetchmailrc/,4,2.0,2
+/find\s\.\s\-type\sf\s\-name\s\.htpasswd/,4,2.0,2
+/find\s\.\s\-type\sf\s\-name\sservice\.pwd/,4,2.0,2
+/find\s\.\s\-type\sf\s\-perm\s\-02000\s\-ls/,4,2.5,4
+/find\s\.\s\-type\sf\s\-perm\s\-04000\s\-ls/,4,2.0,2

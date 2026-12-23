@@ -1,0 +1,41 @@
+{
+ "frame_repos": 15,
+ "frame_commits": 1442,
+ "cap": 10,
+ "seed": 0,
+ "n": 100,
+ "per_repo": {
+  "JusticeRage/Manalyze": 8,
+  "Neo23x0/signature-base": 7,
+  "ProIntegritate/Yara-rules": 8,
+  "advanced-threat-research/Yara-Rules": 7,
+  "bartblaze/Yara-rules": 5,
+  "ditekshen/detection": 5,
+  "elastic/protections-artifacts": 6,
+  "evild3ad/yara": 4,
+  "mthcht/ThreatHunting-Keywords-yara-rules": 8,
+  "rakovskij-stanislav/pyc_rules": 7,
+  "reversinglabs/reversinglabs-yara-rules": 5,
+  "ruppde/yara_rules": 7,
+  "tylabs/quicksand": 8,
+  "x64dbg/yarasigs": 9,
+  "zourick/yrepo": 6
+ },
+ "frame_per_repo": {
+  "JusticeRage/Manalyze": 35,
+  "Neo23x0/signature-base": 708,
+  "ProIntegritate/Yara-rules": 54,
+  "advanced-threat-research/Yara-Rules": 77,
+  "bartblaze/Yara-rules": 71,
+  "ditekshen/detection": 115,
+  "elastic/protections-artifacts": 9,
+  "evild3ad/yara": 5,
+  "mthcht/ThreatHunting-Keywords-yara-rules": 59,
+  "rakovskij-stanislav/pyc_rules": 126,
+  "reversinglabs/reversinglabs-yara-rules": 8,
+  "ruppde/yara_rules": 45,
+  "tylabs/quicksand": 10,
+  "x64dbg/yarasigs": 23,
+  "zourick/yrepo": 97
+ }
+}

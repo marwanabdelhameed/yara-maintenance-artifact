@@ -1,0 +1,28 @@
+{
+  "input": "data/processed/rules_dataset_evolution.jsonl",
+  "records_kept": 804476,
+  "expected_dedup_count": 804476,
+  "count_matches_expected": true,
+  "n_commits_2_100_with_string_adds": 395,
+  "n_commits_shared": 145,
+  "pct_commits_shared": 36.7,
+  "n_commits_mass_propagation": 72,
+  "pct_commits_mass_propagation": 18.2,
+  "mean_affected_rules_per_mass_event": 5.4,
+  "exact_matches": 106,
+  "pct_exact": 73.1,
+  "quasi_matches": 39,
+  "pct_quasi": 26.9,
+  "top_string_type_counts": {
+    "text": 75,
+    "regex": 57,
+    "byte": 13
+  },
+  "top_propagated_string": {
+    "string_value": "<?php",
+    "n_commits_propagated": 10,
+    "max_n_rules_per_commit": 11
+  },
+  "max_rules_single_string_single_commit": 19,
+  "wall_time_seconds": 164.23154997825623
+}

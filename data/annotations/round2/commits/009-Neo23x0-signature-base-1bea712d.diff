@@ -1,0 +1,43 @@
+# 009  Neo23x0/signature-base  commit 1bea712d70c9948a4fd6ac6512473b8a734a0009
+# URL: https://github.com/Neo23x0/signature-base/commit/1bea712d70c9948a4fd6ac6512473b8a734a0009
+# Date: 2018-07-16T17:44:41Z
+# Message:
+#   False Positive Reduction
+# Files touched: 2
+#   modified: vendor/yara/airbnb_binaryalert.yar (+4 -1)
+#   modified: yara/gen_rats_malwareconfig.yar (+2 -0)
+
+--- a/vendor/yara/airbnb_binaryalert.yar
++++ b/vendor/yara/airbnb_binaryalert.yar
+@@ -593,9 +593,12 @@ rule hacktool_windows_mimikatz_modules
+         $s1 = "mimilib" fullword ascii wide
+         $s2 = "mimidrv" fullword ascii wide
+         $s3 = "mimilove" fullword ascii wide
++
++        $fp1 = "SgrmEnclave" wide
+     condition:
+         uint16(0) == 0x5a4d and filesize < 800KB and /* Added by Florian Roth to avoid false positives */
+-        any of them
++        1 of ($s*) and 
++        not 1 of ($fp*)
+ }
+ 
+ rule hacktool_windows_mimikatz_sekurlsa
+--- a/yara/gen_rats_malwareconfig.yar
++++ b/yara/gen_rats_malwareconfig.yar
+@@ -494,6 +494,7 @@ rule RAT_LuxNet
+ 		all of them
+ }
+ 
++/* prone to FPs: https://github.com/Neo23x0/signature-base/issues/40
+ rule RAT_NanoCore
+ {
+ 	meta:
+@@ -520,6 +521,7 @@ rule RAT_NanoCore
+ 	condition:
+ 		6 of them
+ }
++*/
+ 
+ rule RAT_NetWire
+ {

@@ -1,0 +1,1571 @@
+# 042  elastic/protections-artifacts  commit 41c06bd871883cc5f889a3c4f649ca3fe9438d3a
+# URL: https://github.com/elastic/protections-artifacts/commit/41c06bd871883cc5f889a3c4f649ca3fe9438d3a
+# Date: 2024-06-12T12:33:39Z
+# Message:
+#   Updating artifacts
+# Files touched: 16
+#   modified: yara/rules/Linux_Cryptominer_Generic.yar (+40 -0)
+#   added: yara/rules/Linux_Exploit_IOUring.yar (+22 -0)
+#   modified: yara/rules/Linux_Generic_Threat.yar (+600 -0)
+#   added: yara/rules/Linux_Ransomware_Babuk.yar (+21 -0)
+#   added: yara/rules/Linux_Trojan_DinodasRAT.yar (+25 -0)
+#   modified: yara/rules/Linux_Trojan_Gafgyt.yar (+8 -8)
+#   added: yara/rules/Linux_Trojan_Metasploit.yar (+444 -0)
+#   added: yara/rules/Linux_Trojan_Mettle.yar (+82 -0)
+#   modified: yara/rules/Linux_Trojan_Mirai.yar (+3 -3)
+#   added: yara/rules/Linux_Trojan_Snowlight.yar (+21 -0)
+#   added: yara/rules/Linux_Trojan_Springtail.yar (+25 -0)
+#   modified: yara/rules/Linux_Trojan_Tsunami.yar (+0 -20)
+#   modified: yara/rules/Linux_Trojan_XZBackdoor.yar (+3 -3)
+#   added: yara/rules/Multi_Generic_Threat.yar (+20 -0)
+#   added: yara/rules/Multi_Trojan_Merlin.yar (+29 -0)
+#   added: yara/rules/Multi_Trojan_SparkRat.yar (+22 -0)
+
+--- a/yara/rules/Linux_Cryptominer_Generic.yar
++++ b/yara/rules/Linux_Cryptominer_Generic.yar
+@@ -878,3 +878,43 @@ rule Linux_Cryptominer_Generic_36e404e2 {
+         all of them
+ }
+ 
++rule Linux_Cryptominer_Generic_947dcc5e {
++    meta:
++        author = "Elastic Security"
++        id = "947dcc5e-be4c-4d31-936f-63d466db2934"
++        fingerprint = "f6087a90a9064b505b60a1c53af008b025064f4a823501cae5f00bbe5157d67b"
++        creation_date = "2024-04-19"
++        last_modified = "2024-06-12"
++        threat_name = "Linux.Cryptominer.Generic"
++        reference_sample = "7c5a6ac425abe60e8ea5df5dfa8211a7c34a307048b4e677336b735237dcd8fd"
++        severity = 100
++        arch_context = "x86, arm64"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $a = { 28 00 00 0A 30 51 9F E5 04 20 94 E5 04 30 A0 E1 38 00 44 E2 00 40 94 E5 00 40 82 E5 04 20 93 E5 04 20 84 E5 0C 20 13 E5 00 30 83 E5 04 00 12 E3 04 30 83 E5 06 00 00 0A 04 10 C2 E3 08 00 12 E3 }
++    condition:
++        all of them
++}
++
++rule Linux_Cryptominer_Generic_b4c2d007 {
++    meta:
++        author = "Elastic Security"
++        id = "b4c2d007-9464-4b72-ae2d-b0f1aeaa6fca"
++        fingerprint = "364fa077b99cd32d790399fd9f06f99ffef19c37487ef8a4fd81bf36988ecaa6"
++        creation_date = "2024-04-19"
++        last_modified = "2024-06-12"
++        threat_name = "Linux.Cryptominer.Generic"
++        reference_sample = "e1e518ba226d30869e404b92bfa810bae27c8b1476766934961e80c44e39c738"
++        severity = 100
++        arch_context = "x86, arm64"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $a = { FD 03 00 91 F3 53 01 A9 F4 03 00 AA 20 74 40 F9 60 17 00 B4 20 10 42 79 F3 03 01 AA F9 6B 04 A9 40 17 00 34 62 62 40 39 F5 5B 02 A9 26 10 40 39 F7 63 03 A9 63 12 40 B9 FB 73 05 A9 3B A0 03 91 }
++    condition:
++        all of them
++}
++
+--- a/yara/rules/Linux_Exploit_IOUring.yar
++++ b/yara/rules/Linux_Exploit_IOUring.yar
+@@ -0,0 +1,22 @@
++rule Linux_Exploit_IOUring_d04c1c19 {
++    meta:
++        author = "Elastic Security"
++        id = "d04c1c19-9303-41cd-ae9c-149bb137e6cc"
++        fingerprint = "0e50d858b8e5428a964dc70b0132659defd61e8965331fa327b1f454bf922162"
++        creation_date = "2024-04-07"
++        last_modified = "2024-06-12"
++        threat_name = "Linux.Exploit.IOUring"
++        reference_sample = "29e6a5f7b36e271219601528f3fd70831aacb8b9f05722779faa40afc97b3b60"
++        severity = 100
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $s1 = "io_uring_"
++        $s2 = "kaslr_leak: 0x%llx"
++        $s3 = "kaslr_base: 0x%llx"
++    condition:
++        all of them
++}
++
+--- a/yara/rules/Linux_Generic_Threat.yar
++++ b/yara/rules/Linux_Generic_Threat.yar
+@@ -632,3 +632,603 @@ rule Linux_Generic_Threat_0a02156c {
+         all of them
+ }
+ 
++rule Linux_Generic_Threat_6d7ec30a {
++    meta:
++        author = "Elastic Security"
++        id = "6d7ec30a-5c9f-4d82-8191-b26eb2f40799"
++        fingerprint = "7d547a73a44eab080dde9cd3ff87d75cf39d2ae71d84a3daaa6e6828e057f134"
++        creation_date = "2024-02-21"
++        last_modified = "2024-06-12"
++        threat_name = "Linux.Generic.Threat"
++        reference_sample = "1cad1ddad84cdd8788478c529ed4a5f25911fb98d0a6241dcf5f32b0cdfc3eb0"
++        severity = 50
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $a1 = { 2F 74 6D 70 2F 73 6F 63 6B 73 35 2E 73 68 }
++        $a2 = { 63 61 74 20 3C 28 65 63 68 6F 20 27 40 72 65 62 6F 6F 74 20 65 63 68 6F 20 73 6F 63 6B 73 35 5F 62 61 63 6B 63 6F 6E 6E 65 63 74 36 36 36 20 3E 20 2F 64 65 76 2F 6E 75 6C 6C 20 7C 20 28 63 64 20 20 26 26 20 29 27 29 20 3C 28 73 65 64 20 27 2F 73 6F 63 6B 73 35 5F 62 61 63 6B 63 6F 6E 6E 65 63 74 36 36 36 2F 64 27 20 3C 28 63 72 6F 6E 74 61 62 20 2D 6C 20 32 3E 2F 64 65 76 2F 6E 75 6C 6C 29 29 20 7C 20 63 72 6F 6E 74 61 62 20 2D }
++    condition:
++        all of them
++}
++
++rule Linux_Generic_Threat_900ffdd4 {
++    meta:
++        author = "Elastic Security"
++        id = "900ffdd4-085e-4d6b-af7b-2972157dcefd"
++        fingerprint = "f03d39e53b06dd896bfaff7c94beaa113df1831dc397ef0ea8bea63156316a1b"
++        creation_date = "2024-02-21"
++        last_modified = "2024-06-12"
++        threat_name = "Linux.Generic.Threat"
++        reference_sample = "a3e1a1f22f6d32931d3f72c35a5ee50092b5492b3874e9e6309d015d82bddc5d"
++        severity = 50
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $a1 = { 20 48 89 7D E8 89 75 E4 48 83 7D E8 00 74 5C C7 45 FC 00 00 00 00 EB 3D 8B 45 FC 48 98 48 C1 E0 04 48 89 C2 48 8B 45 E8 48 01 D0 48 8B 00 48 85 C0 74 1E 8B 45 FC 48 98 48 C1 E0 04 48 }
++    condition:
++        all of them
++}
++
++rule Linux_Generic_Threat_cb825102 {
++    meta:
++        author = "Elastic Security"
++        id = "cb825102-0b03-4885-9f73-44dd0cf2d45c"
++        fingerprint = "e23ac81c245de350514c54f91e8171c8c4274d76c1679500d6d2b105f473bdfc"
++        creation_date = "2024-02-21"
++        last_modified = "2024-06-12"
++        threat_name = "Linux.Generic.Threat"
++        reference_sample = "4e24b72b24026e3dfbd65ddab9194bd03d09446f9ff0b3bcec76efbb5c096584"
++        severity = 50
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $a1 = { 5B 2B 5D 20 72 65 73 6F 6C 76 69 6E 67 20 72 65 71 75 69 72 65 64 20 73 79 6D 62 6F 6C 73 2E 2E 2E }
++    condition:
++        all of them
++}
++
++rule Linux_Generic_Threat_3bcc1630 {
++    meta:
++        author = "Elastic Security"
++        id = "3bcc1630-cfa4-4f2e-b129-f0150595dbc3"
++        fingerprint = "0e4fe564c5c3c04e4b40af2bebb091589fb52292bd16a78b733c67968fa166e7"
++        creation_date = "2024-02-21"
++        last_modified = "2024-06-12"
++        threat_name = "Linux.Generic.Threat"
++        reference_sample = "62a6866e924af2e2f5c8c1f5009ce64000acf700bb5351a47c7cfce6a4b2ffeb"
++        severity = 50
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $a1 = { 2F 72 6F 6F 74 2F 64 76 72 5F 67 75 69 2F }
++        $a2 = { 2F 72 6F 6F 74 2F 64 76 72 5F 61 70 70 2F }
++        $a3 = { 73 74 6D 5F 68 69 33 35 31 31 5F 64 76 72 }
++    condition:
++        all of them
++}
++
++rule Linux_Generic_Threat_5d5fd28e {
++    meta:
++        author = "Elastic Security"
++        id = "5d5fd28e-ae8f-4b6f-ad95-57725550fcef"
++        fingerprint = "3a24edfbafc0abee418998d3a6355f4aa2659d68e27db502149a34266076ed15"
++        creation_date = "2024-02-21"
++        last_modified = "2024-06-12"
++        threat_name = "Linux.Generic.Threat"
++        reference_sample = "5b179a117e946ce639e99ff42ab70616ed9f3953ff90b131b4b3063f970fa955"
++        severity = 50
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $a1 = { 2F 75 73 72 2F 62 69 6E 2F 77 64 31 }
++        $a2 = { 2F 75 73 72 2F 62 69 6E 2F 63 64 31 }
++        $a3 = { 2F 75 73 72 2F 62 69 6E 2F 63 64 74 }
++    condition:
++        all of them
++}
++
++rule Linux_Generic_Threat_b0b891fb {
++    meta:
++        author = "Elastic Security"
++        id = "b0b891fb-f262-4a06-aa3c-be0baeb53172"
++        fingerprint = "c6e4f7bcc94b584f8537724d3ecd9f83e6c3981cdc35d5cdc691730ed0e435ef"
++        creation_date = "2024-02-21"
++        last_modified = "2024-06-12"
++        threat_name = "Linux.Generic.Threat"
++        reference_sample = "d666bc0600075f01d8139f8b09c5f4e4da17fa06a86ebb3fa0dc478562e541ae"
++        severity = 50
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $a1 = { 6D 61 69 6E 2E 65 6E 63 72 79 70 74 5F 66 69 6C 65 }
++        $a2 = { 2F 64 65 76 2F 75 72 61 6E 64 6F 6D 2F 6D 6E 74 2F 65 78 74 2F 6F 70 74 31 35 32 35 38 37 38 39 30 36 32 35 37 36 32 39 33 39 34 35 33 31 32 35 42 69 64 69 5F 43 6F 6E 74 72 6F 6C 4A 6F 69 6E 5F 43 6F 6E 74 72 6F 6C 4D 65 65 74 65 69 5F 4D 61 79 65 6B 50 61 68 61 77 68 5F 48 6D 6F 6E 67 53 6F 72 61 5F 53 6F 6D 70 65 6E 67 53 79 6C 6F 74 69 5F 4E 61 67 72 69 61 62 69 20 6D 69 73 6D 61 74 63 68 62 61 64 20 66 6C 75 73 68 47 65 6E 62 61 64 20 67 20 73 74 61 74 75 73 62 61 64 20 72 65 63 6F 76 65 72 79 63 61 6E 27 74 20 68 61 70 70 65 6E 63 61 73 36 34 20 66 61 69 6C 65 64 63 68 61 6E 20 72 65 63 65 69 76 65 64 75 6D 70 69 6E 67 20 68 65 61 70 65 6E 64 20 74 72 61 63 65 67 63 }
++    condition:
++        all of them
++}
++
++rule Linux_Generic_Threat_cd9ce063 {
++    meta:
++        author = "Elastic Security"
++        id = "cd9ce063-a33b-4771-b7c0-7342d486e15a"
++        fingerprint = "e090bd44440e912d04de390c240ca18265bcf49e34f6689b3162e74d2fd31ba4"
++        creation_date = "2024-02-21"
++        last_modified = "2024-06-12"
++        threat_name = "Linux.Generic.Threat"
++        reference_sample = "485581520dd73429b662b73083d504aa8118e01c5d37c1c08b21a5db0341a19d"
++        severity = 50
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $a1 = { 2C 2A 73 74 72 75 63 74 20 7B 20 46 20 75 69 6E 74 70 74 72 3B 20 2E 61 75 74 6F 74 6D 70 5F 32 36 20 2A 74 6C 73 2E 43 6F 6E 6E 20 7D }
++    condition:
++        all of them
++}
++
++rule Linux_Generic_Threat_b8b076f4 {
++    meta:
++        author = "Elastic Security"
++        id = "b8b076f4-c64a-400b-80cb-5793c97ad033"
++        fingerprint = "f9c6c055e098164d0add87029d03aec049c4bed2c4643f9b4e32dd82f596455c"
++        creation_date = "2024-02-21"
++        last_modified = "2024-06-12"
++        threat_name = "Linux.Generic.Threat"
++        reference_sample = "4496e77ff00ad49a32e090750cb10c55e773752f4a50be05e3c7faacc97d2677"
++        severity = 50
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $a1 = { 48 81 EC C0 00 00 00 48 89 AC 24 B8 00 00 00 48 8D AC 24 B8 00 00 00 44 0F 11 7C 24 2E 44 0F 11 7C 24 2F 44 0F 11 7C 24 3F 44 0F 11 7C 24 4F 44 0F 11 7C 24 5F 48 8B 94 24 C8 00 00 00 48 89 54 }
++    condition:
++        all of them
++}
++
++rule Linux_Generic_Threat_1ac392ca {
++    meta:
++        author = "Elastic Security"
++        id = "1ac392ca-d428-47ef-98af-d02d8305ae67"
++        fingerprint = "e21805cc2d548c940b0cefa8ee99bd55c5599840e32b8341a4ef5dfb0bc679ff"
++        creation_date = "2024-02-21"
++        last_modified = "2024-06-12"
++        threat_name = "Linux.Generic.Threat"
++        reference_sample = "dca2d035b1f7191f7876eb727b13c308f63fe8f899cab643526f9492ec0fa16f"
++        severity = 50
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $a1 = { 53 4F 41 50 41 63 74 69 6F 6E 3A 20 75 72 6E 3A 73 63 68 65 6D 61 73 2D 75 70 6E 70 2D 6F 72 67 3A 73 65 72 76 69 63 65 3A 57 41 4E 49 50 43 6F 6E 6E 65 63 74 69 6F 6E 3A 31 23 41 64 64 50 6F 72 74 4D 61 70 70 69 6E 67 }
++    condition:
++        all of them
++}
++
++rule Linux_Generic_Threat_949bf68c {
++    meta:
++        author = "Elastic Security"
++        id = "949bf68c-e6a0-451d-9e49-4515954aabc8"
++        fingerprint = "e478c8befed6da3cdd9985515e4650a8b7dad1ea28292c2cf91069856155facd"
++        creation_date = "2024-02-21"
++        last_modified = "2024-06-12"
++        threat_name = "Linux.Generic.Threat"
++        reference_sample = "cc1b339ff6b33912a8713c192e8743d1207917825b62b6f585ab7c8d6ab4c044"
++        severity = 50
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $a1 = { 55 89 E5 57 56 53 81 EC 58 01 00 00 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 89 85 B4 FE FF FF 89 95 AC FE FF FF 8D B5 C4 FE FF FF 56 ?? ?? ?? ?? ?? 58 5A 6A 01 56 }
++    condition:
++        all of them
++}
++
++rule Linux_Generic_Threat_bd35454b {
++    meta:
++        author = "Elastic Security"
++        id = "bd35454b-a0dd-4925-afae-6416f3695826"
++        fingerprint = "721aa441a2567eab29c9bc76f12d0fdde8b8a124ca5a3693fbf9821f5b347825"
++        creation_date = "2024-02-21"
++        last_modified = "2024-06-12"
++        threat_name = "Linux.Generic.Threat"
++        reference_sample = "cd729507d2e17aea23a56a56e0c593214dbda4197e8a353abe4ed0c5fbc4799c"
++        severity = 50
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $a1 = { 6D 61 69 6E 2E 65 6E 63 72 79 70 74 5F 66 69 6C 65 }
++        $a2 = { 57 68 61 74 20 67 75 61 72 61 6E 74 65 65 73 3F }
++    condition:
++        all of them
++}
++
++rule Linux_Generic_Threat_1e047045 {
++    meta:
++        author = "Elastic Security"
++        id = "1e047045-e08b-4ecb-8892-90a1ab94f8b1"
++        fingerprint = "aa99b16f175649c251cb299537baf8bded37d85af8b2539b4aba4ffd634b3f66"
++        creation_date = "2024-02-21"
++        last_modified = "2024-06-12"
++        threat_name = "Linux.Generic.Threat"
++        reference_sample = "2c49772d89bcc4ad4ed0cc130f91ed0ce1e625262762a4e9279058f36f4f5841"
++        severity = 50
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $a1 = { 18 48 89 FB 48 89 F5 64 48 8B 04 25 28 00 00 00 48 89 44 24 08 31 C0 48 8B 47 08 48 89 C2 48 C1 EA 18 88 14 24 48 89 C2 48 C1 EA 10 88 54 24 01 48 89 C2 48 C1 EA 08 88 54 24 02 88 44 }
++    condition:
++        all of them
++}
++
++rule Linux_Generic_Threat_1973391f {
++    meta:
++        author = "Elastic Security"
++        id = "1973391f-b9a2-465d-8990-51c6e9fab84b"
++        fingerprint = "90a261afd81993057b084c607e27843ff69649b3d90f4d0b52464e87fdf2654d"
++        creation_date = "2024-02-21"
++        last_modified = "2024-06-12"
++        threat_name = "Linux.Generic.Threat"
++        reference_sample = "7bd76010f18061aeaf612ad96d7c03341519d85f6a1683fc4b2c74ea0508fe1f"
++        severity = 50
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $a1 = { 70 69 63 6B 75 70 20 2D 6C 20 2D 74 20 66 69 66 6F 20 2D 75 }
++        $a2 = { 5B 2D 5D 20 43 6F 6E 6E 65 63 74 20 66 61 69 6C 65 64 2E }
++    condition:
++        all of them
++}
++
++rule Linux_Generic_Threat_66d00a84 {
++    meta:
++        author = "Elastic Security"
++        id = "66d00a84-c148-4a82-8da5-955787c103a4"
++        fingerprint = "1b6c635dc149780691f292014f3dbc20755d26935b7ae0b3d8f250c10668e28a"
++        creation_date = "2024-02-21"
++        last_modified = "2024-06-12"
++        threat_name = "Linux.Generic.Threat"
++        reference_sample = "464e144bcbb54fc34262b4d81143f4e69e350fb526c803ebea1fdcfc8e57bf33"
++        severity = 50
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $a1 = { 48 81 EC 10 04 00 00 4C 89 E7 49 8D 8C 24 FF 03 00 00 49 89 E0 48 89 E0 8A 17 84 D2 74 14 80 7F 01 00 88 10 74 05 48 FF C0 EB 07 88 58 01 48 83 C0 02 48 FF C7 48 39 F9 75 DE 4C 39 C0 74 06 C6 }
++    condition:
++        all of them
++}
++
++rule Linux_Generic_Threat_d2dca9e7 {
++    meta:
++        author = "Elastic Security"
++        id = "d2dca9e7-6ce6-49b9-92a8-f0149f2deb42"
++        fingerprint = "2a1182f380b07d7ad1f46514200e33ea364711073023ad05f4d82b210e43cfed"
++        creation_date = "2024-05-20"
++        last_modified = "2024-06-12"
++        threat_name = "Linux.Generic.Threat"
++        reference_sample = "9b10bb3773011c4da44bf3a0f05b83079e4ad30f0b1eb2636a6025b927e03c7f"
++        severity = 50
++        arch_context = "x86, arm64"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $a1 = { D0 4D E2 00 50 A0 E1 06 60 8F E0 08 00 00 0A 10 20 90 E5 18 30 90 E5 03 00 52 E1 01 40 D2 34 10 20 80 35 1F 00 00 3A 3B 01 00 EB 00 40 A0 E1 1C 00 00 EA 80 30 9F E5 38 40 80 E2 04 20 A0 E1 03 }
++    condition:
++        all of them
++}
++
++rule Linux_Generic_Threat_1f5d056b {
++    meta:
++        author = "Elastic Security"
++        id = "1f5d056b-1e9c-47f6-a63c-752f4cf130a1"
++        fingerprint = "b44a383deaa361db02b342ea52b4f3db9a604bf8b66203fefa5c5d68c361a1d0"
++        creation_date = "2024-05-20"
++        last_modified = "2024-06-12"
++        threat_name = "Linux.Generic.Threat"
++        reference_sample = "99d982701b156fe3523b359498c2d03899ea9805d6349416c9702b1067293471"
++        severity = 50
++        arch_context = "x86, arm64"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $a1 = { 61 62 63 64 65 66 67 68 69 6A 6B 6C 6D 6E 6F 70 71 72 73 74 75 76 77 30 31 32 33 34 35 36 37 38 }
++        $a2 = { 47 45 54 20 2F 63 6F 6E 66 69 67 20 48 54 54 50 2F 31 2E 30 }
++    condition:
++        all of them
++}
++
++rule Linux_Generic_Threat_d94e1020 {
++    meta:
++        author = "Elastic Security"
++        id = "d94e1020-ff66-4501-95e1-45ab552b1c18"
++        fingerprint = "c291c07b6225c8ce94f38ad7cb8bb908039abfc43333c6524df776b28c79452a"
++        creation_date = "2024-05-20"
++        last_modified = "2024-06-12"
++        threat_name = "Linux.Generic.Threat"
++        reference_sample = "96a2bfbb55250b784e94b1006391cc51e4adecbdde1fe450eab53353186f6ff0"
++        severity = 50
++        arch_context = "x86, arm64"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $a1 = { D0 4D E2 0C C0 9D E5 0C 30 4C E2 02 00 53 E3 14 30 8D E2 00 30 8D E5 10 30 9D E5 0C 10 A0 E1 03 20 A0 E1 01 00 00 8A 0F 00 00 EB 0A 00 00 EA 03 20 A0 E1 0C 10 A0 E1 37 00 90 EF 01 0A 70 E3 00 }
++    condition:
++        all of them
++}
++
++rule Linux_Generic_Threat_aa0c23d5 {
++    meta:
++        author = "Elastic Security"
++        id = "aa0c23d5-e633-4898-91f8-3cf84c9dd6af"
++        fingerprint = "acd33e82bcefde691df1cf2739518018f05e0f03ef2da692f3ccca810c2ef361"
++        creation_date = "2024-05-21"
++        last_modified = "2024-06-12"
++        threat_name = "Linux.Generic.Threat"
++        reference_sample = "8314290b81b827e1a1d157c41916a41a1c033e4f74876acc6806ed79ebbcc13d"
++        severity = 50
++        arch_context = "x86, arm64"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $a1 = { 50 4F 53 54 20 2F 63 64 6E 2D 63 67 69 2F }
++        $a2 = { 77 66 6F 66 60 6C 6E 62 67 6E 6A 6D }
++        $a3 = { 62 67 6E 6A 6D 77 66 6F 66 60 6C 6E }
++    condition:
++        all of them
++}
++
++rule Linux_Generic_Threat_8299c877 {
++    meta:
++        author = "Elastic Security"
++        id = "8299c877-a0c3-4673-96c7-58c80062e316"
++        fingerprint = "bae38e2a147dc82ffd66e89214d12c639c690f3d2e701335969f090a21bf0ba7"
++        creation_date = "2024-05-21"
++        last_modified = "2024-06-12"
++        threat_name = "Linux.Generic.Threat"
++        reference_sample = "60c486049ec82b4fa2e0a53293ae6476216b76e2c23238ef1c723ac0a2ae070c"
++        severity = 50
++        arch_context = "x86, arm64"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $a1 = { D0 4D E2 0D 10 A0 E1 07 00 A0 E3 1E 00 00 EB 00 00 50 E3 00 00 9D A5 01 0C A0 B3 0C D0 8D E2 04 E0 9D E4 1E FF 2F E1 04 70 2D E5 CA 70 A0 E3 00 00 00 EF 80 00 BD E8 1E FF 2F E1 04 70 2D E5 C9 }
++    condition:
++        all of them
++}
++
++rule Linux_Generic_Threat_81aa5579 {
++    meta:
++        author = "Elastic Security"
++        id = "81aa5579-6d94-42a7-9103-de3972dfe141"
++        fingerprint = "60492dca0e33e2700c25502292e6ec54609b83c7616a96ae4731f4a1cd9e2f41"
++        creation_date = "2024-05-21"
++        last_modified = "2024-06-12"
++        threat_name = "Linux.Generic.Threat"
++        reference_sample = "6be0e2c98ba5255b76c31f689432a9de83a0d76a898c28dbed0ba11354fec6c2"
++        severity = 50
++        arch_context = "x86, arm64"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $a1 = { D0 4D E2 07 00 8D E8 03 10 A0 E3 0D 20 A0 E1 08 00 9F E5 84 00 00 EB 0C D0 8D E2 00 80 BD E8 66 00 90 00 01 C0 A0 E1 00 10 A0 E1 08 00 9F E5 02 30 A0 E1 0C 20 A0 E1 7B 00 00 EA 04 00 90 00 01 }
++    condition:
++        all of them
++}
++
++rule Linux_Generic_Threat_f2452362 {
++    meta:
++        author = "Elastic Security"
++        id = "f2452362-dc55-452f-9e93-e6a6b74d8ebd"
++        fingerprint = "cc293c87513ca1332e5ec13c9ce47efbe5e9c48c0cece435ac3c8bdbc822ea82"
++        creation_date = "2024-05-21"
++        last_modified = "2024-06-12"
++        threat_name = "Linux.Generic.Threat"
++        reference_sample = "5ff46c27b5823e55f25c9567d687529a24a0d52dea5bc2423b36345782e6b8f6"
++        severity = 50
++        arch_context = "x86, arm64"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $a1 = { 6F 72 69 67 69 6E 61 6C 5F 72 65 61 64 64 69 72 }
++        $a2 = { 45 72 72 6F 72 20 69 6E 20 64 6C 73 79 6D 3A 20 25 73 }
++    condition:
++        all of them
++}
++
++rule Linux_Generic_Threat_da28eb8b {
++    meta:
++        author = "Elastic Security"
++        id = "da28eb8b-7176-4415-9c58-5f74da70f53d"
++        fingerprint = "490b6a89ea704a25d0e21dfb9833d56bc26f93c788efb7fcbfe38544696d0dfd"
++        creation_date = "2024-05-21"
++        last_modified = "2024-06-12"
++        threat_name = "Linux.Generic.Threat"
++        reference_sample = "b3b4fcd19d71814d3b4899528ee9c3c2188e4a7a4d8ddb88859b1a6868e8433f"
++        severity = 50
++        arch_context = "x86, arm64"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $a1 = { 4A 66 67 67 6C 6A 7D 60 66 67 33 29 62 6C 6C 79 24 68 65 60 }
++        $a2 = { 48 6A 6A 6C 79 7D 33 29 7D 6C 71 7D 26 61 7D 64 65 25 68 79 79 65 60 6A 68 7D 60 66 67 26 71 61 7D 64 65 22 71 64 65 25 68 79 79 65 60 6A 68 7D 60 66 67 26 71 64 65 32 78 34 39 27 30 25 60 64 68 6E 6C 26 7E 6C 6B 79 25 23 26 23 32 78 34 39 27 31 }
++    condition:
++        all of them
++}
++
++rule Linux_Generic_Threat_a40aaa96 {
++    meta:
++        author = "Elastic Security"
++        id = "a40aaa96-4dcf-45b8-a95e-7ed7f27a31b6"
++        fingerprint = "ce2da00db88bba513f910bdb00e1c935d1d972fe20558e2ec8e3c57cdbd5b7be"
++        creation_date = "2024-05-21"
++        last_modified = "2024-06-12"
++        threat_name = "Linux.Generic.Threat"
++        reference_sample = "6f965252141084524f85d94169b13938721bce24cc986bf870473566b7cfd81b"
++        severity = 50
++        arch_context = "x86, arm64"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $a1 = { 6D 61 69 6E 2E 55 69 6E 74 33 32 6E }
++        $a2 = { 6D 61 69 6E 2E 47 65 74 72 61 6E 64 }
++        $a3 = { 6D 61 69 6E 2E 28 2A 52 4E 47 29 2E 55 69 6E 74 33 32 }
++    condition:
++        all of them
++}
++
++rule Linux_Generic_Threat_e24558e1 {
++    meta:
++        author = "Elastic Security"
++        id = "e24558e1-1337-4566-8816-9b83cbaccbf6"
++        fingerprint = "04ca7e3775e3830a3388a4ad83a5e0256992c9f7beb4b59defcfb684d8471122"
++        creation_date = "2024-05-21"
++        last_modified = "2024-06-12"
++        threat_name = "Linux.Generic.Threat"
++        reference_sample = "9f483ddd8971cad4b25bb36a5a0cfb95c35a12c7d5cb9124ef0cfd020da63e99"
++        severity = 50
++        arch_context = "x86, arm64"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $a1 = { 77 66 6F 66 60 6C 6E 62 67 6E 6A 6D }
++        $a2 = { 62 67 6E 6A 6D 77 66 6F 66 60 6C 6E }
++        $a3 = { 77 62 59 79 43 31 30 37 3A 36 3B 36 3A }
++    condition:
++        all of them
++}
++
++rule Linux_Generic_Threat_ace836f1 {
++    meta:
++        author = "Elastic Security"
++        id = "ace836f1-74f0-4031-903b-ec5b95a40d46"
++        fingerprint = "907b40e66d5da2faf142917304406d0a8abc7356d73b2a6a6789be22b4daf4ab"
++        creation_date = "2024-05-21"
++        last_modified = "2024-06-12"
++        threat_name = "Linux.Generic.Threat"
++        reference_sample = "116aaba80e2f303206d0ba84c8c58a4e3e34b70a8ca2717fa9cf1aa414d5ffcc"
++        severity = 50
++        arch_context = "x86, arm64"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $a1 = { 4E 54 4C 4D 53 53 50 25 63 25 63 25 63 25 63 25 63 25 63 25 63 25 63 25 63 25 63 25 63 25 63 25 63 25 63 25 63 25 63 25 63 25 63 25 63 25 63 25 63 25 63 25 63 25 63 25 63 25 73 25 73 }
++    condition:
++        all of them
++}
++
++rule Linux_Generic_Threat_e9aef030 {
++    meta:
++        author = "Elastic Security"
++        id = "e9aef030-7d8c-4e9d-a364-178c717516f0"
++        fingerprint = "50ae1497132a9f1afc6af5bf96a0a49ca00023d5f0837cb8d67b4fd8b0864cc7"
++        creation_date = "2024-05-21"
++        last_modified = "2024-06-12"
++        threat_name = "Linux.Generic.Threat"
++        reference_sample = "5ab72be12cca8275d95a90188a1584d67f95d43a7903987e734002983b5a3925"
++        severity = 50
++        arch_context = "x86, arm64"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $a1 = { D0 4D E2 00 50 A0 E1 0A 00 00 0A 38 40 80 E2 28 31 9F E5 10 00 8D E2 24 11 9F E5 04 20 A0 E1 0F E0 A0 E1 03 F0 A0 E1 04 00 A0 E1 14 31 9F E5 0F E0 A0 E1 03 F0 A0 E1 00 30 D5 E5 40 00 13 E2 05 }
++    condition:
++        all of them
++}
++
++rule Linux_Generic_Threat_a3c5f3bd {
++    meta:
++        author = "Elastic Security"
++        id = "a3c5f3bd-9afe-44f4-98da-6ad704d0dee1"
++        fingerprint = "f86d540c4e884a9c893471cf08db86c9bf34162fe9970411f8e56917fd9d3d8f"
++        creation_date = "2024-05-21"
++        last_modified = "2024-06-12"
++        threat_name = "Linux.Generic.Threat"
++        reference_sample = "8c093bcf3d83545ec442519637c956d2af62193ea6fd2769925cacda54e672b6"
++        severity = 50
++        arch_context = "x86, arm64"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $a1 = { 66 68 5F 72 65 6D 6F 76 65 5F 68 6F 6F 6B }
++        $a2 = { 66 68 5F 66 74 72 61 63 65 5F 74 68 75 6E 6B }
++        $a3 = { 66 68 5F 69 6E 73 74 61 6C 6C 5F 68 6F 6F 6B }
++    condition:
++        all of them
++}
++
++rule Linux_Generic_Threat_3fa2df51 {
++    meta:
++        author = "Elastic Security"
++        id = "3fa2df51-fa0e-4149-8631-fa4bfb2fe66e"
++        fingerprint = "3aa2bbc4e177574fa2ae737e6f27b92caa9a83e6e9a1704599be67e2c3482f6a"
++        creation_date = "2024-05-21"
++        last_modified = "2024-06-12"
++        threat_name = "Linux.Generic.Threat"
++        reference_sample = "89ec224db6b63936e8bc772415d785ef063bfd9343319892e832034696ff6f15"
++        severity = 50
++        arch_context = "x86, arm64"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $a1 = { 5B 6B 77 6F 72 6B 65 72 2F 30 3A 32 5D }
++        $a2 = { 2F 74 6D 70 2F 6C 6F 67 5F 64 65 2E 6C 6F 67 }
++    condition:
++        all of them
++}
++
++rule Linux_Generic_Threat_be02b1c9 {
++    meta:
++        author = "Elastic Security"
++        id = "be02b1c9-fb48-434c-a0ee-a1a87938992c"
++        fingerprint = "c803bfffa481ad01bbfe490f9732748f8988669eab6bdf9f1e0e55f5ba8917a3"
++        creation_date = "2024-05-21"
++        last_modified = "2024-06-12"
++        threat_name = "Linux.Generic.Threat"
++        reference_sample = "ef6d47ed26f9ac96836f112f1085656cf73fc445c8bacdb737b8be34d8e3bcd2"
++        severity = 50
++        arch_context = "x86, arm64"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $a1 = { 18 48 89 FB 48 89 F5 48 8B 47 08 48 89 C2 48 C1 EA 18 88 14 24 48 89 C2 48 C1 EA 10 88 54 24 01 48 89 C2 48 C1 EA 08 88 54 24 02 88 44 24 03 48 8B 07 48 89 C2 48 C1 EA 18 88 54 24 04 }
++    condition:
++        all of them
++}
++
+--- a/yara/rules/Linux_Ransomware_Babuk.yar
++++ b/yara/rules/Linux_Ransomware_Babuk.yar
+@@ -0,0 +1,21 @@
++rule Linux_Ransomware_Babuk_bd216cab {
++    meta:
++        author = "Elastic Security"
++        id = "bd216cab-6532-4a71-9353-8ad692550b97"
++        fingerprint = "c7517a40759de20edf7851d164c0e4ba71de049f8ea964f15ab5db12c35352ad"
++        creation_date = "2024-05-09"
++        last_modified = "2024-06-12"
++        threat_name = "Linux.Ransomware.Babuk"
++        reference_sample = "d305a30017baef4f08cee38a851b57869676e45c66e64bb7cc58d40bf0142fe0"
++        severity = 100
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $a1 = "Whole files count: %d"
++        $a2 = "Doesn't encrypted files: %d"
++    condition:
++        all of them
++}
++
+--- a/yara/rules/Linux_Trojan_DinodasRAT.yar
++++ b/yara/rules/Linux_Trojan_DinodasRAT.yar
+@@ -0,0 +1,25 @@
++rule Linux_Trojan_DinodasRAT_1d371d10 {
++    meta:
++        author = "Elastic Security"
++        id = "1d371d10-b2ae-4ea0-ad37-f5a5a571a6fc"
++        fingerprint = "a53bf582ad95320dd6f432cb7290ce604aa558e4ecf6ae4e11d7985183969db1"
++        creation_date = "2024-04-02"
++        last_modified = "2024-06-12"
++        threat_name = "Linux.Trojan.DinodasRAT"
++        reference_sample = "bf830191215e0c8db207ea320d8e795990cf6b3e6698932e6e0c9c0588fc9eff"
++        severity = 100
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $s1 = "int MyShell::createsh()"
++        $s2 = "/src/myshell.cpp"
++        $s3 = "/src/inifile.cpp"
++        $s4 = "Linux_%s_%s_%u_V"
++        $s5 = "/home/soft/mm/rootkit/"
++        $s6 = "IniFile::load_ini_file"
++    condition:
++        4 of them
++}
++
+--- a/yara/rules/Linux_Trojan_Gafgyt.yar
++++ b/yara/rules/Linux_Trojan_Gafgyt.yar
+@@ -1213,7 +1213,7 @@ rule Linux_Trojan_Gafgyt_6a510422 {
+         last_modified = "2021-09-16"
+         threat_name = "Linux.Trojan.Gafgyt"
+         reference = "14cc92b99daa0c91aa09d9a7996ee5549a5cacd7be733960b2cf3681a7c2b628"
+-        severity = "100"
++        severity = 100
+         arch_context = "x86"
+         scan_context = "file, memory"
+         license = "Elastic License v2"
+@@ -1233,7 +1233,7 @@ rule Linux_Trojan_Gafgyt_d2953f92 {
+         last_modified = "2021-09-16"
+         threat_name = "Linux.Trojan.Gafgyt"
+         reference = "14cc92b99daa0c91aa09d9a7996ee5549a5cacd7be733960b2cf3681a7c2b628"
+-        severity = "100"
++        severity = 100
+         arch_context = "x86"
+         scan_context = "file, memory"
+         license = "Elastic License v2"
+@@ -1253,7 +1253,7 @@ rule Linux_Trojan_Gafgyt_6ae4b580 {
+         last_modified = "2021-09-16"
+         threat_name = "Linux.Trojan.Gafgyt"
+         reference = "14cc92b99daa0c91aa09d9a7996ee5549a5cacd7be733960b2cf3681a7c2b628"
+-        severity = "100"
++        severity = 100
+         arch_context = "x86"
+         scan_context = "file, memory"
+         license = "Elastic License v2"
+@@ -1273,7 +1273,7 @@ rule Linux_Trojan_Gafgyt_d608cf3b {
+         last_modified = "2021-09-16"
+         threat_name = "Linux.Trojan.Gafgyt"
+         reference = "14cc92b99daa0c91aa09d9a7996ee5549a5cacd7be733960b2cf3681a7c2b628"
+-        severity = "100"
++        severity = 100
+         arch_context = "x86"
+         scan_context = "file, memory"
+         license = "Elastic License v2"
+@@ -1293,7 +1293,7 @@ rule Linux_Trojan_Gafgyt_3f8cf56e {
+         last_modified = "2021-09-16"
+         threat_name = "Linux.Trojan.Gafgyt"
+         reference = "1878f0783085cc6beb2b81cfda304ec983374264ce54b6b98a51c09aea9f750d"
+-        severity = "100"
++        severity = 100
+         arch_context = "x86"
+         scan_context = "file, memory"
+         license = "Elastic License v2"
+@@ -1313,7 +1313,7 @@ rule Linux_Trojan_Gafgyt_fb14e81f {
+         last_modified = "2022-01-26"
+         threat_name = "Linux.Trojan.Gafgyt"
+         reference = "0fd07e6068a721774716eb4940e2c19faef02d5bdacf3b018bf5995fa98a3a27"
+-        severity = "100"
++        severity = 100
+         arch_context = "x86"
+         scan_context = "file, memory"
+         license = "Elastic License v2"
+@@ -1333,7 +1333,7 @@ rule Linux_Trojan_Gafgyt_e09726dc {
+         last_modified = "2022-01-26"
+         threat_name = "Linux.Trojan.Gafgyt"
+         reference = "1e64187b5e3b5fe71d34ea555ff31961404adad83f8e0bd1ce0aad056a878d73"
+-        severity = "100"
++        severity = 100
+         arch_context = "x86"
+         scan_context = "file, memory"
+         license = "Elastic License v2"
+@@ -1353,7 +1353,7 @@ rule Linux_Trojan_Gafgyt_ad12b9b6 {
+         last_modified = "2022-01-26"
+         threat_name = "Linux.Trojan.Gafgyt"
+         reference = "f0411131acfddb40ac8069164ce2808e9c8928709898d3fb5dc88036003fe9c8"
+-        severity = "100"
++        severity = 100
+         arch_context = "x86"
+         scan_context = "file, memory"
+         license = "Elastic License v2"
+--- a/yara/rules/Linux_Trojan_Metasploit.yar
++++ b/yara/rules/Linux_Trojan_Metasploit.yar
+@@ -0,0 +1,444 @@
++rule Linux_Trojan_Metasploit_69e20012 {
++    meta:
++        author = "Elastic Security"
++        id = "69e20012-4f5d-42ce-9913-8bf793d2a695"
++        fingerprint = "263efec478e54c025ed35bba18a0678ceba36c90f42ccca825f2ba1202e58248"
++        creation_date = "2024-05-03"
++        last_modified = "2024-05-21"
++        threat_name = "Linux.Trojan.Metasploit"
++        reference_sample = "debb5d12c1b876f47a0057aad19b897c21f17de7b02c0e42f4cce478970f0120"
++        severity = 100
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $mmap = { 31 FF 6A 09 58 99 B6 10 48 89 D6 4D 31 C9 6A 22 41 5A 6A 07 5A 0F 05 48 85 C0 78 }
++        $socket = { 41 59 50 6A 29 58 99 6A 02 5F 6A 01 5E [0-6] 0F 05 48 85 C0 78 }
++        $connect = { 51 48 89 E6 6A 10 5A 6A 2A 58 0F 05 59 48 85 C0 79 }
++        $failure_handler = { 57 6A 23 58 6A 00 6A 05 48 89 E7 48 31 F6 0F 05 59 59 5F 48 85 C0 79 }
++        $exit = { 6A 3C 58 6A 01 5F 0F 05 }
++        $receive = { 5A 0F 05 48 85 C0 78 }
++    condition:
++        all of them
++}
++
++rule Linux_Trojan_Metasploit_0c629849 {
++    meta:
++        author = "Elastic Security"
++        id = "0c629849-8127-4fec-a225-da29bf41435e"
++        fingerprint = "3e98ffa46e438421056bf4424382baa6fbe30e5fc16dbd227bceb834873dbe41"
++        creation_date = "2024-05-03"
++        last_modified = "2024-05-21"
++        threat_name = "Linux.Trojan.Metasploit"
++        reference_sample = "ad070542729f3c80d6a981b351095ab8ac836b89a5c788dff367760a2d8b1dbb"
++        severity = 100
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $socket_call = { 6A 29 58 6A 0A 5F 6A 01 5E 31 D2 0F 05 50 5F }
++        $populate_sockaddr_in6 = { 99 52 52 52 66 68 }
++        $calls = { 6A 31 58 6A 1C 5A 0F 05 6A 32 58 6A 01 5E 0F 05 6A 2B 58 99 52 52 54 5E 6A 1C 48 8D 14 24 0F 05 }
++        $dup2 = { 48 97 6A 03 5E 6A 21 58 FF CE 0F 05 E0 F7 }
++        $exec_call = { 6A 3B 58 99 48 BB 2F 62 69 6E 2F 73 68 00 53 54 5F 0F 05 }
++    condition:
++        all of them
++}
++
++rule Linux_Trojan_Metasploit_849cc5d5 {
++    meta:
++        author = "Elastic Security"
++        id = "849cc5d5-737a-4ea4-9bb6-cec26b132ff2"
++        fingerprint = "859638998983b9dc0cffc204985b2c4db8a4fb2a97ff4e791fd6762ff6b1f5da"
++        creation_date = "2024-05-03"
++        last_modified = "2024-05-21"
++        threat_name = "Linux.Trojan.Metasploit"
++        reference_sample = "42d734dbd33295bd68e5a545a29303a2104a5a92e5fee31d645e2a6410cc03e9"
++        severity = 100
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $init1 = { 6A 29 58 99 6A 02 5F 6A 01 5E 0F 05 48 97 }
++        $init2 = { 6A 10 5A 6A ?? 58 0F }
++        $shell1 = { 6A 03 5E 48 FF CE 6A 21 58 0F 05 75 F6 6A 3B 58 99 48 BB 2F 62 69 6E 2F 73 68 00 53 48 89 E7 52 57 48 89 E6 0F 05 }
++        $shell2 = { 48 96 6A 2B 58 0F 05 50 56 5F 6A 09 58 99 B6 10 48 89 D6 4D 31 C9 6A 22 41 5A B2 07 0F 05 48 96 48 97 5F 0F 05 FF E6 }
++    condition:
++        all of ($init*) and 1 of ($shell*)
++}
++
++rule Linux_Trojan_Metasploit_da378432 {
++    meta:
++        author = "Elastic Security"
++        id = "da378432-d549-4ba8-9e33-a0d0656fc032"
++        fingerprint = "db6e226c18211d845c3495bb39472646e64842d4e4dd02d9aad29178fd22ea95"
++        creation_date = "2024-05-03"
++        last_modified = "2024-05-21"
++        threat_name = "Linux.Trojan.Metasploit"
++        reference_sample = "277499da700e0dbe27269c7cfb1fc385313c4483912a9a3f0c15adba33ecd0bf"
++        severity = 100
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $str1 = { 6A 29 58 99 6A 02 5F 6A 01 5E 0F 05 48 97 }
++        $str2 = { 6A 10 5A 6A ?? 58 0F }
++        $str3 = { 6A 03 5E 48 FF CE 6A 21 58 0F 05 75 F6 6A 3B 58 99 48 BB 2F 62 69 6E 2F 73 68 00 53 48 89 E7 52 57 48 89 E6 0F 05 }
++    condition:
++        all of them
++}
++
++rule Linux_Trojan_Metasploit_b957e45d {
++    meta:
++        author = "Elastic Security"
++        id = "b957e45d-0eb6-4580-af84-98608bbc34ef"
++        fingerprint = "ac71352e2b4c8ee8917b1469cd33e6b54eb4cdcd96f02414465127c5cad6b710"
++        creation_date = "2024-05-07"
++        last_modified = "2024-05-21"
++        description = "Detects x86 msfvenom nonx TCP reverse shells"
++        threat_name = "Linux.Trojan.Metasploit"
++        reference_sample = "78af84bad4934283024f4bf72dfbf9cc081d2b92a9de32cc36e1289131c783ab"
++        severity = 100
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $str1 = { 31 DB 53 43 53 6A 02 6A 66 58 89 E1 CD 80 97 5B }
++        $str2 = { 66 53 89 E1 6A 66 58 50 51 57 89 E1 43 CD 80 5B 99 B6 0C B0 03 CD 80 }
++    condition:
++        all of them
++}
++
++rule Linux_Trojan_Metasploit_1a98f2e2 {
++    meta:
++        author = "Elastic Security"
++        id = "1a98f2e2-9354-4d04-b1c0-d3998e54e2c4"
++        fingerprint = "b9865aad13b4d837e7541fe6a501405aa7d694c8fefd96633c0239031ebec17a"
++        creation_date = "2024-05-07"
++        last_modified = "2024-05-21"
++        description = "Detects x86 msfvenom nonx TCP bind shells"
++        threat_name = "Linux.Trojan.Metasploit"
++        reference_sample = "89be4507c9c24c4ec9a7282f197a9a6819e696d2832df81f7e544095d048fc22"
++        severity = 100
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $str1 = { 31 DB 53 43 53 6A 02 6A 66 58 99 89 E1 CD 80 96 43 52 }
++        $str2 = { 66 53 89 E1 6A 66 58 50 51 56 89 E1 CD 80 B0 66 D1 E3 CD 80 52 52 56 43 89 E1 B0 66 CD 80 93 B6 0C B0 03 CD 80 89 DF }
++    condition:
++        all of them
++}
++
++rule Linux_Trojan_Metasploit_d74153f6 {
++    meta:
++        author = "Elastic Security"
++        id = "d74153f6-0047-4576-8c3e-db0525bb3a92"
++        fingerprint = "824baa1ee7fda8074d76e167d3c5cc1911c7224bb72b1add5e360f26689b48c2"
++        creation_date = "2024-05-07"
++        last_modified = "2024-05-21"
++        description = "Detects x86 msfvenom IPv6 TCP reverse shells"
++        threat_name = "Linux.Trojan.Metasploit"
++        reference_sample = "2823d27492e2e7a95b67a08cb269eb6f4175451d58b098ae429330913397d40a"
++        severity = 100
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $str1 = { 31 DB 53 43 53 6A 0A 89 E1 6A 66 58 CD 80 96 99 }
++        $str2 = { 89 E1 6A 1C 51 56 89 E1 43 43 6A 66 58 CD 80 89 F3 B6 0C B0 03 CD 80 89 DF }
++    condition:
++        all of them
++}
++
++rule Linux_Trojan_Metasploit_f7a31e87 {
++    meta:
++        author = "Elastic Security"
++        id = "f7a31e87-c3d7-4a26-9879-68893780283e"
++        fingerprint = "7171cb9989405be295479275d8824ced7e3616097db88e3b0f8f1ef6798607e2"
++        creation_date = "2024-05-07"
++        last_modified = "2024-05-21"
++        description = "Detects x86 msfvenom shell find tag payloads"
++        threat_name = "Linux.Trojan.Metasploit"
++        reference_sample = "82b55d8c0f0175d02399aaf88ad9e92e2e37ef27d52c7f71271f3516ba884847"
++        severity = 100
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $setup = { 31 DB 53 89 E6 6A 40 B7 0A 53 56 53 89 E1 86 FB 66 FF 01 6A 66 58 CD 80 81 3E }
++        $payload1 = { 5F FC AD FF }
++        $payload2 = { 5F 89 FB 6A 02 59 6A 3F 58 CD 80 49 79 ?? 6A 0B 58 99 52 68 2F 2F 73 68 68 2F 62 69 6E 89 E3 52 53 89 E1 CD 80 }
++    condition:
++        $setup and 1 of ($payload*)
++}
++
++rule Linux_Trojan_Metasploit_b0d2d4a4 {
++    meta:
++        author = "Elastic Security"
++        id = "b0d2d4a4-4fd6-4fc0-959b-89d6969215ed"
++        fingerprint = "f6d2e001d8cfb6f086327ddb457a964932a8200ff60ea973b26ac9fb909b4a9c"
++        creation_date = "2024-05-07"
++        last_modified = "2024-05-21"
++        description = "Detects x86 msfvenom shell find port payloads"
++        threat_name = "Linux.Trojan.Metasploit"
++        reference_sample = "a37c888875e84069763303476f0df6769df6015b33aded59fc1e23eb604f2163"
++        severity = 100
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $str1 = { 31 DB 53 89 E7 6A 10 54 57 53 89 E1 B3 07 FF 01 6A 66 58 CD 80 }
++        $str2 = { 5B 6A 02 59 B0 3F CD 80 49 }
++        $str3 = { 50 68 2F 2F 73 68 68 2F 62 69 6E 89 E3 50 53 89 E1 99 B0 0B CD 80 }
++    condition:
++        all of them
++}
++
++rule Linux_Trojan_Metasploit_5d26689f {
++    meta:
++        author = "Elastic Security"
++        id = "5d26689f-3d3a-41f1-ac32-161b3b312b74"
++        fingerprint = "b78fda9794dc24507405fc04bdc0a3e8abfcdc5c757787b7d9822f4ea2190120"
++        creation_date = "2024-05-07"
++        last_modified = "2024-05-21"
++        description = "Detects x86 msfvenom bind TCP random port payloads"
++        threat_name = "Linux.Trojan.Metasploit"
++        reference_sample = "dafefb4d79d848384442a697b1316d93fef2741fca854be744896ce1d7f82073"
++        severity = 100
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $tiny_bind = { 31 D2 52 68 2F 2F 73 68 68 2F 62 69 6E 68 2D 6C 65 2F 89 E7 52 68 2F 2F 6E 63 68 2F 62 69 6E 89 E3 52 57 53 89 E1 31 C0 B0 0B CD 80 }
++        $reg_bind_setup = { 31 DB F7 E3 B0 66 43 52 53 6A 02 89 E1 CD 80 52 50 89 E1 B0 66 B3 04 CD 80 B0 66 43 CD 80 59 93 }
++        $reg_bind_dup_loop = { 6A 3F 58 CD 80 49 79 }
++        $reg_bind_execve = { B0 0B 68 2F 2F 73 68 68 2F 62 69 6E 89 E3 41 CD 80 }
++    condition:
++        ($tiny_bind) or (all of ($reg_bind*))
++}
++
++rule Linux_Trojan_Metasploit_1c8c98ae {
++    meta:
++        author = "Elastic Security"
++        id = "1c8c98ae-46c8-45fe-ab42-7b053f0357ed"
++        fingerprint = "a3b592cc6d9b00f76a1084c7c124cc199149ada5b8dc206cff3133718f045c9d"
++        creation_date = "2024-05-07"
++        last_modified = "2024-05-21"
++        description = "Detects x86 msfvenom add user payloads"
++        threat_name = "Linux.Trojan.Metasploit"
++        reference_sample = "1a2c40531584ed485f3ff532f4269241a76ff171956d03e4f0d3f9c950f186d4"
++        severity = 100
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $str1 = { 31 C9 89 CB 6A 46 58 CD 80 6A 05 58 31 C9 51 68 73 73 77 64 68 2F 2F 70 61 68 2F 65 74 63 89 E3 41 B5 04 CD 80 93 }
++        $str2 = { 59 8B 51 FC 6A 04 58 CD 80 6A 01 58 CD 80 }
++    condition:
++        all of them
++}
++
++rule Linux_Trojan_Metasploit_47f4b334 {
++    meta:
++        author = "Elastic Security"
++        id = "47f4b334-619b-4b9c-841d-b00c09dd98e5"
++        fingerprint = "955d65f1097ec9183db8bd3da43090f579a27461ba345bb74f62426734731184"
++        creation_date = "2024-05-07"
++        last_modified = "2024-05-21"
++        description = "Detects x86 msfvenom exec payloads"
++        threat_name = "Linux.Trojan.Metasploit"
++        reference_sample = "c3821f63a7ec8861a6168b4bb494bf8cbac436b3abf5eaffbc6907fd68ebedb8"
++        severity = 100
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $payload1 = { 31 C9 F7 E1 B0 0B [0-1] 68 2F ?? ?? ?? 68 2F 62 69 6E 89 E3 CD 80 }
++        $payload2a = { 31 DB F7 E3 B0 0B 52 }
++        $payload2b = { 88 14 1E 52 68 2F 2F 73 68 68 2F 62 69 6E 89 E3 52 56 57 53 89 E1 CD 80 }
++        $payload3a = { 6A 0B 58 99 52 }
++        $payload3b = { 89 E7 68 2F 73 68 00 68 2F 62 69 6E 89 E3 52 E8 }
++        $payload3c = { 57 53 89 E1 CD 80 }
++    condition:
++        $payload1 or (all of ($payload2*)) or (all of ($payload3*))
++}
++
++rule Linux_Trojan_Metasploit_0b014e0e {
++    meta:
++        author = "Elastic Security"
++        id = "0b014e0e-3f5a-4dcc-8860-eb101281b8a5"
++        fingerprint = "7a61a0e169bf6aa8760b42c5b260dee453ea6a85fe9e5da46fb7598994904747"
++        creation_date = "2024-05-07"
++        last_modified = "2024-05-21"
++        description = "Detects x64 msfvenom exec payloads"
++        threat_name = "Linux.Trojan.Metasploit"
++        reference_sample = "a24443331508cc72b3391353f91cd009cafcc223ac5939eab12faf57447e3162"
++        severity = 100
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $payload1 = { 48 B8 2F [0-1] 62 69 6E 2F 73 68 ?? ?? 50 54 5F 52 5E 6A 3B 58 0F 05 }
++        $payload2a = { 48 B8 2F 2F 62 69 6E 2F 73 68 99 EB ?? 5D 52 5B }
++        $payload2b = { 54 5E 52 50 54 5F 52 55 56 57 54 5E 6A 3B 58 0F 05 }
++        $payload3a = { 48 B8 2F 62 69 6E 2F 73 68 00 99 50 54 5F 52 }
++        $payload3b = { 54 5E 52 E8 }
++        $payload3c = { 56 57 54 5E 6A 3B 58 0F 05 }
++    condition:
++        $payload1 or (all of ($payload2*)) or (all of ($payload3*))
++}
++
++rule Linux_Trojan_Metasploit_ccc99be1 {
++    meta:
++        author = "Elastic Security"
++        id = "ccc99be1-6ea9-4090-acba-3bbe82b127c1"
++        fingerprint = "88e30402974b853e5f83a3033129d99e7dd1f6b31b5855b1602ef2659a0f7f56"
++        creation_date = "2024-05-07"
++        last_modified = "2024-05-21"
++        description = "Detects x64 msfvenom pingback bind shell payloads"
++        threat_name = "Linux.Trojan.Metasploit"
++        reference_sample = "0e9f52d7aa6bff33bfbdba6513d402db3913d4036a5e1c1c83f4ccd5cc8107c8"
++        severity = 100
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $str1 = { 56 50 6A 29 58 99 6A 02 5F 6A 01 5E 0F 05 48 85 C0 }
++        $str2 = { 51 48 89 E6 54 5E 6A 31 58 6A 10 5A 0F 05 6A 32 58 6A 01 5E 0F 05 }
++        $str3 = { 6A 2B 58 99 52 52 54 5E 6A 1C 48 8D 14 24 0F 05 48 97 }
++        $str4 = { 5E 48 31 C0 48 FF C0 0F 05 6A 3C 58 6A 01 5F 0F 05 }
++    condition:
++        all of them
++}
++
++rule Linux_Trojan_Metasploit_ed4b2c85 {
++    meta:
++        author = "Elastic Security"
++        id = "ed4b2c85-730f-4a77-97ed-5439a0493a4a"
++        fingerprint = "c38513fa6b1ed23ec91ae316af9793c5c01ac94b43ba5502f9c32a0854aec96f"
++        creation_date = "2024-05-07"
++        last_modified = "2024-05-21"
++        description = "Detects x64 msfvenom bind TCP random port payloads"
++        threat_name = "Linux.Trojan.Metasploit"
++        reference_sample = "0709a60149ca110f6e016a257f9ac35c6f64f50cfbd71075c4ca8bfe843c3211"
++        severity = 100
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $str = { 6A 29 58 99 6A 01 5E 6A 02 5F 0F 05 97 B0 32 0F 05 96 B0 2B 0F 05 97 96 FF CE 6A 21 58 0F 05 75 ?? 52 48 BF 2F 2F 62 69 6E 2F 73 68 57 54 5F B0 3B 0F 05 }
++    condition:
++        all of them
++}
++
++rule Linux_Trojan_Metasploit_2b0ad6f0 {
++    meta:
++        author = "Elastic Security"
++        id = "2b0ad6f0-44d2-4e7e-8cca-2b0ae1b88d48"
++        fingerprint = "b15da42f957107d54bfad78eff3a703cc2a54afcef8207d42292f2520690d585"
++        creation_date = "2024-05-07"
++        last_modified = "2024-05-21"
++        description = "Detects x64 msfvenom find TCP port payloads"
++        threat_name = "Linux.Trojan.Metasploit"
++        reference_sample = "aa2bce61511c72ac03562b5178aad57bce8b46916160689ed07693790cbfbeec"
++        severity = 100
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $str1 = { 48 31 FF 48 31 DB B3 18 48 29 DC 48 8D 14 24 48 C7 02 10 00 00 00 48 8D 74 24 08 6A 34 58 0F 05 48 FF C7 }
++        $str2 = { 48 FF CF 6A 02 5E 6A 21 58 0F 05 48 FF CE 79 }
++        $str3 = { 48 89 F3 BB 41 2F 73 68 B8 2F 62 69 6E 48 C1 EB 08 48 C1 E3 20 48 09 D8 50 48 89 E7 48 31 F6 48 89 F2 6A 3B 58 0F 05 }
++    condition:
++        all of them
++}
++
++rule Linux_Trojan_Metasploit_bf205d5a {
++    meta:
++        author = "Elastic Security"
++        id = "bf205d5a-2bba-497a-8d40-58422e91fe45"
++        fingerprint = "91ac22c6302de26717f0666c59fa3765144df2d22d0c3a311a106bc1d9d2ae70"
++        creation_date = "2024-05-07"
++        last_modified = "2024-05-21"
++        description = "Detects x86 msfvenom bind IPv6 TCP shell payloads "
++        threat_name = "Linux.Trojan.Metasploit"
++        reference_sample = "2162a89f70edd7a7f93f8972c6a13782fb466cdada41f255f0511730ec20d037"
++        severity = 100
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $str1 = { 6A 7D 58 99 B2 07 B9 00 10 00 00 89 E3 66 81 E3 00 F0 CD 80 31 DB F7 E3 53 43 53 6A ?? 89 E1 B0 66 CD 80 }
++        $str2 = { 51 6A 04 54 6A 02 6A 01 50 }
++        $str3 = { 6A 0E 5B 6A 66 58 CD 80 89 F8 83 C4 14 59 5B 5E }
++        $str4 = { CD 80 93 B6 0C B0 03 CD 80 87 DF 5B B0 06 CD 80 }
++        $ipv6 = { 6A 02 5B 52 52 52 52 52 52 ?? ?? ?? ?? ?? 89 E1 6A 1C }
++        $socket = { 51 50 89 E1 6A 66 58 CD 80 D1 E3 B0 66 CD 80 57 43 B0 66 89 51 04 CD 80 }
++    condition:
++        3 of ($str*) and $ipv6 and $socket
++}
++
++rule Linux_Trojan_Metasploit_e5b61173 {
++    meta:
++        author = "Elastic Security"
++        id = "e5b61173-cf1c-4176-bc43-550c0213ce98"
++        fingerprint = "7052cce595dbbf36aed5e1edab12a75f06059e6267c859516011d8feb9e328e6"
++        creation_date = "2024-05-07"
++        last_modified = "2024-05-21"
++        description = "Detects x86 msfvenom stageless TCP reverse shell payload"
++        threat_name = "Linux.Trojan.Metasploit"
++        reference_sample = "8032a7a320102c8e038db16d51b8615ee49f04dab1444326463f75ce0c5947a5"
++        severity = 100
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $str1 = { 31 DB F7 E3 53 43 53 6A 02 89 E1 B0 66 CD 80 93 59 B0 3F CD 80 49 79 }
++        $str2 = { 89 E1 B0 66 50 51 53 B3 03 89 E1 CD 80 52 }
++        $str3 = { 89 E3 52 53 89 E1 B0 0B CD 80 }
++    condition:
++        all of them
++}
++
++rule Linux_Trojan_Metasploit_dd5fd075 {
++    meta:
++        author = "Elastic Security"
++        id = "dd5fd075-bd52-47a9-b737-e55ab10a071d"
++        fingerprint = "df2a4f90ec3227555671136c18931118fc9df32340d87aeb3f3fa7fdf2ba6179"
++        creation_date = "2024-05-07"
++        last_modified = "2024-05-21"
++        description = "Detects x86 msfvenom TCP bind shell payloads"
++        threat_name = "Linux.Trojan.Metasploit"
++        reference_sample = "b47132a92b66c32c88f39fe36d0287c6b864043273939116225235d4c5b4043a"
++        severity = 100
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $str1 = { 31 DB F7 E3 53 43 53 6A 02 89 E1 B0 66 CD 80 5B 5E 52 }
++        $str2 = { 6A 10 51 50 89 E1 6A 66 58 CD 80 89 41 04 B3 04 B0 66 CD 80 43 B0 66 CD 80 93 59 }
++        $str3 = { 6A 3F 58 CD 80 49 79 F8 68 2F 2F 73 68 68 2F 62 69 6E 89 E3 50 53 89 E1 B0 0B CD 80 }
++    condition:
++        all of them
++}
++
+--- a/yara/rules/Linux_Trojan_Mettle.yar
++++ b/yara/rules/Linux_Trojan_Mettle.yar
+@@ -0,0 +1,82 @@
++rule Linux_Trojan_Mettle_e8fdbcbd {
++    meta:
++        author = "Elastic Security"
++        id = "e8fdbcbd-84d3-4c42-986b-c8d5d940a96a"
++        fingerprint = "2038686308a77286ed5d13b408962075933da7ca5772d46b65e5f247193036b5"
++        creation_date = "2024-05-06"
++        last_modified = "2024-05-21"
++        threat_name = "Linux.Trojan.Mettle"
++        reference_sample = "864eae4f27648b8a9d9b0eb1894169aa739311cdd02b1435a34881acf7059d58"
++        severity = 100
++        arch_context = "x86, arm64"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $mettle1 = "mettlesploit!"
++        $mettle2 = "/mettle/mettle/src/"
++        $mettle3 = "mettle_get_c2"
++        $mettle4 = "mettle_console_start_interactive"
++        $mettle5 = "mettle_get_machine_id"
++    condition:
++        2 of ($mettle*)
++}
++
++rule Linux_Trojan_Mettle_813b9b6c {
++    meta:
++        author = "Elastic Security"
++        id = "813b9b6c-946d-46f0-a255-d06ab78347d4"
++        fingerprint = "6b350abfda820ee4c6e7aa84f732ab4527c454b93ae13363747f024bb8c5e3b4"
++        creation_date = "2024-05-06"
++        last_modified = "2024-05-21"
++        threat_name = "Linux.Trojan.Mettle"
++        reference_sample = "bb651d974ca3f349858db7b5a86f03a8d47d668294f27e709a823fa11e6963d7"
++        severity = 100
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $process_set_nonblocking_stdio = { 55 89 E5 53 83 EC 08 E8 ?? ?? ?? ?? 81 C3 3D 32 0D 00 6A 00 6A 03 6A 00 E8 ?? ?? ?? ?? 83 C4 0C 80 CC 08 50 6A 04 6A 00 E8 ?? ?? ?? ?? 83 C4 0C 6A 00 6A 03 6A 01 E8 ?? ?? ?? ?? 83 C4 0C 80 CC 08 50 6A 04 6A 01 E8 }
++        $process_create = { 55 89 E5 57 56 53 81 EC 98 00 00 00 E8 ?? ?? ?? ?? 81 C3 A6 3B 0D 00 89 45 84 89 95 78 FF FF FF 89 4D 80 8B 7D 0C 8D 45 ?? 50 E8 ?? ?? ?? ?? 83 C4 10 40 0F ?? ?? ?? ?? ?? 50 50 68 B4 00 00 00 6A 01 E8 ?? ?? ?? ?? 89 C6 83 C4 10 85 C0 0F ?? ?? ?? ?? ?? F6 47 14 80 74 ?? 6A 00 6A 00 6A 00 8D 45 ?? 50 E8 ?? ?? ?? ?? 89 85 7C FF FF FF }
++        $process_read = { 55 89 E5 57 56 53 83 EC 1C E8 ?? ?? ?? ?? 81 C3 90 30 0D 00 8B 4D 08 8B 7D 0C 8B 75 10 83 C8 FF 85 C9 74 ?? 52 56 57 FF 71 24 89 4D E4 E8 ?? ?? ?? ?? 89 C2 83 C4 10 39 C6 8B 4D E4 76 ?? 50 29 D6 56 01 D7 89 55 E4 57 FF 71 48 E8 ?? ?? ?? ?? 8B 55 E4 01 C2 83 C4 10 89 D0 8D 65 ?? 5B 5E 5F 5D C3 }
++        $file_new = { 83 C4 10 52 52 50 FF 76 0C E8 ?? ?? ?? ?? 89 34 24 E8 ?? ?? ?? ?? 83 C4 10 8D 65 ?? 5B 5E 5F 5D C3 }
++        $file_read = { 55 89 E5 53 83 EC 10 E8 ?? ?? ?? ?? 81 C3 41 A7 0D 00 FF 75 08 E8 ?? ?? ?? ?? 50 FF 75 10 6A 01 FF 75 0C E8 ?? ?? ?? ?? 8B 5D FC C9 C3 }
++        $file_seek = { 55 89 E5 53 83 EC 10 E8 ?? ?? ?? ?? 81 C3 C0 A6 0D 00 FF 75 08 E8 ?? ?? ?? ?? 83 C4 0C FF 75 10 FF 75 0C 50 E8 ?? ?? ?? ?? 8B 5D FC C9 C3 }
++        $func_write_audio_file = { 55 89 E5 57 56 53 83 EC 18 E8 ?? ?? ?? ?? 81 C3 D8 23 0D 00 FF 75 08 E8 ?? ?? ?? ?? 89 C6 8B 45 10 03 06 89 06 5A 59 50 FF 76 04 E8 ?? ?? ?? ?? 89 C7 89 46 04 83 C4 10 83 C8 FF 85 FF 74 ?? 2B 7D 10 8B 06 01 F8 89 C7 8B 75 0C 8B 4D 10 F3 ?? 8B 45 10 8D 65 ?? 5B 5E 5F 5D C3 }
++        $func_is_compatible_elf = { 55 89 E5 56 53 E8 ?? ?? ?? ?? 81 C3 CF AB 05 00 8B 55 08 31 C0 81 3A 7F 45 4C 46 75 ?? 80 7A 04 01 75 ?? 0F B6 72 05 83 EC 0C 6A 01 E8 ?? ?? ?? ?? 83 C4 10 48 0F 94 C0 0F B6 C0 40 39 C6 0F 94 C0 0F B6 C0 83 E0 01 8D 65 ?? 5B 5E 5D C3 }
++        $func_stack_setup = { 89 DA 31 C0 8B 0C 86 85 C9 8D 40 ?? 74 ?? 89 0A 83 C2 04 EB ?? C7 02 00 00 00 00 C7 04 83 00 00 00 00 EB ?? 83 EC 0C 53 E8 ?? ?? ?? ?? 83 C4 10 8B 45 DC 89 45 10 8B 45 E0 89 45 0C 89 5D 08 8D 65 ?? 5B 5E 5F 5D }
++        $func_c2_new_struct = { C7 46 14 00 00 00 00 C7 46 10 00 00 00 00 C7 46 18 00 00 00 00 8D 83 ?? ?? ?? ?? 89 46 20 C7 46 24 00 00 00 00 C7 46 28 00 00 00 00 C7 46 2C 00 00 00 00 C7 46 30 00 00 F0 3F 89 76 1C 83 EC 0C 56 E8 }
++    condition:
++        2 of ($process*) and 2 of ($file*) and 2 of ($func*)
++}
++
++rule Linux_Trojan_Mettle_78aead1c {
++    meta:
++        author = "Elastic Security"
++        id = "78aead1c-7dc2-4db0-a0b8-cccf2d583c67"
++        fingerprint = "bf2b8bd0e12905ab4bed94c70dbd854a482446909ba255fceaee309efd69b835"
++        creation_date = "2024-05-06"
++        last_modified = "2024-05-21"
++        threat_name = "Linux.Trojan.Mettle"
++        reference_sample = "864eae4f27648b8a9d9b0eb1894169aa739311cdd02b1435a34881acf7059d58"
++        severity = 100
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $process_set_nonblocking_stdio = { 48 83 EC 08 31 D2 BE 03 00 00 00 31 FF 31 C0 E8 ?? ?? ?? ?? 80 CC 08 BE 04 00 00 00 31 FF 89 C2 31 C0 E8 ?? ?? ?? ?? 31 D2 BE 03 00 00 00 BF 01 00 00 00 31 C0 E8 ?? ?? ?? ?? 80 CC 08 BE 04 00 00 00 BF 01 00 00 00 89 C2 31 C0 E8 }
++        $process_create = { 41 57 41 56 49 89 CE 41 55 41 54 4D 89 C5 55 53 48 89 FB 48 89 D5 48 81 EC 88 00 00 00 48 8D ?? ?? ?? 48 89 34 24 E8 ?? ?? ?? ?? FF C0 0F ?? ?? ?? ?? ?? BE 20 01 00 00 BF 01 00 00 00 E8 ?? ?? ?? ?? 48 85 C0 49 89 C7 0F ?? ?? ?? ?? ?? 41 F6 45 28 80 74 ?? 48 8D ?? ?? ?? 31 C9 31 D2 31 F6 E8 ?? ?? ?? ?? 85 C0 }
++        $process_read = { 48 85 FF 74 ?? 41 55 41 54 49 89 FD 55 53 48 89 D5 49 89 F4 48 83 EC 08 48 8B 7F 38 E8 ?? ?? ?? ?? 48 39 C5 48 89 C3 76 ?? 49 8B 7D 70 48 89 EA 49 8D ?? ?? 48 29 C2 E8 ?? ?? ?? ?? 48 01 C3 5A 48 89 D8 5B 5D 41 5C 41 5D C3 }
++        $file_new = { 41 54 55 48 89 F5 53 48 89 FB 48 8B 7F 10 BE B2 04 01 00 E8 ?? ?? ?? ?? 48 8B 7B 10 BE B3 04 01 00 49 89 C4 E8 ?? ?? ?? ?? 48 85 C0 75 ?? 48 8D ?? ?? ?? ?? ?? 48 89 C6 4C 89 E7 E8 ?? ?? ?? ?? 83 CA FF 48 85 C0 74 ?? 48 89 C6 48 89 EF E8 ?? ?? ?? ?? 31 D2 5B 89 D0 5D 41 5C C3 }
++        $file_read = { 53 48 89 F3 48 83 EC 10 48 89 54 24 08 E8 ?? ?? ?? ?? 48 8B 54 24 08 48 83 C4 10 48 89 DF 5B 48 89 C1 BE 01 00 00 00 E9 }
++        $file_seek = { 48 83 EC 18 48 89 74 24 08 89 54 24 04 E8 ?? ?? ?? ?? 8B 54 24 04 48 8B 74 24 08 48 89 C7 48 83 C4 18 E9 }
++        $func_write_audio_file = { 41 54 55 49 89 F4 53 48 89 D3 E8 ?? ?? ?? ?? 48 8B 30 48 8B 78 08 48 89 C5 48 01 DE 48 89 30 E8 ?? ?? ?? ?? 48 89 C7 48 89 45 08 48 83 C8 FF 48 85 FF 74 ?? 48 8B 45 00 48 29 DF 4C 89 E6 48 89 D9 48 01 F8 48 89 C7 48 89 D8 F3 ?? 5B 5D 41 5C C3 }
++        $func_is_compatible_elf = { 31 C0 81 3F 7F 45 4C 46 75 ?? 80 7F 04 02 75 ?? 53 0F B6 5F 05 BF 01 00 00 00 E8 ?? ?? ?? ?? FF C8 0F 94 C0 0F B6 C0 FF C0 39 C3 0F 94 C0 0F B6 C0 83 E0 01 5B C3 83 E0 01 C3 }
++        $func_stack_setup = { 48 89 EA 31 C0 49 8B 0C C0 48 FF C0 48 85 C9 74 ?? 48 89 0A 48 83 C2 08 EB ?? 48 C7 02 00 00 00 00 48 C7 44 C5 00 00 00 00 00 EB ?? 48 89 EF 4C 89 4C 24 08 E8 ?? ?? ?? ?? 4C 8B 4C 24 08 48 83 C4 10 48 89 DA 48 89 EF 5B 5D 41 5C 4C 89 CE }
++        $func_c2_new_struct = { 48 89 DF 48 C7 43 20 00 00 00 00 C7 43 28 00 00 00 00 48 C7 43 40 00 00 00 00 48 89 43 38 48 8B 05 D1 BE 09 00 48 89 5B 30 48 89 43 48 E8 }
++    condition:
++        2 of ($process*) and 2 of ($file*) and 2 of ($func*)
++}
++
+--- a/yara/rules/Linux_Trojan_Mirai.yar
++++ b/yara/rules/Linux_Trojan_Mirai.yar
+@@ -1708,7 +1708,7 @@ rule Linux_Trojan_Mirai_ad337d2f {
+         last_modified = "2021-09-16"
+         threat_name = "Linux.Trojan.Mirai"
+         reference = "012b717909a8b251ec1e0c284b3c795865a32a1f4b79706d2254a4eb289c30a7"
+-        severity = "100"
++        severity = 100
+         arch_context = "x86"
+         scan_context = "file, memory"
+         license = "Elastic License v2"
+@@ -1728,7 +1728,7 @@ rule Linux_Trojan_Mirai_88a1b067 {
+         last_modified = "2021-09-16"
+         threat_name = "Linux.Trojan.Mirai"
+         reference = "1a62db02343edda916cbbf463d8e07ec2ad4509fd0f15a5f6946d0ec6c332dd9"
+-        severity = "100"
++        severity = 100
+         arch_context = "x86"
+         scan_context = "file, memory"
+         license = "Elastic License v2"
+@@ -1748,7 +1748,7 @@ rule Linux_Trojan_Mirai_76bbc4ca {
+         last_modified = "2021-09-16"
+         threat_name = "Linux.Trojan.Mirai"
+         reference = "1a9ff86a66d417678c387102932a71fd879972173901c04f3462de0e519c3b51"
+-        severity = "100"
++        severity = 100
+         arch_context = "x86"
+         scan_context = "file, memory"
+         license = "Elastic License v2"
+--- a/yara/rules/Linux_Trojan_Snowlight.yar
++++ b/yara/rules/Linux_Trojan_Snowlight.yar
+@@ -0,0 +1,21 @@
++rule Linux_Trojan_Snowlight_f5c83d35 {
++    meta:
++        author = "Elastic Security"
++        id = "f5c83d35-aaa5-4356-b4e7-93dc19c0c6b1"
++        fingerprint = "89adbef703bec7c41350e97141d414535f5935c6c6957a0f8b25e07f405ea70e"
++        creation_date = "2024-05-16"
++        last_modified = "2024-06-12"
++        threat_name = "Linux.Trojan.Snowlight"
++        reference = "https://www.mandiant.com/resources/blog/initial-access-brokers-exploit-f5-screenconnect"
++        reference_sample = "7d6652d8fa3748d7f58d7e15cefee5a48126d0209cf674818f55e9a68248be01"
++        severity = 100
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $a = { 48 83 EC 08 48 8B 05 A5 07 20 00 48 85 C0 74 05 E8 BB 00 00 00 48 83 C4 08 C3 00 00 00 00 00 00 FF 35 9A 07 20 00 FF 25 9C 07 20 00 0F 1F 40 00 FF 25 9A 07 20 00 68 00 00 00 00 E9 E0 FF FF FF }
++    condition:
++        all of them
++}
++
+--- a/yara/rules/Linux_Trojan_Springtail.yar
++++ b/yara/rules/Linux_Trojan_Springtail.yar
+@@ -0,0 +1,25 @@
++rule Linux_Trojan_Springtail_35d5b90b {
++    meta:
++        author = "Elastic Security"
++        id = "35d5b90b-f81d-4a10-828b-8315f8e87ca7"
++        fingerprint = "ca2d3ea7b23c0fc21afb9cfd2d6561727780bda65d2db1a5780b627ac7b07e66"
++        creation_date = "2024-05-18"
++        last_modified = "2024-06-12"
++        threat_name = "Linux.Trojan.Springtail"
++        reference_sample = "30584f13c0a9d0c86562c803de350432d5a0607a06b24481ad4d92cdf7288213"
++        severity = 100
++        arch_context = "x86, arm64"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "linux"
++    strings:
++        $systemd1 = "Description=syslogd"
++        $systemd2 = "ExecStart=/bin/sh -c \"/var/log/syslogd\""
++        $cron1 = "cron.txt@reboot"
++        $cron2 = "/bin/shcrontab"
++        $cron3 = "type/var/log/syslogdcrontab cron.txt"
++        $uri = "/mir/index.php"
++    condition:
++        all of them
++}
++
+--- a/yara/rules/Linux_Trojan_Tsunami.yar
++++ b/yara/rules/Linux_Trojan_Tsunami.yar
+@@ -357,26 +357,6 @@ rule Linux_Trojan_Tsunami_22646c0d {
+         all of them
+ }
+ 
+-rule Linux_Trojan_Tsunami_0e52c842 {
+-    meta:
+-        author = "Elastic Security"
+-        id = "0e52c842-f65e-4c77-8081-ae2f160e35f4"
+-        fingerprint = "70fdfb7aa5d1eff98e4e216e7a60ed1ba4d75ed1f47a57bf40eeaf35a92c88e4"
+-        creation_date = "2021-01-12"
+-        last_modified = "2021-09-16"
+-        threat_name = "Linux.Trojan.Tsunami"
+-        reference_sample = "cf1ca1d824c8687e87a5b0275a0e39fa101442b4bbf470859ddda9982f9b3417"
+-        severity = 100
+-        arch_context = "x86"
+-        scan_context = "file, memory"
+-        license = "Elastic License v2"
+-        os = "linux"
+-    strings:
+-        $a = { 55 48 89 E5 53 48 83 EC 38 89 7D E4 48 89 75 D8 89 55 D4 48 89 }
+-    condition:
+-        all of them
+-}
+-
+ rule Linux_Trojan_Tsunami_019f0e75 {
+     meta:
+         author = "Elastic Security"
+--- a/yara/rules/Linux_Trojan_XZBackdoor.yar
++++ b/yara/rules/Linux_Trojan_XZBackdoor.yar
+@@ -2,9 +2,9 @@ rule Linux_Trojan_XZBackdoor_74e87a9d {
+     meta:
+         author = "Elastic Security"
+         id = "74e87a9d-11c1-4e86-bb3c-63a3c51c50df"
+-        fingerprint = "f1982d1db5aacd2d6b0b4c879f9f75d4413e0d43e58ea7de2b7dff66ec0f93ab"
++        fingerprint = "6ec0ee53f66167f7f2bbe5420aa474681701ed8f889aaad99e3990ecc4fb6716"
+         creation_date = "2024-03-30"
+-        last_modified = "2024-03-31"
++        last_modified = "2024-04-03"
+         threat_name = "Linux.Trojan.XZBackdoor"
+         reference_sample = "5448850cdc3a7ae41ff53b433c2adbd0ff492515012412ee63a40d2685db3049"
+         severity = 100
+@@ -14,7 +14,7 @@ rule Linux_Trojan_XZBackdoor_74e87a9d {
+         os = "linux"
+     strings:
+         $a1 = "yolAbejyiejuvnup=Evjtgvsh5okmkAvj"
+-        $a2 = { F3 0F 1E FA 55 48 89 F5 4C 89 CE 53 89 FB 81 E7 00 00 00 80 48 83 EC 28 48 89 54 24 18 48 89 4C 24 10 }
++        $a2 = { 0A 31 FD 3B 2F 1F C6 92 92 68 32 52 C8 C1 AC 28 34 D1 F2 C9 75 C4 76 5E B1 F6 88 58 88 93 3E 48 10 0C B0 6C 3A BE 14 EE 89 55 D2 45 00 C7 7F 6E 20 D3 2C 60 2B 2C 6D 31 00 }
+         $b1 = { 48 8D 7C 24 08 F3 AB 48 8D 44 24 08 48 89 D1 4C 89 C7 48 89 C2 E8 ?? ?? ?? ?? 89 C2 }
+         $b2 = { 31 C0 49 89 FF B9 16 00 00 00 4D 89 C5 48 8D 7C 24 48 4D 89 CE F3 AB 48 8D 44 24 48 }
+         $b3 = { 4D 8B 6C 24 08 45 8B 3C 24 4C 8B 63 10 89 85 78 F1 FF FF 31 C0 83 BD 78 F1 FF FF 00 F3 AB 79 07 }
+--- a/yara/rules/Multi_Generic_Threat.yar
++++ b/yara/rules/Multi_Generic_Threat.yar
+@@ -0,0 +1,20 @@
++rule Multi_Generic_Threat_19854dc2 {
++    meta:
++        author = "Elastic Security"
++        id = "19854dc2-a568-4f6c-bd47-bcae9976c66f"
++        fingerprint = "64d3803490fa71f720678ca2989cc698ea9b1a398d02d6d671fa01e0ff42f8b5"
++        creation_date = "2024-02-21"
++        last_modified = "2024-06-12"
++        threat_name = "Multi.Generic.Threat"
++        reference_sample = "be216fa9cbf0b64d769d1e8ecddcfc3319c7ca8e610e438dcdfefc491730d208"
++        severity = 50
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "multi"
++    strings:
++        $a1 = { 26 2A 73 74 72 75 63 74 20 7B 20 45 6E 74 72 79 53 61 6C 74 20 5B 5D 75 69 6E 74 38 3B 20 4C 65 6E 20 69 6E 74 20 7D }
++    condition:
++        all of them
++}
++
+--- a/yara/rules/Multi_Trojan_Merlin.yar
++++ b/yara/rules/Multi_Trojan_Merlin.yar
+@@ -0,0 +1,29 @@
++rule Multi_Trojan_Merlin_32643f4c {
++    meta:
++        author = "Elastic Security"
++        id = "32643f4c-ee47-4ed2-9807-7b85d3f4e095"
++        fingerprint = "bce277ef43c67be52b67c4495652e99d4707975c79cb30b54283db56545278ae"
++        creation_date = "2024-03-01"
++        last_modified = "2024-05-23"
++        threat_name = "Multi.Trojan.Merlin"
++        reference_sample = "84b988c4656677bc021e23df2a81258212d9ceba13be204867ac1d9d706404e2"
++        severity = 100
++        arch_context = "x86, arm64"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "multi"
++    strings:
++        $a1 = "json:\"killdate,omitempty\""
++        $a2 = "json:\"maxretry,omitempty\""
++        $a3 = "json:\"waittime,omitempty\""
++        $a4 = "json:\"payload,omitempty\""
++        $a5 = "json:\"skew,omitempty\""
++        $a6 = "json:\"command\""
++        $a7 = "json:\"pid,omitempty\""
++        $b1 = "/merlin-agent/commands"
++        $b2 = "/merlin/pkg/jobs"
++        $b3 = "github.com/Ne0nd0g/merlin"
++    condition:
++        all of ($a*) or all of ($b*)
++}
++
+--- a/yara/rules/Multi_Trojan_SparkRat.yar
++++ b/yara/rules/Multi_Trojan_SparkRat.yar
+@@ -0,0 +1,22 @@
++rule Multi_Trojan_SparkRat_9a21e541 {
++    meta:
++        author = "Elastic Security"
++        id = "9a21e541-886c-4d7f-8602-832862121730"
++        fingerprint = "2691da3a037b651d0f7f6d7be767c34845c3b9a642f4a2fb1c54f391f08089b6"
++        creation_date = "2023-11-13"
++        last_modified = "2024-06-12"
++        threat_name = "Multi.Trojan.SparkRat"
++        reference_sample = "23efecc03506a9428175546a4b7d40c8a943c252110e83dec132c6a5db8c4dd6"
++        severity = 100
++        arch_context = "x86"
++        scan_context = "file, memory"
++        license = "Elastic License v2"
++        os = "multi"
++    strings:
++        $a1 = "Spark/client/service/file" ascii wide
++        $a2 = "Spark/client/service/desktop" ascii wide
++        $a3 = "Spark/utils.Encrypt" ascii wide
++    condition:
++        all of them
++}
++

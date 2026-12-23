@@ -1,0 +1,37 @@
+# 026  advanced-threat-research/Yara-Rules  commit 52dd7fff6aa9f3d87362c8303b2e062bb1a744c0
+# URL: https://github.com/advanced-threat-research/Yara-Rules/commit/52dd7fff6aa9f3d87362c8303b2e062bb1a744c0
+# Date: 2020-04-01T23:32:43Z
+# Message:
+#   Update MALW_downloader_darkmegi.yar
+# Files touched: 1
+#   modified: malware/MALW_downloader_darkmegi.yar (+11 -6)
+
+--- a/malware/MALW_downloader_darkmegi.yar
++++ b/malware/MALW_downloader_darkmegi.yar
+@@ -1,15 +1,20 @@
+-rule downloader_darkmegi_pdb
+-{
++rule downloader_darkmegi_pdb {
++
+ 	 meta:
+-	 description = "Rule to detect DarkMegi downloader based on PDB"
+-	 author = "Marc Rivero | McAfee ATR Team"
+-	 hash = "E7AB13A24081BFFA21272F69FFD32DBF"
++
++		 description = "Rule to detect DarkMegi downloader based on PDB"
++		 author = "Marc Rivero | McAfee ATR Team"
++		 reference = "https://malpedia.caad.fkie.fraunhofer.de/details/win.darkmegi"
++		 date = "2013-03-06"
++		 hash = "bf849b1e8f170142176d2a3b4f0f34b40c16d0870833569824809b5c65b99fc1"
+ 
+  	strings:
+ 
+  		$pdb = "\\RKTDOW~1\\RKTDRI~1\\RKTDRI~1\\objchk\\i386\\RktDriver.pdb"
+ 
+  	condition:
+ 
+- 		any of them
++ 		uint16(0) == 0x5a4d and
++	 	filesize > 20000KB and
++	 	any of them
+ }

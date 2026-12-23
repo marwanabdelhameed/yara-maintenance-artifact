@@ -1,0 +1,13 @@
+{
+  "metrics_rows": 1366512,
+  "evo_records_with_metrics_3key": 1366517,
+  "set_level_1to1": false,
+  "rows_unassigned": 0,
+  "distinct_4keys_after_assignment": 1366512,
+  "multi_sound": 89905,
+  "rows_sound": 651875,
+  "single_groups": 714539,
+  "multi_ambiguous": 32,
+  "rows_ambiguous": 98,
+  "groups_rows_ne_files": 5
+}

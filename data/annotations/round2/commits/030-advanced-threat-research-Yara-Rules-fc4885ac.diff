@@ -1,0 +1,972 @@
+# 030  advanced-threat-research/Yara-Rules  commit fc4885ac4790f5a826c1bb7e50ab5c2da6579bff
+# URL: https://github.com/advanced-threat-research/Yara-Rules/commit/fc4885ac4790f5a826c1bb7e50ab5c2da6579bff
+# Date: 2020-08-14T12:09:12Z
+# Message:
+#   Adapted rules to the new format
+# Files touched: 28. Rule files: 27 (patches below). Other files: 1 (listed only).
+#   modified: APT/APT_Derusbi.yar (+31 -5)
+#   modified: APT/APT_KimSuky_dllbckdr.yar (+13 -11)
+#   modified: APT/APT_MiniASP_pdb.yar (+6 -2)
+#   modified: APT/APT_Operation_SoftCell.yar (+49 -9)
+#   modified: APT/APT_acidbox.yar (+8 -3)
+#   modified: APT/APT_auriga_biscuit.yar (+1 -1)
+#   modified: APT/APT_babar_pdb.yar (+6 -1)
+#   modified: APT/APT_blackenergy_pdb.yar (+7 -2)
+#   modified: APT/APT_decade_of_RATs.yar (+36 -3)
+#   modified: APT/APT_elise_pdb.yar (+7 -6)
+#   modified: APT/APT_gdocupload_pdb.yar (+5 -0)
+#   modified: APT/APT_hangover.yar (+38 -77)
+#   modified: APT/APT_hikit_rootkit_pdb.yar (+7 -1)
+#   modified: APT/APT_karkoff_dnspionaje.yar (+6 -1)
+#   modified: APT/APT_lagulon_pdb.yar (+6 -1)
+#   modified: APT/APT_manitsme_trojan_pdb.yar (+6 -1)
+#   modified: APT/APT_milum_wildpressure.yar (+7 -3)
+#   modified: APT/APT_mirage_pdb.yar (+6 -2)
+#   modified: APT/APT_operation_aurora.yar (+6 -2)
+#   modified: APT/APT_operation_skeleton.yar (+5 -0)
+#   modified: APT/APT_operation_troy.yar (+6 -2)
+#   modified: APT/APT_turla_pdb.yar (+6 -1)
+#   modified: APT/APT_winnti.yar (+7 -5)
+#   modified: APT/enfal_pdb.yar (+6 -6)
+#   modified: APT/flamer_pdb.yar (+6 -1)
+#   modified: APT/gauss_pdb.yar (+6 -1)
+#   modified: APT/ixeshe_bled_pdb.yar (+6 -1)
+# Other files (no patch shown):
+#   modified: APT/APT_Tortoiseshell_Syskit (+20 -6)
+
+--- a/APT/APT_Derusbi.yar
++++ b/APT/APT_Derusbi.yar
+@@ -4,8 +4,14 @@ rule apt_nix_elf_derusbi {
+         
+       description = "Rule to detect the APT Derusbi ELF file"
+       author = "Marc Rivero | McAfee ATR Team"
+-      reference = "https://attack.mitre.org/software/S0021/"
+       date = "2017-05-31"
++      rule_version = "v1"
++      malware_type = "backdoor"
++      malware_family = "Backdoor:ELF/Derusbi"
++      actor_type = "Cybercrime"
++      actor_group = "Unknown"
++      reference = "https://attack.mitre.org/software/S0021/"
++      
+ 
+     strings:
+ 
+@@ -60,8 +66,13 @@ rule apt_nix_elf_derusbi_kernelModule {
+ 
+       description = "Rule to detect the Derusbi ELK Kernel module"
+       author = "Marc Rivero | McAfee ATR Team"
+-      reference = "https://attack.mitre.org/software/S0021/"
+       date = "2017-05-31"
++      rule_version = "v1"
++      malware_type = "backdoor"
++      malware_family = "Backdoor:ELF/Derusbi"
++      actor_type = "Cybercrime"
++      actor_group = "Unknown"
++      reference = "https://attack.mitre.org/software/S0021/"
+ 
+     strings:
+ 
+@@ -99,8 +110,13 @@ rule apt_nix_elf_Derusbi_Linux_SharedMemCreation {
+ 
+       description = "Rule to detect Derusbi Linux Shared Memory creation"
+       author = "Marc Rivero | McAfee ATR Team"
+-      reference = "https://attack.mitre.org/software/S0021/"
+       date = "2017-05-31"
++      rule_version = "v1"
++      malware_type = "backdoor"
++      malware_family = "Backdoor:ELF/Derusbi"
++      actor_type = "Cybercrime"
++      actor_group = "Unknown"
++      reference = "https://attack.mitre.org/software/S0021/"
+ 
+     strings:
+ 
+@@ -119,8 +135,13 @@ rule apt_nix_elf_Derusbi_Linux_Strings {
+ 
+       description = "Rule to detect APT Derusbi Linux Strings"
+       author = "Marc Rivero | McAfee ATR Team"
+-      reference = "https://attack.mitre.org/software/S0021/"
+       date = "2017-05-31"
++      rule_version = "v1"
++      malware_type = "backdoor"
++      malware_family = "Backdoor:ELF/Derusbi"
++      actor_type = "Cybercrime"
++      actor_group = "Unknown"
++      reference = "https://attack.mitre.org/software/S0021/"
+ 
+     strings:
+ 
+@@ -157,8 +178,13 @@ rule apt_win_exe_trojan_derusbi {
+ 
+       description = "Rule to detect Derusbi Trojan"
+       author = "Marc Rivero | McAfee ATR Team"
+-      reference = "https://attack.mitre.org/software/S0021/"
+       date = "2017-05-31"
++      rule_version = "v1"
++      malware_type = "backdoor"
++      malware_family = "Backdoor:ELF/Derusbi"
++      actor_type = "Cybercrime"
++      actor_group = "Unknown"
++      reference = "https://attack.mitre.org/software/S0021/"
+ 
+    strings:
+ 
+--- a/APT/APT_KimSuky_dllbckdr.yar
++++ b/APT/APT_KimSuky_dllbckdr.yar
+@@ -1,20 +1,17 @@
+-import "pe"
+-
+ rule APT_KimSuky_bckdr_dll {
+ 
+    meta:
+ 
+       description = "Armadillo packed DLL used in Kimsuky campaign"
+       author = "Christiaan Beek - McAfee Advanced Threat Research"
+-      reference = "https://securelist.com/the-kimsuky-operation-a-north-korean-apt/57915/"
+       date = "2018-02-09"
+-      hash1 = "afe4237ff1a3415072d2e1c2c8954b013471491c6afdce3f04d2f77e91b0b688"
+-      hash2 = "38897be10924bc694632e774ef80d22a94fed100b0ba29f9bd6f254db5f5be0f"
+-      hash3 = "8433f648789bcc97684b5ec112ee9948f4667087c615ff19a45216b8a3c27539"
+-      hash4 = "1cdbe9eda77a123cf25baf2dc15218e0afd9b65dae80ea9e00c465b676187a1d"
+-      hash5 = "53e3cdbfbfb4fe673e10c8bdadc5d8790e21d01f0b40ffde0a08837ab9a3df91"
+-      hash6 = "d643d0375168dcb1640d9fefc0c4035d7772c0a3e41b0498780eee9e1935dfff"
+-      hash7 = "7cde78633a2cb14b088a3fe59cfad7dd29493dc41c92e3215a27516770273b84"
++      rule_version = "v1"
++      malware_type = "backdoor"
++      malware_family = "Backdoor:W32/Kimsuky"
++      actor_type = "Apt"
++      actor_group = "Unknown"
++      reference = "https://securelist.com/the-kimsuky-operation-a-north-korean-apt/57915/"
++      hash = "afe4237ff1a3415072d2e1c2c8954b013471491c6afdce3f04d2f77e91b0b688"
+ 
+    strings:
+ 
+@@ -43,6 +40,11 @@ rule APT_KimSuky_bckdr_dll {
+    
+    condition:
+ 
+-      ( uint16(0) == 0x5a4d and filesize < 200KB and ( 1 of ($x*) and 4 of them ) and all of ($op*)) or ( all of them )
++      ( uint16(0) == 0x5a4d and 
++      filesize < 200KB and 
++      ( 1 of ($x*) and 
++      4 of them ) and 
++      all of ($op*)) or 
++      ( all of them )
+ }
+ 
+--- a/APT/APT_MiniASP_pdb.yar
++++ b/APT/APT_MiniASP_pdb.yar
+@@ -4,9 +4,13 @@ rule apt_miniasp_pdb {
+ 	 
+ 		 description = "Rule to detect MiniASP based on PDB"
+ 		 author = "Marc Rivero | McAfee ATR Team"
+-		 reference = "https://www.fireeye.com/content/dam/fireeye-www/services/pdfs/mandiant-apt1-report.pdf"
+ 		 date = "2012-07-12"
+-		 hash = "8d180d59da135e447d01d4bda60de6318b656622b8ec9653b53d58cf9214f63b"
++		 rule_version = "v1"
++         malware_type = "trojan"
++      	 malware_family = "Trojan:W32/MiniASP"
++      	 actor_type = "Apt"
++      	 actor_group = "Unknown"
++		 reference = "https://www.fireeye.com/content/dam/fireeye-www/services/pdfs/mandiant-apt1-report.pdf"
+ 		 hash = "42334f2119069b8c0ececfb14a7030e480b5d18ca1cc35f1ceaee847bc040e53"
+ 		 
+ 	 strings:
+--- a/APT/APT_Operation_SoftCell.yar
++++ b/APT/APT_Operation_SoftCell.yar
+@@ -6,8 +6,14 @@ rule shadowspawn_utility {
+ 
+       description = "Rule to detect ShadowSpawn utility used in the SoftCell operation"
+       author = "Marc Rivero | McAfee ATR Team"
+-      reference = "https://www.cybereason.com/blog/operation-soft-cell-a-worldwide-campaign-against-telecommunications-providers"
+       date = "2019-06-25"
++      rule_version = "v1"
++      malware_type = "utility"
++      malware_family = "Trojan:W32/ShadowSpawn"
++      actor_type = "Apt"
++      actor_group = "Unknown"
++      reference = "https://www.cybereason.com/blog/operation-soft-cell-a-worldwide-campaign-against-telecommunications-providers"
++      
+ 
+    strings:
+ 
+@@ -31,8 +37,13 @@ rule poison_ivy_softcell {
+ 
+       description = "Rule to detect Poison Ivy used in the SoftCell operation"
+       author = "Marc Rivero | McAfee ATR Team"
+-      reference = "https://www.cybereason.com/blog/operation-soft-cell-a-worldwide-campaign-against-telecommunications-providers"
+       date = "2019-06-25"
++      rule_version = "v1"
++      malware_type = "rat"
++      malware_family = "Rat:W32/PoisonIvy"
++      actor_type = "Apt"
++      actor_group = "Unknown"
++      reference = "https://www.cybereason.com/blog/operation-soft-cell-a-worldwide-campaign-against-telecommunications-providers"
+ 
+    strings:
+ 
+@@ -65,9 +76,13 @@ rule trochilus_softcell {
+    meta:
+ 
+       description = "Rule to detect Trochilus malware used in the SoftCell operation"
+-      author = "Marc Rivero | McAfee ATR Team"
+-      reference = "https://www.cybereason.com/blog/operation-soft-cell-a-worldwide-campaign-against-telecommunications-providers"
+       date = "2019-06-25"
++      rule_version = "v1"
++      malware_type = "trojan"
++      malware_family = "Trojan:W32/Trochilus"
++      actor_type = "Apt"
++      actor_group = "Unknown"
++      reference = "https://www.cybereason.com/blog/operation-soft-cell-a-worldwide-campaign-against-telecommunications-providers"
+ 
+    strings:
+ 
+@@ -96,8 +111,13 @@ rule lg_utility_lateral_movement_softcell {
+ 
+       description = "Rule to detect the utility LG from Joeware to do Lateral Movement in the SoftCell operation"
+       author = "Marc Rivero | McAfee ATR Team"
+-      reference = "https://www.cybereason.com/blog/operation-soft-cell-a-worldwide-campaign-against-telecommunications-providers"
+       date = "2019-06-25"
++      rule_version = "v1"
++      malware_type = "utility"
++      malware_family = "Utility:W32/Joeware"
++      actor_type = "Apt"
++      actor_group = "Unknown"
++      reference = "https://www.cybereason.com/blog/operation-soft-cell-a-worldwide-campaign-against-telecommunications-providers"
+ 
+    strings:
+ 
+@@ -128,8 +148,13 @@ rule mangzamel_softcell {
+ 
+       description = "Rule to detect Mangzamel used in the SoftCell operation"
+       author = "Marc Rivero | McAfee ATR Team"
+-      reference = "https://www.cybereason.com/blog/operation-soft-cell-a-worldwide-campaign-against-telecommunications-providers"
+       date = "2019-06-25"
++      rule_version = "v1"
++      malware_type = "trojan"
++      malware_family = "Trojan:W32/Mangzamel"
++      actor_type = "Apt"
++      actor_group = "Unknown"
++      reference = "https://www.cybereason.com/blog/operation-soft-cell-a-worldwide-campaign-against-telecommunications-providers"
+ 
+    strings:
+ 
+@@ -156,8 +181,13 @@ rule nbtscan_utility_softcell {
+ 
+       description = "Rule to detect nbtscan utility used in the SoftCell operation"
+       author = "Marc Rivero | McAfee ATR Team"
+-      reference = "https://www.cybereason.com/blog/operation-soft-cell-a-worldwide-campaign-against-telecommunications-providers"
+       date = "2019-06-25"
++      rule_version = "v1"
++      malware_type = "utility"
++      malware_family = "Utility:W32/NbtScan"
++      actor_type = "Apt"
++      actor_group = "Unknown"
++      reference = "https://www.cybereason.com/blog/operation-soft-cell-a-worldwide-campaign-against-telecommunications-providers"
+ 
+    strings:
+ 
+@@ -184,8 +214,13 @@ rule mimikatz_utility_softcell {
+ 
+       description = "Rule to detect Mimikatz utility used in the SoftCell operation"
+       author = "Marc Rivero | McAfee ATR Team"
+-      reference = "https://www.cybereason.com/blog/operation-soft-cell-a-worldwide-campaign-against-telecommunications-providers"
+       date = "2019-06-25"
++      rule_version = "v1"
++      malware_type = "hacktool"
++      malware_family = "Hacktool:W32/Mimikatz"
++      actor_type = "Apt"
++      actor_group = "Unknown"
++      reference = "https://www.cybereason.com/blog/operation-soft-cell-a-worldwide-campaign-against-telecommunications-providers"
+ 
+    strings:
+ 
+@@ -228,8 +263,13 @@ rule sfx_winrar_plugx {
+ 
+       description = "Rule to detect the SFX WinRAR delivering a possible Plugx sample"
+       author = "Marc Rivero | McAfee ATR Team"
+-      reference = "https://www.cybereason.com/blog/operation-soft-cell-a-worldwide-campaign-against-telecommunications-providers"
+       date = "2019-06-25"
++      rule_version = "v1"
++      malware_type = "builder"
++      malware_family = "Builder:W32/Plugx"
++      actor_type = "Apt"
++      actor_group = "Unknown"
++      reference = "https://www.cybereason.com/blog/operation-soft-cell-a-worldwide-campaign-against-telecommunications-providers"
+ 
+    strings:
+ 
+--- a/APT/APT_acidbox.yar
++++ b/APT/APT_acidbox.yar
+@@ -3,6 +3,7 @@ rule APT_acidbox_kernelmode_module
+     meta:
+     
+         description = "Rule to detect the kernel mode component of AcidBox"
++        author = "Marc Rivero | McAfee ATR Team"
+         date = "2020-07-24"
+         rule_version = "v1"
+         malware_type = "kerneldriver"
+@@ -26,7 +27,8 @@ rule APT_acidbox_kernelmode_module
+    
+     condition:
+ 
+-        7 of them and filesize < 78848
++        7 of them and 
++        filesize < 78848
+ }
+ 
+ rule APT_acidbox_main_module_dll
+@@ -58,14 +60,16 @@ rule APT_acidbox_main_module_dll
+    
+     condition:
+ 
+-        7 of them and filesize < 550912
++        7 of them and 
++        filesize < 550912
+ }
+ 
+ rule APT_acidbox_ssp_dll_module
+ {
+     meta:
+     
+         description = "Rule to detect the SSP DLL component of AcidBox"
++        author = "Marc Rivero | McAfee ATR Team"
+         date = "2020-07-24"
+         rule_version = "v1"
+         malware_type = "backdoor"
+@@ -89,5 +93,6 @@ rule APT_acidbox_ssp_dll_module
+    
+     condition:
+ 
+-        7 of them and filesize < 199680
++        7 of them and 
++        filesize < 199680
+ }
+\ No newline at end of file
+--- a/APT/APT_auriga_biscuit.yar
++++ b/APT/APT_auriga_biscuit.yar
+@@ -4,13 +4,13 @@ rule apt_auriga_driver {
+    
+       description = "Rule to detect the Auriga driver"
+       author = "Marc Rivero | McAfee ATR Team"
++      date = "2013-03-13"
+       reference = "https://www.fireeye.com/content/dam/fireeye-www/services/pdfs/mandiant-apt1-report.pdf"
+       rule_version = "v1"
+       malware_type = "kerneldriver"
+       malware_family = "Driver:W32/Auriga"
+       actor_type = "APT"
+       actor_group = "APT1"
+-      date = "2013-03-13"
+       hash = "207eee627a76449ac6d2ca43338d28087c8b184e7b7b50fdc60a11950c8283ec"
+    
+    strings:
+--- a/APT/APT_babar_pdb.yar
++++ b/APT/APT_babar_pdb.yar
+@@ -4,8 +4,13 @@ rule apt_babar_malware {
+ 
+       description = "Rule to detect Babar malware"
+       author = "Marc Rivero | McAfee ATR Team"
+-      reference = "http://motherboard.vice.com/read/meet-babar-a-new-malware-almost-certainly-created-by-france"
+       date = "2015-02-18"
++      rule_version = "v1"
++      malware_type = "backdoor"
++      malware_family = "Backdoor:W32/Babar"
++      actor_type = "Cybercrime"
++      actor_group = "Unknown"
++      reference = "http://motherboard.vice.com/read/meet-babar-a-new-malware-almost-certainly-created-by-france"
+       hash = "c72a055b677cd9e5e2b2dcbba520425d023d906e6ee609b79c643d9034938ebf"
+ 
+    strings:
+--- a/APT/APT_blackenergy_pdb.yar
++++ b/APT/APT_blackenergy_pdb.yar
+@@ -2,10 +2,15 @@ rule apt_blackenergy_pdb {
+    
+    meta:
+    
+-      description = "Rule tp detect the BlackEnergy trojan"
++      description = "Rule to detect the BlackEnergy trojan"
+       author = "Marc Rivero | McAfee ATR Team"
+-      reference = "https://www.kaspersky.com.au/resource-center/threats/blackenergy"
+       date = "2013-02-15"
++      rule_version = "v1"
++      malware_type = "trojan"
++      malware_family = "Trojan:W32/BlackEngergy"
++      actor_type = "Cybercrime"
++      actor_group = "Unknown"
++      reference = "https://www.kaspersky.com.au/resource-center/threats/blackenergy"
+       hash = "4b2efcda5269f4b80dc417a2b01332185f2fafabd8ba7114fa0306baaab5a72d"
+    
+    strings:
+--- a/APT/APT_decade_of_RATs.yar
++++ b/APT/APT_decade_of_RATs.yar
+@@ -7,6 +7,11 @@ rule pwnlnx_backdoor_variant_1 {
+         description = "Rule to detect the backdoor pwnlnx variant 1"
+         author = "Marc Rivero | McAfee ATR Team"
+         date = "2020-04-17"
++        rule_version = "v1"
++        malware_type = "backdoor"
++        malware_family = "Backdoor:W32/Pwnlnx"
++        actor_type = "Cybercrime"
++        actor_group = "Unknown"
+         reference = "https://www.blackberry.com/content/dam/blackberry-com/asset/enterprise/pdf/direct/report-bb-decade-of-the-rats.pdf"
+         hash = "0f6033d6f82ce758b576e2d8c483815e908e323d0b700040fbdab5593fb5282b"
+     
+@@ -34,6 +39,11 @@ rule pwnlnx_backdoor_variant_2 {
+         description = "Rule to detect the backdoor pwnlnx variant 2"
+         author = "Marc Rivero | McAfee ATR Team"
+         date = "2020-04-17"
++        rule_version = "v1"
++        malware_type = "backdoor"
++        malware_family = "Backdoor:W32/Pwnlnx"
++        actor_type = "Cybercrime"
++        actor_group = "Unknown"
+         reference = "https://www.blackberry.com/content/dam/blackberry-com/asset/enterprise/pdf/direct/report-bb-decade-of-the-rats.pdf"
+         hash = "08cc67002782cbafd97a4bff549d25dd72d6976d2fdf79339aaf5a3ff7c3107e"
+     
+@@ -61,6 +71,11 @@ rule pwnlnx_backdoor_variant_3 {
+         description = "Rule to detect the backdoor pwnlnx variant"
+         author = "Marc Rivero | McAfee ATR Team"
+         date = "2020-04-17"
++        rule_version = "v1"
++        malware_type = "backdoor"
++        malware_family = "Backdoor:W32/Pwnlnx"
++        actor_type = "Cybercrime"
++        actor_group = "Unknown"
+         reference = "https://www.blackberry.com/content/dam/blackberry-com/asset/enterprise/pdf/direct/report-bb-decade-of-the-rats.pdf"
+         hash = "08f29e234f0ce3bded1771d702f8b5963b144141727e48b8a0594f58317aac75"
+     
+@@ -88,6 +103,11 @@ rule pwnlnx_backdoor_variant_4 {
+         description = "Rule to detect the backdoor pwnlnx variant 4"
+         author = "Marc Rivero | McAfee ATR Team"
+         date = "2020-04-17"
++        rule_version = "v1"
++        malware_type = "backdoor"
++        malware_family = "Backdoor:W32/Pwnlnx"
++        actor_type = "Cybercrime"
++        actor_group = "Unknown"
+         reference = "https://www.blackberry.com/content/dam/blackberry-com/asset/enterprise/pdf/direct/report-bb-decade-of-the-rats.pdf"
+         hash = "2590ab56d46ff344f2aa4998efd1db216850bdddfc146d5d37e4b7d07c7336fc"
+     
+@@ -115,6 +135,11 @@ rule pwnlnx_backdoor_variant_6 {
+         description = "Rule to detect the backdoor pwnlnx variant 6"
+         author = "Marc Rivero | McAfee ATR Team"
+         date = "2020-04-17"
++        rule_version = "v1"
++        malware_type = "backdoor"
++        malware_family = "Backdoor:W32/Pwnlnx"
++        actor_type = "Cybercrime"
++        actor_group = "Unknown"
+         reference = "https://www.blackberry.com/content/dam/blackberry-com/asset/enterprise/pdf/direct/report-bb-decade-of-the-rats.pdf"
+         hash = "d29254ab907c9ef54349de3ec0dd8b22b4692c58ed7a7b340afbc6e44363f96a"
+     
+@@ -142,6 +167,11 @@ rule mirai_casper_variant {
+         description = "Rule to detect the Mirai Casper variant"
+         author = "Marc Rivero | McAfee ATR Team"
+         date = "2020-04-17"
++        rule_version = "v1"
++        malware_type = "backdoor"
++        malware_family = "Backdoor:W32/Pwnlnx"
++        actor_type = "Cybercrime"
++        actor_group = "Unknown"
+         reference = "https://www.blackberry.com/content/dam/blackberry-com/asset/enterprise/pdf/direct/report-bb-decade-of-the-rats.pdf"
+         hash = "57cc422a6a90c571198a2d1c3db13c31fbdb48ba2f0f4356846d6d636d0f9300"
+     
+@@ -167,12 +197,15 @@ rule APT_stolen_certificates {
+ 
+     meta:
+ 
+-        author = "Marc Rivero | McAfee ATR Team"
+         description = "Rule to detect samples digitally signed from these stolen certificates"
++        author = "Marc Rivero | McAfee ATR Team"
+         date = "2020-04-17"
++        rule_version = "v1"
++        malware_type = "backdoor"
++        malware_family = "Backdoor:W32/Pwnlnx"
++        actor_type = "Cybercrime"
++        actor_group = "Unknown"
+         reference = "https://www.blackberry.com/content/dam/blackberry-com/asset/enterprise/pdf/direct/report-bb-decade-of-the-rats.pdf"
+-        hash = "a3fc3ca178175fa8d767d865bc983ef40ced5aaf721750c6279a1ef7faa418ac"
+-        hash = "3628efd2a0e4c28c13233dbd8353ad825865312f39cfbaff1e259f37b2dd08b5"
+         hash = "ce3424524fd1f482a0339a3f92e440532cff97c104769837fa6ae52869013558"
+         
+     condition:
+--- a/APT/APT_elise_pdb.yar
++++ b/APT/APT_elise_pdb.yar
+@@ -4,13 +4,14 @@ rule apt_elise_pdb {
+ 
+ 		 description = "Rule to detect Elise APT based on the PDB reference"
+ 		 author = "Marc Rivero | McAfee ATR Team"
+-		 reference = "https://attack.mitre.org/software/S0081/"
+ 		 date = "2017-05-31"
+-		 hash = "371b158e95a1d00aea735522794c41cd4bef75365413c4189d6ed252e9b4aba5"
+-	     hash = "f2fb4f42e978f6f15005699cba3fa6515abf81713b64253d9fd06c993b586c26"
+-	     hash = "af484f57a33a54644618698d247740d0392bf21f8c00a8a802521692ec6d4255"
+-	     hash = "114301b5f0982ce74faf9fc99da92a7b19a68545dfc55fd88c533cd46aa8600e"
+-	     hash = "b426dbe0f281fe44495c47b35c0fb61b28558b5c8d9418876e22ec3de4df9e7b"
++		 rule_version = "v1"
++      	 malware_type = "backdoor"
++         malware_family = "Backdoor:W32/Elise"
++         actor_type = "Cybercrime"
++         actor_group = "Unknown"
++         reference = "https://attack.mitre.org/software/S0081/"
++		 hash = "b426dbe0f281fe44495c47b35c0fb61b28558b5c8d9418876e22ec3de4df9e7b"
+ 	
+ 	 strings:
+ 
+--- a/APT/APT_gdocupload_pdb.yar
++++ b/APT/APT_gdocupload_pdb.yar
+@@ -5,6 +5,11 @@ rule apt_gdocupload_glooxmail {
+       description = "Rule to detect gdocupload tool used by APT1"
+       author = "Marc Rivero | McAfee ATR Team"
+       date = "2013-02-19"
++      rule_version = "v1"
++      malware_type = "backdoor"
++      malware_family = "Backdoor:W32/Gdocupload"
++      actor_type = "Cybercrime"
++      actor_group = "Unknown"
+       reference = "https://www.fireeye.com/content/dam/fireeye-www/services/pdfs/mandiant-apt1-report.pdf"
+       hash = "295c5c7aa5fa29628dec9f42ed657fce0bc789079c4e51932bcbc99a28dfd440"
+ 
+--- a/APT/APT_hangover.yar
++++ b/APT/APT_hangover.yar
+@@ -4,23 +4,14 @@ rule apt_hanover_pdb
+ 
+ 		 description = "Rule to detect hanover samples based on PDB"
+ 		 author = "Marc Rivero | McAfee ATR Team"
+-		 reference = "https://securityaffairs.co/wordpress/14550/cyber-crime/operation-hangover-indian-cyberattack-infrastructure.html"
+ 		 date = "2012-01-05"
++		 rule_version = "v1"
++      	 malware_type = "backdoor"
++         malware_family = "Backdoor:W32/Hanover"
++      	 actor_type = "Cybercrime"
++      	 actor_group = "Unknown"
++		 reference = "https://securityaffairs.co/wordpress/14550/cyber-crime/operation-hangover-indian-cyberattack-infrastructure.html"
+ 		 hash = "a2460412575cdc187dfb69eb2847c5b43156af7f7d94b71422e7f771e8adb51e"
+-		 hash = "397c6c71201aa7c2fc14ee1928144f85d1f7842b5c471bec5aa2dee42c4ce7d7"
+-		 hash = "4e66ba3e35fc5665cebf66a94c6ba833e391024c4270ef8cd56b374cc6f1cfbc"
+-		 hash = "ff12b3b1c623c201a1dfe9daf1eed1065c7e3714bd031cf1b5b75b0047112219"
+-		 hash = "9327054a9d5cf509c33bc170d925c201c4b97c420a32ed6dafcfcab74ef75975"
+-		 hash = "8893db5e27f952dd00e34a128f877bfb4ffc92eef7a8ad4c62dd0def470e96c2"
+-		 hash = "3d64a45e56ea2472a8cbf8df930efa64ab0418c2d3f4f92b49cada87be51f054"
+-		 hash = "9be0d0552a149b533d17645b46fb0e81190a1f6b9f397ba6832beddc345518c7"
+-		 hash = "c2c6eebb322a52b09e1dff22df103ee8caf0a438f0102eb78daa4d24e2510fa0"
+-		 hash = "7e2093c257499140e9410379ab54df6a5d4e88e4112187ae32bbd26c0dcff0ea"
+-		 hash = "8bbb63d18bd4b4d08f7441075670f8a73749ae550b59de034a6615ed6b449362"
+-		 hash = "354302e538ded150d97a3750be2a0a3b00b8cd5c80ab73816c7ea5c81ea0046e"
+-		 hash = "119af076d0907b68d547dfdf9b35e80226a3c8b2102e4a5571281d1093600e48"
+-		 hash = "0746a07537a701a671a16ecc980b059356ec9bd7aac31debc1277ce72b818f7b"
+-		 hash = "d7e7408bd1b3c89c9fc693fc9996e262c0b07827c2accefe1177257a063a5464"
+ 		 
+ 
+  	strings:
+@@ -53,15 +44,13 @@ rule apt_hanover_appinbot_pdb
+ 
+ 		 description = "Rule to detect hanover appinbot samples based on PDB"
+ 		 author = "Marc Rivero | McAfee ATR Team"
+-		 reference = "https://securityaffairs.co/wordpress/14550/cyber-crime/operation-hangover-indian-cyberattack-infrastructure.html"
+ 		 date = "2012-01-05"
+-		 hash = "4e66ba3e35fc5665cebf66a94c6ba833e391024c4270ef8cd56b374cc6f1cfbc"
+-		 hash = "2eba41e4c16f0b8ce4e3670c7f6f8264519979f3838b6bf213c3074398eed7c7"
+-		 hash = "ceaeebb9d83181819a9bf6ceed215999519bd1afe23aa353c49dc9f744a127f8"
+-		 hash = "94c711b55676f5ca59e51bd4528a0a13646ce636853c4b3ab4e93d772d9fa928"
+-		 hash = "c575ad674c345a83b4bbc44ba3b646e52c0e717e8dc03860bfc6fd9a2feecc1c"
+-		 hash = "ba146251344f2dac8ea050a5d2fe3578dcdd3ca3339ad71cdc8e940305a35696"
+-		 hash = "b46be792d330c0bf88f9bc635dbbe5e4023f4111d80b5aabb675142c25d8d094"
++		 rule_version = "v1"
++      	 malware_type = "backdoor"
++         malware_family = "Backdoor:W32/Hanover"
++      	 actor_type = "Cybercrime"
++      	 actor_group = "Unknown"
++		 reference = "https://securityaffairs.co/wordpress/14550/cyber-crime/operation-hangover-indian-cyberattack-infrastructure.html"
+ 		 hash = "6ad56d64444fa76e1ad43a8c260c493b9086d4116eb18af630e65d3fd39bf6d6"
+ 
+ 	 strings:
+@@ -90,12 +79,16 @@ rule apt_hanover_appinbot_pdb
+ rule apt_hanover_foler_pdb
+ {
+ 	 meta:
++
+ 		 description = "Rule to detect hanover foler samples"
+ 		 author = "Marc Rivero | McAfee ATR Team"
+-		 reference = "https://securityaffairs.co/wordpress/14550/cyber-crime/operation-hangover-indian-cyberattack-infrastructure.html"
+ 		 date = "2012-01-05"
+-		 hash = "b2fef273176494e16c108bec2ef17224b646ac006fe5dbc1ec9b454e352a9487"
+-		 hash = "01de97b656ddc26ce4ed0513f3e7b07e01c6c9e9331c80ad9f1ad3c141c36db1"
++		 rule_version = "v1"
++      	 malware_type = "backdoor"
++         malware_family = "Backdoor:W32/Hanover"
++      	 actor_type = "Cybercrime"
++      	 actor_group = "Unknown"
++		 reference = "https://securityaffairs.co/wordpress/14550/cyber-crime/operation-hangover-indian-cyberattack-infrastructure.html"
+ 		 hash = "bd77d7f8af8329dfb0bcc0624d6d824d427fbaf859ab2dedd8629aa2f3b7ae0d"
+ 
+ 	 strings:
+@@ -117,9 +110,13 @@ rule apt_hanover_linog_pdb
+ 	 meta:
+ 		 description = "Rule to detect hanover linog samples based on PDB"
+ 		 author = "Marc Rivero | McAfee ATR Team"
+-		 reference = "https://securityaffairs.co/wordpress/14550/cyber-crime/operation-hangover-indian-cyberattack-infrastructure.html"
+ 		 date = "2012-01-05"
+-		 hash = "9d03e61a18fcdde0b207ac6cc284fdd77d73f47fab2e3076b538b9b1bcfbbbd6"
++		 rule_version = "v1"
++      	 malware_type = "backdoor"
++         malware_family = "Backdoor:W32/Hanover"
++      	 actor_type = "Cybercrime"
++      	 actor_group = "Unknown"
++		 reference = "https://securityaffairs.co/wordpress/14550/cyber-crime/operation-hangover-indian-cyberattack-infrastructure.html"
+ 		 hash = "f6319fd0e1d3b9d3694c46f80208e70b389e7dcc6aaad2508b80575c604c5dba"
+ 
+ 	 strings:
+@@ -137,54 +134,16 @@ rule apt_hanover_linog_pdb
+ rule apt_hanover_ron_babylon_pdb
+ {
+ 	 meta:
++		 
+ 		 description = "apt_hanover_ron_babylon"
+ 		 author = "Marc Rivero | McAfee ATR Team"
+-		 reference = "https://securityaffairs.co/wordpress/14550/cyber-crime/operation-hangover-indian-cyberattack-infrastructure.html"
+ 		 date = "2012-01-05"
+-		 hash = "b77cfd1df763ef721e455d635a8a1d51b0d65b56a008b01ac0b0cb9977a3df2b"
+-		 hash = "1e33c0e6e72fece5f112b501b4e73df5fb4c7c99dedd75c56df67baf78a9a765"
+-		 hash = "26c4c04d763f0d1eba408821412ec805560fcce7436347af4ef2d6709f05a63d"
+-		 hash = "3e1b01e6ca8cfdb0097bd7208d55f5051eaba258626830af4ec76c1593911bdf"
+-		 hash = "33da331fabda5a63ab9f51aad3d5548c1bc602860923913aaf6b5b12fbde112e"
+-		 hash = "ce0b7f8ab3c630f798c737a343ea28766c5abb33edec7fa4d0217c270b288083"
+-		 hash = "61c2dbab2a90512689ac11e724bd8d2923a30780bfb9cac884ba4eb390e8fd40"
+-		 hash = "621a62137142d18637f2361ec46edfb1d380333e2c9cdc3d8aace922fefba4fc"
+-		 hash = "9e3fdb30de85f9b5ab7856e082cf7410e17e9602d647f5ad7ddaec3d7b5bc0ab"
+-		 hash = "110b8dea1ffcbec94a55f64ae2d830cdb3db7292dd468d3a151e0bf5c0fe968a"
+-		 hash = "ed158a0eb0a7c1451abfd7ea2e96ddcc93fb3908f86965e8ce4c339d0dc1556c"
+-		 hash = "ac4528ead85350280ece4311ae4f280550b84e77d7b14c7c352c028772f886fe"
+-		 hash = "670d054a59110f355ff331490a2cfbc54509af54e965548959a2053d7d237d26"
+-		 hash = "e165ea0eda2af4731e680a97a51dcd2cbb382569e8afa179f2eaeb86074486e9"
+-		 hash = "bf67f3dc5bc7e5fbfc040cdec410b76c486fbacfe433df3018a6a4ae7ef6bd87"
+-		 hash = "1a957fd82067e6ada61652f5118e02822b50dbb515e13048609a3415bec49d22"
+-		 hash = "8f15d2c3cd2e8a46cd5046cea5eb6fc9d28f0a69d452fbd2a39dab5c9906c833"
+-		 hash = "527ef4c44bd35b6763c6b3f46acb887198f1232d15aa1cd83d7d9c6e790d3d6c"
+-		 hash = "c04dda062d51f5230efbbcdd8bd19db2340787bd81fc43a891f2f26a4d58a4c1"
+-		 hash = "82a93e80620a33497c7028471b7836d23cbb86c0d99414a31ed378a5422aca22"
+-		 hash = "5d1f5a384a756a8a5659b78cbb1fc815b75be9063fa34b9ae938825fc34ad0fb"
+-		 hash = "632cfe00176024de8833d9054b049c4657e84f99efa22ce2a2b162a875e8298e"
+-		 hash = "3140c7defd7885a562b21bf0a6dbb82f387734810af69c15378ddb5b3c6f8430"
+-		 hash = "32696554015d6433b2ec8155bfad3e6519530ca89226724f5ac257f5c6135763"
+-		 hash = "c07f389ff3ae830ae41294a376f362f08364deb9890bdaf634971a4e0c68a5a3"
+-		 hash = "7fdace59ba9f8cd15a21e5b34bef75f153cfd0f5976e5cee14065544ac434d0c"
+-		 hash = "426915994bcf56048e67a87100ac44e44244d6ecb317d8407a266e3bc6a42479"
+-		 hash = "a395f3117130be7b870cc14ced1c4000dabcd433da4093f5806ab3d077a1a5fc"
+-		 hash = "a0ce7ed257fcb4ec385638a869c0ce0592371e0503762a3aeddde34ff182e962"
+-		 hash = "228ec161435b8f8a450ffe179219ca8c4df2d1ed3b351112be366d6efa38f559"
+-		 hash = "d06f6b6a1ca7f3f2453d6f91026b9089362db2e676fbd3a02d04662f6c449084"
+-		 hash = "eac43784d9ba3bad1ee431ad1f3b8e84ef65103376a2622e48b1443765d8fca6"
+-		 hash = "c64983cae54119ef9c13f30147505eae1b05417f2770cf57539e0e7f4be39752"
+-		 hash = "1620c24b7a983778c36cbf5ef065ccd67f2c1c0b8919f78e5fe63ead133a4708"
+-		 hash = "19941eea349d1573cdaff91c22820e02b61064f360411bc35e09770ad0403920"
+-		 hash = "8d53d15740e89db21250aae47d9000a47cc247f38931196b5646ec9309ed17a1"
+-		 hash = "38dd63e1ef9952bb89d0fa9af86f9c2f37573b16f2f17ddfc5e3ec19bb462fb6"
+-		 hash = "a93b70f827d4a48fcbbd6c9018306fa37de95e4a7a32d5d6d47f44b52769c94b"
+-		 hash = "a8d521cc23c0383559f6ed5d3d7e320b1bee43a6ffdcabbff4053c6441538e8b"
+-		 hash = "0feadf86df99be0fdaa52ea84166bef6d3a2f5fd6b9c07341f996aba88406c8e"
+-		 hash = "1d5803df744ace3e078e689909bb4e1714f783bc0113c231dad8f67d3b28132f"
+-		 hash = "9a88eeb3d2f284fb81049b55acbed030f9b89288fcac90a67969f36b5534b466"
+-		 hash = "56b57ecc361154d070849ad3ea11589a2f9ebce1eab5e7993be5e4a322b3ade9"
+-		 hash = "6bc0e722060b544ced0d0aed81b5809255971f50acc897e3220cf9d299f0445a"
++		 rule_version = "v1"
++      	 malware_type = "backdoor"
++         malware_family = "Backdoor:W32/Hanover"
++      	 actor_type = "Cybercrime"
++      	 actor_group = "Unknown"
++		 reference = "https://securityaffairs.co/wordpress/14550/cyber-crime/operation-hangover-indian-cyberattack-infrastructure.html"
+ 		 hash = "784cfb1bfdd7080c658fad08b1f679bbb0c94e6e468a3605ea47cdce533df815"
+   
+  strings:
+@@ -246,11 +205,13 @@ rule apt_hanover_slidewin_pdb
+ 
+ 		 description = "Rule to detect hanover slidewin samples"
+ 		 author = "Marc Rivero | McAfee ATR Team"
+-		 reference = "https://securityaffairs.co/wordpress/14550/cyber-crime/operation-hangover-indian-cyberattack-infrastructure.html"
+ 		 date = "2012-01-05"
+-		 hash = "676bb8fee61b083f6668582b40b1f3c177707cb0b6e8cfbc442714ee3ff9710a"
+-		 hash = "0741a7e7bde5ec56834e66a9bea3d985e8b67f75c5bc86792c78b194869c91cd"
+-		 hash = "d3830ea4509152b2c569df21dbedf3e925042bd8d390bddeada4b8d6685dcdc4"
++		 rule_version = "v1"
++      	 malware_type = "backdoor"
++         malware_family = "Backdoor:W32/Hanover"
++      	 actor_type = "Cybercrime"
++      	 actor_group = "Unknown"
++		 reference = "https://securityaffairs.co/wordpress/14550/cyber-crime/operation-hangover-indian-cyberattack-infrastructure.html"
+ 		 hash = "89b80267f9c7fc291474e5751c2e42838fdab7a5cbd50a322ed8f8efc3d2ce83"
+ 
+ 	 strings:
+--- a/APT/APT_hikit_rootkit_pdb.yar
++++ b/APT/APT_hikit_rootkit_pdb.yar
+@@ -4,8 +4,14 @@ rule apt_hikit_rootkit {
+ 
+ 		 description = "Rule to detect the rootkit hikit based on PDB"
+ 		 author = "Marc Rivero | McAfee ATR Team"
+-		 reference = "https://www.fireeye.com/blog/threat-research/2012/08/hikit-rootkit-advanced-persistent-attack-techniques-part-1.html"
+ 		 date = "2012-08-20"
++		 rule_version = "v1"
++      	 malware_type = "rootkit"
++      	 malware_family = "Rootkit:W32/Hikit"
++      	 actor_type = "Cybercrime"
++      	 actor_group = "Unknown"
++		 reference = "https://www.fireeye.com/blog/threat-research/2012/08/hikit-rootkit-advanced-persistent-attack-techniques-part-1.html"
++		 
+ 		 
+ 	 strings:
+ 
+--- a/APT/APT_karkoff_dnspionaje.yar
++++ b/APT/APT_karkoff_dnspionaje.yar
+@@ -4,8 +4,13 @@ rule karkoff_dnspionaje {
+ 
+       description = "Rule to detect the Karkoff malware"
+       author = "Marc Rivero | McAfee ATR Team"
+-      reference = "https://blog.talosintelligence.com/2019/04/dnspionage-brings-out-karkoff.html"
+       date = "2019-04-23"
++      rule_version = "v1"
++      malware_type = "backdoor"
++      malware_family = "Backdoor:W32/Karkoff"
++      actor_type = "Apt"
++      actor_group = "Unknown"
++      reference = "https://blog.talosintelligence.com/2019/04/dnspionage-brings-out-karkoff.html"
+       hash = "5b102bf4d997688268bab45336cead7cdf188eb0d6355764e53b4f62e1cdf30c"
+       
+    strings:
+--- a/APT/APT_lagulon_pdb.yar
++++ b/APT/APT_lagulon_pdb.yar
+@@ -4,8 +4,13 @@ rule apt_lagulon_trojan_pdb {
+ 
+ 		description = "Rule to detect trojan Lagulon based on PDB"
+ 		author = "Marc Rivero | McAfee ATR Team"
+-		reference = "https://www.cylance.com/operation-cleaver-cylance"
+ 		date = "2013-08-31"
++		rule_version = "v1"
++        malware_type = "trojan"
++        malware_family = "Trojan:W32/lagulon"
++        actor_type = "Apt"
++        actor_group = "Unknown"
++		reference = "https://www.cylance.com/operation-cleaver-cylance"
+ 		hash = "e401340020688cdd0f5051b7553815eee6bc04a5a962900883f1b3676bf1de53"
+ 
+  	strings:
+--- a/APT/APT_manitsme_trojan_pdb.yar
++++ b/APT/APT_manitsme_trojan_pdb.yar
+@@ -4,8 +4,13 @@ rule apt_manitsme_trojan {
+   
+       description = "Rule to detect the Manitsme trojan"
+       author = "Marc Rivero | McAfee ATR Team"
+-      reference = "https://www.fireeye.com/content/dam/fireeye-www/services/pdfs/mandiant-apt1-report.pdf"
+       date = "2013-03-08"
++      rule_version = "v1"
++      malware_type = "trojan"
++      malware_family = "Trojan:W32/Manitsme"
++      actor_type = "Apt"
++      actor_group = "Unknown"
++      reference = "https://www.fireeye.com/content/dam/fireeye-www/services/pdfs/mandiant-apt1-report.pdf"
+       hash = "c1c0ea096ec4d36c1312171de2a9ebe258c588528a20dbb06a7e3cf97bf1e197"
+   
+    strings:
+--- a/APT/APT_milum_wildpressure.yar
++++ b/APT/APT_milum_wildpressure.yar
+@@ -5,10 +5,14 @@ rule milum_trojan {
+         meta:
+ 
+             description = "Rule to detect Milum trojan from the Wildpressure operation"
+-            author      = "Marc Rivero | McAfee ATR Team"
+-            reference = "https://securelist.com/wildpressure-targets-industrial-in-the-middle-east/96360/"
++            author = "Marc Rivero | McAfee ATR Team"
+             date = "2020-04-24"
+-            hash = "5f8278119a4fe1156b494876ed5bde34993a094e09c35f5b2597ce32a88d518f"
++            rule_version = "v1"
++            malware_type = "trojan"
++            malware_family = "Trojan:W32/Milum"
++            actor_type = "Apt"
++            actor_group = "Unknown"
++            reference = "https://securelist.com/wildpressure-targets-industrial-in-the-middle-east/96360/"
+             hash = "86456ebf6b807e8253faf1262e7a2b673131c80174f6133b253b2e5f0da442a9"
+ 
+         strings:
+--- a/APT/APT_mirage_pdb.yar
++++ b/APT/APT_mirage_pdb.yar
+@@ -4,9 +4,13 @@ rule apt_mirage_pdb {
+ 	
+ 		 description = "Rule to detect Mirage samples based on PDB"
+ 		 author = "Marc Rivero | McAfee ATR Team"
+-		 reference = "https://www.secureworks.com/research/the-mirage-campaign"
+ 		 date = "2012-09-18"
+-		 hash = "f2fd3f732925ff1601df41b8d7816a9b027f4a217ee7031688ded151d656a385"
++		 rule_version = "v1"
++         malware_type = "trojan"
++         malware_family = "Trojan:W32/Mirage"
++         actor_type = "Apt"
++         actor_group = "Unknown"
++		 reference = "https://www.secureworks.com/research/the-mirage-campaign"
+ 		 hash = "0107a12f05bea4040a467dd5bc5bd130fd8a4206a09135d452875da89f121019"
+ 		 
+ 	strings:
+--- a/APT/APT_operation_aurora.yar
++++ b/APT/APT_operation_aurora.yar
+@@ -4,9 +4,13 @@ rule apt_aurora_pdb_samples {
+ 	 
+ 		 description = "Aurora APT Malware 2006-2010"
+ 		 author = "Marc Rivero | McAfee ATR Team"
+-		 reference = "https://en.wikipedia.org/wiki/Operation_Aurora"
+ 		 date = "2010-01-11"
+-		 hash = "f0c78171b11b40f40e24dd9eaa8a3a381e1816ab8c3653aeb167e94803f90430"
++		 rule_version = "v1"
++      	 malware_type = "backdoor"
++      	 malware_family = "Backdoor:W32/Aurora"
++      	 actor_type = "Cybercrime"
++      	 actor_group = "Unknown"
++		 reference = "https://en.wikipedia.org/wiki/Operation_Aurora"
+ 		 hash = "ce7debbcf1ca3a390083fe5753f231e632017ca041dfa662ad56095a500f2364"
+ 		 
+  	strings:
+--- a/APT/APT_operation_skeleton.yar
++++ b/APT/APT_operation_skeleton.yar
+@@ -5,6 +5,11 @@ rule chimera_recordedtv_modified {
+ 		description = "Rule to detect the modified version of RecordedTV.ms found in the Operation Skeleton"
+ 		author = "Marc Rivero | McAfee ATR Team"
+ 		date = "2020-04-21"
++		rule_version = "v1"
++        malware_type = "trojan"
++        malware_family = "Trojan:W32/RecordedTV"
++      	actor_type = "Apt"
++      	actor_group = "Unknown"
+ 		reference = "https://cycraft.com/download/%5BTLP-White%5D20200415%20Chimera_V4.1.pdf"
+ 		reference = "https://medium.com/@cycraft_corp/taiwan-high-tech-ecosystem-targeted-by-foreign-apt-group-5473d2ad8730"
+ 		hash = "66f13964c87fc6fe093a9d8cc0de0bf2b3bdaea9564210283fdb97a1dde9893b"
+--- a/APT/APT_operation_troy.yar
++++ b/APT/APT_operation_troy.yar
+@@ -4,9 +4,13 @@ rule troy_malware_campaign_pdb {
+ 
+ 		 description = "Rule to detect the Operation Troy based on the PDB"
+ 		 author = "Marc Rivero | McAfee ATR Team"
+-		 reference = "https://www.mcafee.com/enterprise/en-us/assets/white-papers/wp-dissecting-operation-troy.pdf"
+ 		 date = "2013-06-23"
+-		 hash = "93fbe550387be51f978d9b62fe8befdb94331ce7db4c2206c59e20a1e9a2c968"
++		 rule_version = "v1"
++      	 malware_type = "backdoor"
++      	 malware_family = "Backdoor:W32/OperationTroy"
++      	 actor_type = "Apt"
++      	 actor_group = "Unknown"
++      	 reference = "https://www.mcafee.com/enterprise/en-us/assets/white-papers/wp-dissecting-operation-troy.pdf"
+ 		 hash = "2ca6b7e9488c1e9f39392e696704ad3f2b82069e35bc8001d620024ebbf2d65a"
+ 	 
+ 	 strings:
+--- a/APT/APT_turla_pdb.yar
++++ b/APT/APT_turla_pdb.yar
+@@ -4,8 +4,13 @@ rule apt_turla_pdb
+ 
+ 		 description = "Rule to detect a component of the APT Turla"
+ 		 author = "Marc Rivero | McAfee ATR Team"
+-		 reference = "https://attack.mitre.org/groups/G0010/"
+ 		 date = "2017-05-31"
++		 rule_version = "v1"
++      	 malware_type = "backdoor"
++      	 malware_family = "Backdoor:W32/Turla"
++       	 actor_type = "Apt"
++      	 actor_group = "Unknown"
++		 reference = "https://attack.mitre.org/groups/G0010/"
+ 		 hash = "3b8bd0a0c6069f2d27d759340721b78fd289f92e0a13965262fea4e8907af122"
+ 	 
+ 	 strings:
+--- a/APT/APT_winnti.yar
++++ b/APT/APT_winnti.yar
+@@ -2,14 +2,16 @@ rule APT_winnti {
+ 
+ 	meta:
+ 
+-		author = "Marc Rivero | McAfee ATR Team"
+ 		description = "Detects Winnti variants"
+-		date = "06/04/2020"
++		author = "Marc Rivero | McAfee ATR Team"
++		date = "2020-06-04"
++		rule_version = "v1"
++      	malware_type = "backdoor"
++      	malware_family = "Backdoor:W32/Winnti"
++      	actor_type = "Apt"
++       	actor_group = "Unknown"
+ 		reference = "https://attack.mitre.org/software/S0141/"
+ 		hash = "fd539d345821d9ac9b885811b1f642aa1817ba8501d47bc1de575f5bef2fbf9e"
+-		hash = "30115717d20e469e7c4bf45489f6c6d8810f32b1b68b6aa4b0ffcb21764ea99c"
+-		hash = "937b8a73ba9acac9e74086150d203ffd3fc242b14b833e7c8064e33781ee3472"
+-		hash = "5d4f46c4751573a3cbc63a6abed42068bf62416811b13bd7b6b7762151bd184d"
+ 
+ 	strings:
+ 
+--- a/APT/enfal_pdb.yar
++++ b/APT/enfal_pdb.yar
+@@ -4,14 +4,14 @@ rule enfal_pdb
+ 
+ 		 description = "Rule to detect Enfal malware"
+ 		 author = "Marc Rivero | McAfee ATR Team"
+-		 reference = "https://www.trendmicro.com/vinfo/us/threat-encyclopedia/malware/enfal"
+ 		 date = "2013-08-27"
++		 rule_version = "v1"
++      	 malware_type = "backdoor"
++      	 malware_family = "Backdoor:W32/Enfal"
++      	 actor_type = "Apt"
++      	 actor_group = "Unknown"
++		 reference = "https://www.trendmicro.com/vinfo/us/threat-encyclopedia/malware/enfal"
+ 		 hash = "6756808313359cbd7c50cd779f809bc9e2d83c08da90dbd80f5157936673d0bf"
+-		 hash = "8a038cf6cef7e062d707b50ae20700353fbd7c0d7328f874232cefeb73c99463"
+-		 hash = "b56821058103588b242e907451a7f7f5b980ee4b62b648e6197526feae0c8f3c"
+-		 hash = "fba718556c1ef52c85ac1b8a889148af054a2b0ecc3b22ce02f6a2f460fc65d0"
+-		 hash = "83d7572998462b4054bd7c6ce6e7e79f1f991085b92a2f97df6d7e14598de53a"
+-		 hash = "fbc31266f78ab9d50e7b135803db3d24bc1fb0b0c91a0289157a3e3d7fce1e3d"
+ 
+ 	 strings:
+ 
+--- a/APT/flamer_pdb.yar
++++ b/APT/flamer_pdb.yar
+@@ -4,8 +4,13 @@ rule apt_flamer_pdb
+ 
+ 		 description = "Rule to detect Flamer based on the PDB"
+ 		 author = "Marc Rivero | McAfee ATR Team"
+-		 reference = "https://www.forcepoint.com/ko/blog/x-labs/flameflamerskywiper-one-most-advanced-malware-found-yet"
+ 		 date = "2012-05-29"
++		 rule_version = "v1"
++      	 malware_type = "backdoor"
++      	 malware_family = "Backdoor:W32/Flamer"
++      	 actor_type = "Apt"
++     	 actor_group = "Unknown"
++		 reference = "https://www.forcepoint.com/ko/blog/x-labs/flameflamerskywiper-one-most-advanced-malware-found-yet"
+ 		 hash = "554924ebdde8e68cb8d367b8e9a016c5908640954ec9fb936ece07ac4c5e1b75"
+ 		 
+ 	 strings:
+--- a/APT/gauss_pdb.yar
++++ b/APT/gauss_pdb.yar
+@@ -4,8 +4,13 @@ rule apt_gauss_pdb {
+ 
+ 		 description = "Rule to detect Gauss based on PDB"
+ 		 author = "Marc Rivero | McAfee ATR Team"
+-		 reference = "https://securelist.com/the-mystery-of-the-encrypted-gauss-payload-5/33561/"
+ 		 date = "2012-08-14"
++		 rule_version = "v1"
++      	 malware_type = "backdoor"
++      	 malware_family = "Backdoor:W32/Gauss"
++      	 actor_type = "Apt"
++      	 actor_group = "Unknown"
++		 reference = "https://securelist.com/the-mystery-of-the-encrypted-gauss-payload-5/33561/"
+ 		 hash = "7b0d0612b4ecc889a901115c2e77776ef0ea65c056b283d12e80f863062cea28"
+ 
+ 	 strings:
+--- a/APT/ixeshe_bled_pdb.yar
++++ b/APT/ixeshe_bled_pdb.yar
+@@ -3,8 +3,13 @@ rule ixeshe_bled_malware_pdb {
+ 
+ 		 description = "Rule to detect Ixeshe_bled malware based on PDB"
+ 		 author = "Marc Rivero | McAfee ATR Team"
+-		 reference = "https://attack.mitre.org/software/S0015/"
+ 		 date = "2012-05-30"
++		 rule_version = "v1"
++      	 malware_type = "backdoor"
++      	 malware_family = "Backdoor:W32/Ixeshe"
++      	 actor_type = "Apt"
++      	 actor_group = "Unknown"
++		 reference = "https://attack.mitre.org/software/S0015/"
+ 		 hash = "d1be51ef9a873de85fb566d157b034234377a4a1f24dfaf670e6b94b29f35482"
+ 		 
+ 	 strings:

@@ -1,0 +1,20 @@
+# 010  Neo23x0/signature-base  commit 38fd7b9a02a2a27fa2c58a441a81bc494f7220d8
+# URL: https://github.com/Neo23x0/signature-base/commit/38fd7b9a02a2a27fa2c58a441a81bc494f7220d8
+# Date: 2021-03-02T10:51:55Z
+# Message:
+#   Exclude executables in webshell_jsp_generic_base64
+#   
+#   too many unrelated positives
+# Files touched: 1
+#   modified: yara/gen_webshells.yar (+1 -0)
+
+--- a/yara/gen_webshells.yar
++++ b/yara/gen_webshells.yar
+@@ -1768,6 +1768,7 @@ rule webshell_jsp_generic_base64
+ 		$cjsp4 = "/jstl/core" ascii wide
+ 	
+ 	condition:
++	        not uint16(0) == 0x5a4d and 
+ 		( 
+ 			any of ( $cjsp* ) 
+ 		)
